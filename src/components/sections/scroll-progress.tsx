@@ -13,8 +13,14 @@ export function ScrollProgress({
   children,
   className,
   expandAt = 1,
+  range = "sticky",
   ...rest
-}: React.ComponentProps<"section"> & { /** Seuil à partir duquel l'attribut data-expanded est posé. */ expandAt?: number }) {
+}: React.ComponentProps<"section"> & {
+  /** Seuil à partir duquel l'attribut data-expanded est posé. */
+  expandAt?: number;
+  /** sticky : de l'entrée à la fin d'une section plus haute que l'écran ; exit : pendant que la section quitte l'écran. */
+  range?: "sticky" | "exit";
+}) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -24,7 +30,7 @@ export function ScrollProgress({
     const update = () => {
       frame = 0;
       const rect = el.getBoundingClientRect();
-      const travel = el.offsetHeight - window.innerHeight;
+      const travel = range === "exit" ? el.offsetHeight : el.offsetHeight - window.innerHeight;
       const p = travel > 0 ? Math.min(1, Math.max(0, -rect.top / travel)) : 1;
       el.style.setProperty("--p", p.toFixed(4));
       el.toggleAttribute("data-expanded", p >= expandAt);
@@ -40,7 +46,7 @@ export function ScrollProgress({
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [expandAt]);
+  }, [expandAt, range]);
 
   return (
     <section ref={ref} className={className} {...rest}>

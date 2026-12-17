@@ -5,8 +5,8 @@ export const mainNav: NavItem[] = [
   { label: "Isolation intérieure", href: "/isolation-thermique-par-linterieur", description: "Murs, combles, rampants, planchers bas" },
   { label: "Isolation extérieure", href: "/isolation-thermique-par-lexterieur", description: "Façades, enduits, bardages" },
   { label: "Réalisations", href: "/realisations" },
-  { label: "Conseils", href: "/conseils" },
   { label: "L'entreprise", href: "/entreprise" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const legalNav: NavItem[] = [

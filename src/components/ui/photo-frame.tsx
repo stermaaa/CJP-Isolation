@@ -22,7 +22,7 @@ export function PhotoFrame({
   tone?: "dark" | "light";
 }) {
   return (
-    <figure className={cn("photo-frame relative isolate overflow-hidden rounded-[2rem] bg-ink", className)}>
+    <figure data-unveil className={cn("photo-frame relative isolate overflow-hidden rounded-[2rem] bg-ink", className)}>
       <Image
         src={photo.src}
         alt={photo.alt}

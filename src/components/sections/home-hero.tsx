@@ -1,12 +1,12 @@
-// Hero d'accueil adapté du composant 21st.dev « Scroll Expansion Hero »
-// (@arunachalam) : en défilant, la photo centrale s'agrandit jusqu'à remplir
-// l'écran, l'image de fond s'efface et le titre s'écarte de part et d'autre,
-// puis le texte et les boutons apparaissent.
-// Différences avec l'original : aucun blocage du défilement (pas de
-// preventDefault ni de scrollTo), pas de framer-motion (une variable CSS --p
-// pilotée par le défilement), et une version fixe complète si l'utilisateur
-// demande à réduire les animations.
-import { ArrowDown, Check } from "lucide-react";
+// Hero d'accueil. Inspiré des heros plein cadre de 21st.dev (« Hero Parallax »,
+// « Scroll Media Expansion ») :
+//  - à l'arrivée, la photo se dévoile du haut vers le bas (le bas reste fixe)
+//    et le titre monte ligne par ligne derrière un masque ;
+//  - au défilement, la photo se détache en carte arrondie et le texte remonte
+//    en s'effaçant (variable CSS --p publiée par <ScrollProgress>).
+// Le titre reste dans le flux normal : il passe à la ligne et ne peut jamais
+// sortir de l'écran. Aucun effet si l'utilisateur réduit les animations.
+import { Check } from "lucide-react";
 import Image from "next/image";
 import { CtaLink } from "@/components/ui/cta-link";
 import { Marquee } from "@/components/ui/marquee";
@@ -44,89 +44,71 @@ export function RoofGlyph({ className }: { className?: string }) {
 export function HomeHero() {
   return (
     <>
-      <ScrollProgress expandAt={0.8} aria-labelledby="hero-title" data-header-dark className="xhero relative bg-ink text-stone">
-        <div className="xhero-stage top-0 overflow-hidden">
-          {/* Image de fond, qui s'efface */}
-          <div aria-hidden="true" className="xhero-bg absolute inset-0">
-            <Image
-              src={photos.maisonsTuiles.src}
-              alt=""
-              fill
-              preload
-              sizes="100vw"
-              className="object-cover"
-              style={{ objectPosition: photos.maisonsTuiles.position }}
-            />
-            <div className="absolute inset-0 bg-ink/75" />
-          </div>
+      <ScrollProgress
+        range="exit"
+        aria-labelledby="hero-title"
+        data-header-dark
+        className="hero relative isolate flex min-h-[max(100svh,40rem)] flex-col justify-end overflow-hidden bg-ink text-stone"
+      >
+        {/* Photo plein cadre */}
+        <figure className="hero-photo absolute inset-0 -z-10 overflow-hidden">
+          <Image
+            src={photos.maisonLumiere.src}
+            alt={photos.maisonLumiere.alt}
+            fill
+            preload
+            fetchPriority="high"
+            sizes="100vw"
+            className="hero-photo-img object-cover"
+            style={{ objectPosition: photos.maisonLumiere.position }}
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/25" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/20 to-transparent" />
+          <figcaption className="absolute top-24 right-4 rounded-full bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md sm:right-6 lg:top-28">
+            Photo d&apos;illustration
+          </figcaption>
+        </figure>
 
-          {/* Photo centrale, qui s'agrandit jusqu'à remplir l'écran */}
-          <figure className="xhero-media absolute overflow-hidden">
-            <Image
-              src={photos.maisonLumiere.src}
-              alt={photos.maisonLumiere.alt}
-              fill
-              preload
-              fetchPriority="high"
-              sizes="95vw"
-              className="xhero-zoom object-cover"
-              style={{ objectPosition: photos.maisonLumiere.position }}
-            />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/45 to-ink/20" />
-            <div aria-hidden="true" className="xhero-dim absolute inset-0 bg-ink/35" />
-            <figcaption className="xhero-late absolute top-4 left-4 rounded-full bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md">
-              Photo d&apos;illustration
-            </figcaption>
-          </figure>
+        <div className="hero-content container-site pt-36 pb-12 lg:pb-16">
+          <p className="hero-in eyebrow inline-flex items-center gap-2.5 rounded-full border border-stone/20 bg-ink/40 px-3.5 py-2 text-stone/85 backdrop-blur [--d:0.35s]">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
+            Isolation &amp; menuiserie<span className="hidden sm:inline"> · {company.address.city}, Nord</span>
+          </p>
+          <h1 id="hero-title" className="mt-7 font-display text-display">
+            <span className="hero-line">
+              <span className="[--d:0.45s]">Une maison mieux isolée,</span>
+            </span>{" "}
+            <span className="hero-line">
+              <span className="text-orange [--d:0.58s]">de la façade aux fenêtres.</span>
+            </span>
+          </h1>
 
-          <div className="xhero-layout">
-            {/* Titre, qui s'écarte de part et d'autre */}
-            <div className="xhero-titlewrap pointer-events-none inset-0 flex flex-col justify-center">
-              <p className="xhero-early eyebrow mb-7 rounded-full border border-stone/20 bg-ink/40 px-3.5 py-2 text-stone/85 backdrop-blur">
-                Isolation &amp; menuiserie · {company.address.city}, Nord
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="hero-in lg:col-span-7 [--d:0.75s]">
+              <p className="max-w-2xl text-lead text-stone/80">
+                Pour un meilleur DPE, une seule solution&nbsp;: isolation par l&apos;intérieur, par l&apos;extérieur,
+                fenêtres, portes et volets sur mesure, à {company.address.city} et dans tout le Nord.
               </p>
-              <h1 id="hero-title" className="font-display text-display text-balance">
-                <span className="xhero-left block">Une maison mieux isolée,</span>
-                <span className="xhero-right block text-orange">de la façade aux fenêtres.</span>
-              </h1>
-            </div>
-
-            {/* Contenu final, qui apparaît une fois la photo déployée */}
-            <div className="xhero-content xhero-late">
-              <div className="max-w-3xl">
-                <p className="font-display text-title text-balance text-stone sm:text-h2">
-                  Pour un meilleur DPE, <span className="text-orange">une seule solution : CJP Isolation.</span>
-                </p>
-                <p className="mt-4 max-w-2xl text-stone/80 sm:text-lead">
-                  Isolation par l&apos;intérieur, par l&apos;extérieur, fenêtres, portes et volets : des solutions sur
-                  mesure pour votre maison, à {company.address.city} et dans tout le Nord.
-                </p>
-                <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
-                  <CtaLink href={quoteHref} size="lg">
-                    Demander un devis gratuit
-                  </CtaLink>
-                  <CtaLink href={company.phone.href} variant="outline-light" size="lg">
-                    {company.phone.display}
-                  </CtaLink>
-                </div>
-                <ul className="mt-8 hidden flex-wrap gap-x-6 gap-y-3 text-sm text-stone/80 sm:flex">
-                  {reassurance.map((r) => (
-                    <li key={r} className="flex items-center gap-2">
-                      <span className="grid size-5 place-items-center rounded-full bg-orange/20 text-orange">
-                        <Check className="size-3" aria-hidden="true" />
-                      </span>
-                      {r}
-                    </li>
-                  ))}
-                </ul>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <CtaLink href={quoteHref} size="lg">
+                  Demander un devis gratuit
+                </CtaLink>
+                <CtaLink href={company.phone.href} variant="outline-light" size="lg">
+                  {company.phone.display}
+                </CtaLink>
               </div>
             </div>
+            <ul className="hero-in flex flex-wrap gap-x-6 gap-y-3 text-sm text-stone/80 lg:col-span-5 lg:justify-end [--d:0.9s]">
+              {reassurance.map((r) => (
+                <li key={r} className="flex items-center gap-2">
+                  <span className="grid size-5 place-items-center rounded-full bg-orange/20 text-orange">
+                    <Check className="size-3" aria-hidden="true" />
+                  </span>
+                  {r}
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <p aria-hidden="true" className="xhero-early xhero-hint absolute bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-2 text-sm text-stone/70">
-            <ArrowDown className="size-4 animate-bounce" />
-            Faites défiler
-          </p>
         </div>
       </ScrollProgress>
 

@@ -11,7 +11,12 @@ const routes: { path: string; priority: number }[] = [
   { path: "/isolation-thermique-par-linterieur", priority: 0.9 },
   { path: "/menuiserie", priority: 0.9 },
   { path: "/devis", priority: 0.8 },
+  { path: "/entreprise", priority: 0.7 },
+  { path: "/realisations", priority: 0.6 },
   { path: "/contact", priority: 0.6 },
+  { path: "/mentions-legales", priority: 0.2 },
+  { path: "/politique-de-confidentialite", priority: 0.2 },
+  { path: "/cookies", priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -4,18 +4,22 @@
 //  - « Resizable Navbar » (@manuarora700, Aceternity UI) : au défilement, la barre
 //    pleine largeur se resserre en une pilule flottante ;
 //  - « Header 1 » (@shaban, Efferd) : flou d'arrière-plan + menu mobile plein écran.
-// Réécrit sans bibliothèque d'animation (transitions CSS). Le menu mobile repose
-// sur Radix Dialog : piège du focus, fermeture à Échap, défilement bloqué.
-import { Phone, X } from "lucide-react";
+//  - « Navbar with sliding indicator » / « Mega menu » : une pastille glisse
+//    sous le lien survolé, et « Nos métiers » ouvre un panneau avec photos.
+// Réécrit sans bibliothèque d'animation (transitions CSS). Menus : Radix
+// NavigationMenu (clavier, Échap, ARIA) et Radix Dialog pour le mobile.
+import { ArrowUpRight, ChevronDown, Phone, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Dialog } from "radix-ui";
-import { useEffect, useState } from "react";
+import { Dialog, NavigationMenu } from "radix-ui";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/logo";
 import { buttonVariants } from "@/components/ui/button";
 import { CtaLink } from "@/components/ui/cta-link";
 import { company } from "@/data/company";
 import { mainNav, quoteHref } from "@/data/navigation";
+import { services } from "@/data/services";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -68,30 +72,7 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav aria-label="Navigation principale" className="ml-auto hidden xl:block">
-          <ul className="flex items-center">
-            {mainNav.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "relative block rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200",
-                      overDark
-                        ? "text-stone/75 hover:bg-stone/[0.08] hover:text-stone"
-                        : "text-anthracite/70 hover:bg-anthracite/[0.05] hover:text-anthracite",
-                      active && (overDark ? "bg-stone/10 text-stone" : "bg-anthracite/[0.06] text-anthracite"),
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        <DesktopNav pathname={pathname} overDark={overDark} />
 
         <div className="ml-auto flex items-center gap-1.5 xl:ml-2">
           <a
@@ -165,4 +146,100 @@ export function SiteHeader() {
       </div>
     </header>
   );
+}
+
+const otherNav = mainNav.filter((n) => !services.some((s) => s.href === n.href));
+
+/** Navigation bureau : pastille glissante au survol + panneau « Nos métiers ». */
+function DesktopNav({ pathname, overDark }: { pathname: string; overDark: boolean }) {
+  const listRef = useRef<HTMLUListElement>(null);
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+
+  const follow = (e: React.PointerEvent<HTMLElement> | React.FocusEvent<HTMLElement>) => {
+    const list = listRef.current;
+    if (!list) return;
+    const item = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const box = list.getBoundingClientRect();
+    setPill({ left: item.left - box.left, width: item.width });
+  };
+
+  const servicesActive = services.some((s) => pathname === s.href);
+  const linkCls = (active: boolean) =>
+    cn(
+      "relative z-10 flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200",
+      overDark ? "text-stone/75 hover:text-stone data-[state=open]:text-stone" : "text-anthracite/70 hover:text-anthracite data-[state=open]:text-anthracite",
+      active && (overDark ? "text-stone" : "text-anthracite"),
+    );
+
+  return (
+    <NavigationMenu.Root aria-label="Navigation principale" className="relative ml-auto hidden xl:block" delayDuration={80}>
+      <NavigationMenu.List ref={listRef} className="relative flex items-center" onPointerLeave={() => setPill(null)}>
+        {/* Pastille qui glisse sous le lien survolé */}
+        <li
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-y-0 rounded-full transition-[left,width,opacity] duration-500 ease-out-expo",
+            overDark ? "bg-stone/10" : "bg-anthracite/[0.06]",
+            pill ? "opacity-100" : "opacity-0",
+          )}
+          style={{ left: pill?.left ?? 0, width: pill?.width ?? 0 }}
+        />
+        <NavigationMenu.Item>
+          <NavigationMenu.Trigger onPointerEnter={follow} onFocus={follow} className={cn(linkCls(servicesActive), "group")}>
+            Nos métiers
+            <ChevronDown aria-hidden="true" className="size-3.5 transition-transform duration-300 group-data-[state=open]:rotate-180" />
+            {servicesActive ? <ActiveDot /> : null}
+          </NavigationMenu.Trigger>
+          <NavigationMenu.Content className="absolute top-full left-1/2 mt-3 w-[min(56rem,calc(100vw-2rem))] -translate-x-1/2 data-[state=open]:animate-[menu-in_400ms_cubic-bezier(0.16,1,0.3,1)]">
+            <div className="grid grid-cols-3 gap-2 rounded-[1.75rem] border border-anthracite/10 bg-paper p-2 shadow-header">
+              {services.map((s) => (
+                <NavigationMenu.Link key={s.href} asChild active={pathname === s.href}>
+                  <Link href={s.href} className="group/card block rounded-[1.35rem] p-2 transition-colors hover:bg-stone focus-visible:bg-stone">
+                    <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-ink">
+                      <Image
+                        src={s.image.src}
+                        alt=""
+                        fill
+                        sizes="18rem"
+                        className="object-cover transition-[scale] duration-700 ease-out-expo group-hover/card:scale-[1.06]"
+                        style={{ objectPosition: s.image.position }}
+                      />
+                      <span className="absolute top-3 right-3 grid size-9 place-items-center rounded-full bg-paper text-anthracite transition-[rotate,background-color] duration-500 ease-out-expo group-hover/card:rotate-45 group-hover/card:bg-orange">
+                        <ArrowUpRight aria-hidden="true" className="size-4" />
+                      </span>
+                    </span>
+                    <span className="mt-3 block px-1 font-display text-2xl text-anthracite">{s.shortTitle}</span>
+                    <span className="mt-1 block px-1 pb-1 text-sm leading-snug text-graphite">{s.tagline}</span>
+                  </Link>
+                </NavigationMenu.Link>
+              ))}
+            </div>
+          </NavigationMenu.Content>
+        </NavigationMenu.Item>
+        {otherNav.map((item) => {
+          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+          return (
+            <NavigationMenu.Item key={item.href}>
+              <NavigationMenu.Link asChild active={active}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  onPointerEnter={follow}
+                  onFocus={follow}
+                  className={linkCls(active)}
+                >
+                  {item.label}
+                  {active ? <ActiveDot /> : null}
+                </Link>
+              </NavigationMenu.Link>
+            </NavigationMenu.Item>
+          );
+        })}
+      </NavigationMenu.List>
+    </NavigationMenu.Root>
+  );
+}
+
+function ActiveDot() {
+  return <span aria-hidden="true" className="absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-orange" />;
 }

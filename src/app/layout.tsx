@@ -3,6 +3,7 @@ import { Instrument_Sans } from "next/font/google";
 import { MobileCtaBar } from "@/components/layout/mobile-cta-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { UnveilObserver } from "@/components/layout/unveil-observer";
 import { company } from "@/data/company";
 import { JsonLd, localBusinessJsonLd, siteUrl } from "@/lib/seo";
 import "./globals.css";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="contenu">{children}</main>
         <SiteFooter />
         <MobileCtaBar />
+        <UnveilObserver />
       </body>
     </html>
   );
