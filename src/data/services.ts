@@ -27,7 +27,7 @@ export const services: Service[] = [
     tagline: "Isoler et rénover la façade en une seule intervention.",
     summary:
       "Un isolant posé sur les murs extérieurs, puis une finition au choix : la maison est isolée sans perdre de surface habitable, et sa façade est entièrement refaite.",
-    items: ["Enduit avec nuancier", "Bardage PVC", "Bardage fibrociment", "Plaquettes de parement"],
+    items: ["Enduit avec nuancier", "Bardage bois ou PVC", "Bardage fibrociment", "Plaquettes de parement"],
     image: photos.chantier,
   },
   {

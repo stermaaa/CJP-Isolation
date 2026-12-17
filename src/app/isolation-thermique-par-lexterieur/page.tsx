@@ -36,7 +36,11 @@ const benefits = [
 
 const finishes = [
   { tag: "Finition", title: "Enduit", text: "La finition la plus courante, en différentes teintes et grains, à choisir dans un nuancier." },
-  { tag: "Finition", title: "Bardage PVC", text: "Des lames rapportées sur l'isolant, pour un rendu net et un entretien simple." },
+  {
+    tag: "Finition",
+    title: "Bardage bois ou PVC",
+    text: "Des lames rapportées sur l'isolant : l'aspect chaleureux du bois, ou le rendu net et l'entretien simple du PVC.",
+  },
   { tag: "Finition", title: "Bardage fibrociment", text: "Des lames ou panneaux au rendu plus minéral, dans des teintes variées." },
   {
     tag: "Finition",

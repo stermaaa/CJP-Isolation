@@ -22,7 +22,7 @@ export function PhotoFrame({
   tone?: "dark" | "light";
 }) {
   return (
-    <figure className={cn("relative isolate overflow-hidden rounded-[2rem] bg-ink", className)}>
+    <figure className={cn("photo-frame relative isolate overflow-hidden rounded-[2rem] bg-ink", className)}>
       <Image
         src={photo.src}
         alt={photo.alt}
@@ -30,7 +30,7 @@ export function PhotoFrame({
         sizes={sizes}
         preload={priority}
         fetchPriority={priority ? "high" : undefined}
-        className="-z-10 object-cover"
+        className="photo-drift -z-10 object-cover"
         style={{ objectPosition: photo.position }}
       />
       <figcaption

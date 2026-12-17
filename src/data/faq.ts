@@ -9,7 +9,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "Le devis est-il gratuit ?",
     answer:
-      "Oui. Chaque devis est établi gratuitement et sur mesure, en tenant compte de votre logement, de vos attentes et de votre budget. Il détaille les travaux prévus pour que vous puissiez décider en connaissance de cause.",
+      "Oui. Chaque devis est établi gratuitement et sur mesure, en tenant compte des caractéristiques et du style de votre maison, de sa localisation, de vos souhaits et de votre budget. Il est forfaitaire et détaille les travaux prévus pour que vous puissiez décider en connaissance de cause.",
   },
   {
     question: "Isolation par l'intérieur ou par l'extérieur : que choisir ?",
@@ -24,7 +24,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: "Quelles finitions pour une isolation par l'extérieur ?",
     answer:
-      "Plusieurs finitions sont possibles : enduit (avec un nuancier de couleurs), bardage PVC, bardage fibrociment ou plaquettes de parement. Elles permettent de moderniser l'aspect de la maison tout en l'isolant.",
+      "Plusieurs finitions sont possibles : enduit (avec un nuancier de couleurs), bardage bois, PVC ou fibrociment, ou plaquettes de parement. Elles permettent de moderniser l'aspect de la maison tout en l'isolant.",
   },
   {
     question: "Où intervenez-vous ?",
@@ -43,7 +43,7 @@ export const iteFaq: FaqItem[] = [
   {
     question: "Peut-on garder un aspect brique ?",
     answer:
-      "Oui, c'est possible avec une finition en plaquettes de parement posées sur l'isolant. L'enduit, le bardage PVC ou fibrociment offrent d'autres rendus, du plus classique au plus contemporain.",
+      "Oui, c'est possible avec une finition en plaquettes de parement posées sur l'isolant. L'enduit et les bardages bois, PVC ou fibrociment offrent d'autres rendus, du plus classique au plus contemporain.",
   },
   {
     question: "Doit-on quitter la maison pendant les travaux ?",

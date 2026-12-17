@@ -124,6 +124,107 @@
   to { opacity: 1; transform: none; }
 }
 
+/* ------------------------------------------------------------------
+   Hero d'accueil « Scroll Expansion » (adapté de 21st.dev).
+   --p (0 → 1) est publié par <ScrollProgress> pendant le défilement.
+   État par défaut = version fixe complète (sans animation) ; la mise en
+   scène n'est activée que si l'utilisateur ne réduit pas les animations.
+------------------------------------------------------------------- */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Version fixe (réduction des animations) : photo plein cadre, titre et
+   contenu empilés dans le flux, sans rien superposer. */
+.xhero-stage { position: relative; height: auto; min-height: 100svh; display: flex; }
+.xhero-media { inset: 0; }
+.xhero-early.xhero-hint { display: none; }
+.xhero-media figcaption { top: 6.5rem; }
+.xhero-layout {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2.5rem;
+  width: 100%;
+  padding: 8rem 0 3rem;
+}
+.xhero-titlewrap { position: relative; align-items: flex-start; text-align: left; padding-inline: 1.25rem; }
+.xhero-titlewrap .eyebrow { margin-bottom: 1.75rem; }
+.xhero-content { position: relative; inset: auto; width: 100%; padding-block: 0; padding-inline: 1.25rem; }
+@media (min-width: 640px) {
+  .xhero-titlewrap, .xhero-content { padding-inline: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xhero { height: 240svh; }
+  .xhero-stage { position: sticky; height: 100svh; min-height: 0; display: block; }
+  .xhero-layout { position: absolute; inset: 0; display: block; padding: 0; }
+  .xhero-titlewrap { position: absolute; align-items: center; text-align: center; padding-inline: 1.25rem; }
+  .xhero-content { position: absolute; inset: auto var(--hx) var(--hb); width: auto; padding: 1.5rem; }
+  .xhero-early.xhero-hint { display: flex; }
+  .xhero-media figcaption { top: 1rem; }
+  @media (min-width: 640px) { .xhero-content { padding: 2.5rem; } }
+  @media (min-width: 1024px) { .xhero-content { padding: 3.5rem; } }
+
+  /* La photo centrale passe de 300 × 400 px au plein cadre, sous l'en-tête. */
+  .xhero { --hx: 0.75rem; --ht: 5.75rem; --hb: 0.75rem; }
+  @media (min-width: 640px) { .xhero { --hx: 2vw; --hb: 2vw; } }
+  /* --q : avancement de l'agrandissement, terminé à 80 % du défilement,
+     avant l'apparition du texte (rien ne déborde de la photo). */
+  .xhero-media {
+    --q: min(1, calc(var(--p) / 0.8));
+    inset: var(--ht) var(--hx) var(--hb);
+    clip-path: inset(
+      max(0px, calc((1 - var(--q)) * (100svh - var(--ht) - var(--hb) - 400px) / 2))
+      max(0px, calc((1 - var(--q)) * (100vw - 2 * var(--hx) - 300px) / 2))
+      round calc(1.75rem - var(--q) * 0.5rem)
+    );
+  }
+  .xhero-zoom { transform: scale(calc(1.18 - var(--p) * 0.18)); transform-origin: 50% 40%; }
+  .xhero-bg { opacity: calc(1 - var(--p) * 1.15); transform: scale(calc(1 + var(--p) * 0.08)); }
+  .xhero-dim { opacity: calc(1 - var(--p) * 1.4); }
+
+  /* Le titre s'écarte : première ligne à gauche, seconde à droite. */
+  .xhero-left, .xhero-right { opacity: calc(1 - var(--p) * 3); will-change: transform, opacity; }
+  .xhero-left { transform: translateX(calc(var(--p) * -42vw)); }
+  .xhero-right { transform: translateX(calc(var(--p) * 42vw)); }
+  .xhero-early { opacity: calc(1 - var(--p) * 4); }
+
+  /* Le contenu final apparaît une fois la photo presque déployée. */
+  .xhero-late {
+    opacity: calc((var(--p) - 0.8) * 5);
+    transform: translateY(calc((1 - var(--p)) * 5rem));
+  }
+  .xhero:not([data-expanded]) .xhero-late { visibility: hidden; }
+  .xhero[data-expanded] .xhero-early { visibility: hidden; }
+}
+
+/* Photos : léger parallaxe au défilement + zoom doux au survol des cartes. */
+@media (prefers-reduced-motion: no-preference) {
+  .photo-drift {
+    scale: 1.1;
+    transition: scale 0.9s var(--ease-out-expo);
+  }
+  .group:hover .photo-drift { scale: 1.15; }
+  @supports (animation-timeline: view()) {
+    /* Le cadre (overflow: hidden) est lui-même un conteneur de défilement :
+       la chronologie est donc portée par le cadre, pas par l'image. */
+    .photo-frame { view-timeline-name: --photo; }
+    .photo-drift {
+      animation: photo-drift linear both;
+      animation-timeline: --photo;
+    }
+  }
+}
+@keyframes photo-drift {
+  from { translate: 0 -4%; }
+  to { translate: 0 4%; }
+}
+
 @keyframes accordion-down {
   from { height: 0; opacity: 0; }
   to { height: var(--radix-accordion-content-height); opacity: 1; }

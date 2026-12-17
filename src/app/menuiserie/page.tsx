@@ -78,7 +78,7 @@ export default function MenuiseriePage() {
             PVC, bois ou aluminium : <Accent>à chacun ses atouts.</Accent>
           </>
         }
-        intro="Le bon matériau dépend du style de la maison, de l'entretien que vous acceptez et de votre budget. Nous vous aidons à choisir."
+        intro="Le bon choix dépend des caractéristiques et du style de la maison, de sa localisation, de vos souhaits et de votre budget. Nous vous aidons à choisir."
       >
         <FeatureCards items={materials} />
       </Section>

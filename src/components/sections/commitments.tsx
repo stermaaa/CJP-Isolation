@@ -4,9 +4,9 @@ import { PhotoFrame } from "@/components/ui/photo-frame";
 import { photos } from "@/data/photos";
 
 /**
- * « Pourquoi CJP » : uniquement des engagements déjà publiés par l'entreprise
- * (devis gratuit et détaillé, conseil adapté, entreprise locale, isolation et
- * menuiserie réunies). Les qualifications (RGE, décennale…) s'ajouteront
+ * « Pourquoi CJP » : uniquement des engagements déjà publiés sur l'ancien site
+ * (devis gratuits, fixes et forfaitaires, rapport détaillé des travaux,
+ * entreprise indépendante aux conseils impartiaux, finitions, Nord 59). Les qualifications (RGE, décennale…) s'ajouteront
  * automatiquement via `company.certifications` une fois les justificatifs reçus.
  */
 const points = [
@@ -15,16 +15,24 @@ const points = [
     text: "Isolation intérieure, isolation extérieure et menuiseries : une même entreprise coordonne tous les travaux qui touchent à l'enveloppe de votre maison.",
   },
   {
-    title: "Un devis gratuit et détaillé",
-    text: "Un devis clair, établi sur mesure selon votre logement, vos attentes et votre budget, pour décider en toute transparence.",
+    title: "Un devis gratuit et forfaitaire",
+    text: "Un devis fixe et clair, établi selon les caractéristiques et le style de votre maison, sa localisation, vos souhaits et votre budget.",
   },
   {
-    title: "Une solution adaptée à votre maison",
-    text: "Type de logement, exposition, état existant : la technique et les matériaux sont choisis avec vous, au cas par cas.",
+    title: "Une entreprise indépendante",
+    text: "Nous ne dépendons d'aucune marque : nos conseils sont impartiaux et la solution est choisie avec vous, pour votre maison.",
+  },
+  {
+    title: "Un rapport détaillé des travaux",
+    text: "Les travaux sont décrits en détail, pour que vous sachiez précisément ce qui est prévu sur votre maison, en toute transparence.",
+  },
+  {
+    title: "Une finition à votre goût",
+    text: "Bardage bois, PVC ou fibrociment, enduit avec nuancier, brique ou plaquette de parement : la façade isolée prend le visage que vous voulez.",
   },
   {
     title: "Une entreprise du Nord",
-    text: `Installés à ${company.address.city}, nous connaissons les maisons de la région et restons joignables directement par téléphone.`,
+    text: `Installés à ${company.address.city}, nous intervenons dans tout le département du Nord (59) et restons joignables directement par téléphone.`,
   },
 ];
 
@@ -38,10 +46,10 @@ export function Commitments() {
             eyebrow="Pourquoi CJP Isolation"
             title={
               <>
-                Penser la maison <Accent>comme un tout.</Accent>
+                Pour un meilleur DPE, <Accent>une seule solution.</Accent>
               </>
             }
-            intro="Une maison perd sa chaleur par les murs, la toiture, les sols et les ouvertures. Traiter ces points ensemble, c'est éviter les travaux qui se contredisent."
+            intro="Une maison perd sa chaleur par les murs, la toiture, les sols et les ouvertures. CJP Isolation traite ces points ensemble pour améliorer la performance énergétique de votre logement et son DPE."
           />
           <PhotoFrame
             photo={photos.maisonNuit}
