@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Tokens de design CJP Isolation
+   Couleurs dérivées du logo : anthracite (toit, socle, lettres) et
+   orange (carré « cjp », mot « ISOLATION »).
+   Règle : l'orange est réservé aux appels à l'action et aux repères.
+------------------------------------------------------------------- */
+@theme {
+  --color-ink: #1e1c1b;          /* fonds sombres */
+  --color-anthracite: #2b2929;   /* anthracite du logo, textes */
+  --color-stone: #f3f0ea;        /* fond principal, pierre claire */
+  --color-sand: #e8e2d8;         /* fonds secondaires */
+  --color-concrete: #d6cfc3;     /* filets, bordures */
+  --color-graphite: #5e5a55;     /* textes secondaires sur fond clair (AA) */
+  --color-mist: #bdb6ab;         /* textes secondaires sur fond sombre (AA) */
+  --color-orange: #f58135;       /* orange du logo : boutons (texte anthracite) */
+  --color-orange-vif: #ff6600;   /* orange « ISOLATION » : décors uniquement */
+  --color-orange-deep: #a9480c;  /* orange lisible sur fond clair (AA) */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-stone text-anthracite font-sans antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection { @apply bg-orange text-anthracite; }
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@utility container-site {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 88rem;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Petit libellé en capitales espacées, façon cartouche de plan d'architecte */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Mot en italique serif dans les titres */
+@utility accent-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-1.5rem); } to { opacity: 1; transform: none; } }
+
+/* ------------------------------------------------------------------
+   Hero de l'accueil : agrandissement de la photo au défilement,
+   en CSS pur (scroll-driven animations). Sans support ou si l'utilisateur
+   préfère réduire les animations, la photo reste simplement encadrée.
+------------------------------------------------------------------- */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .hero-expand .hero-track {
+      height: 185svh;
+      view-timeline: --hero block;
+    }
+    .hero-expand .hero-frame,
+    .hero-expand .hero-zoom,
+    .hero-expand .hero-veil,
+    .hero-expand .hero-hint {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --hero;
+    }
+    .hero-expand .hero-frame { animation-name: hero-frame; animation-range: contain 0% contain 75%; }
+    .hero-expand .hero-zoom { animation-name: hero-zoom; animation-range: contain 0% contain 75%; }
+    .hero-expand .hero-veil { animation-name: hero-veil; animation-range: contain 15% contain 65%; }
+    .hero-expand .hero-hint { display: flex; animation-name: hero-hint; animation-range: contain 0% contain 12%; }
+  }
+}
+@keyframes hero-frame {
+  from { clip-path: inset(20% 4% 10% 52% round 20px); }
+  to { clip-path: inset(0% 0% 0% 0% round 0px); }
+}
+@keyframes hero-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes hero-veil { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-hint { from { opacity: 1; } to { opacity: 0; } }
