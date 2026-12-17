@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Instrument_Serif, Inter } from "next/font/google";
-import { MotionProvider } from "@/components/layout/motion-provider";
+import { Instrument_Sans } from "next/font/google";
 import { MobileCtaBar } from "@/components/layout/mobile-cta-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -8,15 +7,13 @@ import { company } from "@/data/company";
 import { JsonLd, localBusinessJsonLd, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-// Polices auto-hébergées par Next.js (aucun appel à Google côté visiteur).
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap", axes: ["wdth"] });
-const instrument = Instrument_Serif({
+// Police auto-hébergée par Next.js (aucun appel à Google côté visiteur).
+// Variable en graisse et en largeur : titres condensés, texte courant normal.
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  weight: "400",
-  style: ["italic"],
-  variable: "--font-instrument",
+  variable: "--font-instrument-sans",
   display: "swap",
+  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -38,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${inter.variable} ${archivo.variable} ${instrument.variable}`}>
+    <html lang="fr" className={instrumentSans.variable}>
       <body>
         <a
           href="#contenu"
@@ -47,12 +44,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Aller au contenu
         </a>
         <JsonLd data={localBusinessJsonLd()} />
-        <MotionProvider>
-          <SiteHeader />
-          <main id="contenu">{children}</main>
-          <SiteFooter />
-          <MobileCtaBar />
-        </MotionProvider>
+        <SiteHeader />
+        <main id="contenu">{children}</main>
+        <SiteFooter />
+        <MobileCtaBar />
       </body>
     </html>
   );

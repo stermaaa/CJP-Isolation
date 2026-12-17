@@ -10,29 +10,32 @@ type Props = {
   className?: string;
 };
 
-/** En-tête de section : libellé + titre H2 (avec mot en italique serif) + chapeau. */
+/** En-tête de section : libellé numéroté + titre H2 condensé + chapeau. */
 export function SectionHeading({ eyebrow, title, intro, id, tone = "light", align = "left", className }: Props) {
   return (
-    <div className={cn(align === "center" && "mx-auto text-center", "max-w-3xl", className)}>
+    <div className={cn(align === "center" && "mx-auto text-center", "max-w-4xl", className)}>
       <p
         className={cn(
-          "eyebrow flex items-center gap-3",
-          align === "center" && "justify-center",
+          "eyebrow inline-flex items-center gap-2.5",
           tone === "dark" ? "text-orange" : "text-orange-deep",
         )}
       >
-        <span aria-hidden="true" className="h-px w-8 bg-current" />
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
         {eyebrow}
       </p>
-      <h2
-        id={id}
-        className="mt-5 font-display text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.02] font-medium tracking-[-0.03em]"
-      >
+      <h2 id={id} className="mt-6 font-display text-h2">
         {title}
       </h2>
       {intro && (
-        <p className={cn("mt-6 text-lg leading-relaxed", tone === "dark" ? "text-stone/70" : "text-graphite")}>{intro}</p>
+        <p className={cn("mt-7 max-w-2xl text-lead", tone === "dark" ? "text-stone/70" : "text-graphite", align === "center" && "mx-auto")}>
+          {intro}
+        </p>
       )}
     </div>
   );
+}
+
+/** Mot ou fin de titre mis en valeur (orange lisible selon le fond). */
+export function Accent({ children, tone = "light" }: { children: React.ReactNode; tone?: "light" | "dark" }) {
+  return <span className={tone === "dark" ? "text-orange" : "text-orange-deep"}>{children}</span>;
 }

@@ -12,7 +12,7 @@ export type Service = {
   tagline: string;
   summary: string;
   items: string[];
-  image: { src: string; alt: string; position?: string };
+  image: { src: string; alt: string; position?: string; credit?: string };
 };
 
 export const services: Service[] = [
@@ -27,9 +27,10 @@ export const services: Service[] = [
       "Un isolant posé sur les murs extérieurs, puis une finition au choix : la maison est isolée sans perdre de surface habitable, et sa façade est entièrement refaite.",
     items: ["Enduit avec nuancier", "Bardage PVC", "Bardage fibrociment", "Plaquettes de parement"],
     image: {
-      src: "/images/illustrations/facade-bardage-sombre.jpg",
-      alt: "Façade contemporaine habillée d'un bardage sombre (photo d'illustration)",
-      position: "50% 40%",
+      src: "/images/chantier/echafaudage-ravalement-facade.jpg",
+      alt: "Immeuble sous échafaudage pendant des travaux de façade (photo d'illustration)",
+      position: "50% 35%",
+      credit: "Sebleouf, CC BY-SA 4.0",
     },
   },
   {
@@ -43,9 +44,9 @@ export const services: Service[] = [
       "Murs, toiture, combles perdus ou planchers bas : nous identifions les points faibles de votre logement et proposons l'isolation adaptée à chacun.",
     items: ["Isolation des murs", "Toitures et rampants", "Combles perdus", "Planchers bas"],
     image: {
-      src: "/images/illustrations/combles-amenages.jpg",
-      alt: "Combles aménagés et lumineux sous une toiture en pente (photo d'illustration)",
-      position: "40% 50%",
+      src: "/images/chantier/pose-laine-isolante.jpg",
+      alt: "Pose de panneaux de laine isolante entre les montants d'une ossature (photo d'illustration)",
+      position: "35% 50%",
     },
   },
   {

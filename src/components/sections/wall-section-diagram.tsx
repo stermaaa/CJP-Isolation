@@ -42,11 +42,11 @@ export function WallSectionDiagram({ className }: { className?: string }) {
         </defs>
 
         {/* Repère extérieur / intérieur */}
-        <text x="20" y="18" className="fill-current text-[11px] tracking-[0.16em] uppercase opacity-60">
-          Ext.
+        <text x="20" y="18" className="fill-current opacity-60" fontSize={12}>
+          Extérieur
         </text>
-        <text x="292" y="18" className="fill-current text-[11px] tracking-[0.16em] uppercase opacity-60">
-          Int.
+        <text x="262" y="18" className="fill-current opacity-60" fontSize={12}>
+          Intérieur
         </text>
 
         {/* Finition (orange, comme le carré du logo) */}
@@ -66,10 +66,10 @@ export function WallSectionDiagram({ className }: { className?: string }) {
           <g key={l.label}>
             <circle cx={l.x + l.w / 2} cy={l.y} r="3.5" fill="currentColor" />
             <line x1={l.x + l.w / 2} y1={l.y} x2="360" y2={l.y} stroke="currentColor" strokeWidth="0.75" strokeDasharray="2 3" />
-            <text x="372" y={l.y - 2} className="fill-current font-display text-[17px] font-medium">
+            <text x="372" y={l.y - 2} className="fill-current font-display" fontSize={19}>
               {l.label}
             </text>
-            <text x="372" y={l.y + 18} className="fill-current text-[13px] opacity-60">
+            <text x="372" y={l.y + 18} className="fill-current opacity-60" fontSize={13}>
               {l.sub}
             </text>
           </g>

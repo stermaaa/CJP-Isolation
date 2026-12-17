@@ -5,7 +5,7 @@ import { FaqSection } from "@/components/sections/faq-section";
 import { HomeHero } from "@/components/sections/home-hero";
 import { ProcessSteps } from "@/components/sections/process-steps";
 import { ServiceArea } from "@/components/sections/service-area";
-import { ServicesShowcase } from "@/components/sections/services-showcase";
+import { ServicesBento } from "@/components/sections/services-bento";
 import { homeFaq } from "@/data/faq";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <ServicesShowcase />
+      <ServicesBento />
       <Commitments />
       <ProcessSteps />
       <ServiceArea />

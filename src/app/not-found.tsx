@@ -1,31 +1,31 @@
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
+import { CtaLink } from "@/components/ui/cta-link";
 import { services } from "@/data/services";
 
 export default function NotFound() {
   return (
-    <section className="container-site flex min-h-[80svh] flex-col justify-center pt-32 pb-20">
+    <section className="container-site flex min-h-[85svh] flex-col justify-center pt-36 pb-24">
       <p className="eyebrow text-orange-deep">Erreur 404</p>
-      <h1 className="mt-5 max-w-3xl font-display text-[clamp(2.4rem,6vw,4.5rem)] leading-[1] font-medium tracking-[-0.035em]">
-        Cette page n&apos;existe pas <span className="accent-serif">ou plus.</span>
+      <h1 className="mt-6 max-w-4xl font-display text-display">
+        Cette page n&apos;existe pas <span className="text-orange-deep">ou plus.</span>
       </h1>
-      <p className="mt-6 max-w-xl text-lg text-graphite">
+      <p className="mt-8 max-w-xl text-lead text-graphite">
         Le site de CJP Isolation fait peau neuve. Vous trouverez sans doute ce que vous cherchez ci-dessous.
       </p>
-      <ul className="mt-10 flex flex-wrap gap-3">
-        <li>
-          <Link href="/" className={buttonVariants({ variant: "dark" })}>
-            Accueil
-          </Link>
-        </li>
+      <div className="mt-12 flex flex-wrap items-center gap-3">
+        <CtaLink href="/" variant="dark">
+          Retour à l&apos;accueil
+        </CtaLink>
         {services.map((s) => (
-          <li key={s.slug}>
-            <Link href={s.href} className={buttonVariants({ variant: "outline" })}>
-              {s.shortTitle}
-            </Link>
-          </li>
+          <Link
+            key={s.slug}
+            href={s.href}
+            className="inline-flex h-12 items-center rounded-full border border-anthracite/20 px-6 font-semibold transition-colors duration-200 hover:border-anthracite/60"
+          >
+            {s.shortTitle}
+          </Link>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }
