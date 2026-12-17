@@ -18,8 +18,12 @@ export function ScrollProgress({
 }: React.ComponentProps<"section"> & {
   /** Seuil à partir duquel l'attribut data-expanded est posé. */
   expandAt?: number;
-  /** sticky : de l'entrée à la fin d'une section plus haute que l'écran ; exit : pendant que la section quitte l'écran. */
-  range?: "sticky" | "exit";
+  /**
+   * sticky : du haut à la fin d'une section plus haute que l'écran ;
+   * exit : pendant que la section quitte l'écran ;
+   * view : de son entrée par le bas à sa sortie par le haut.
+   */
+  range?: "sticky" | "exit" | "view";
 }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -36,8 +40,10 @@ export function ScrollProgress({
     const update = () => {
       frame = 0;
       const rect = el.getBoundingClientRect();
-      const travel = range === "exit" ? el.offsetHeight : el.offsetHeight - window.innerHeight;
-      const p = travel > 0 ? Math.min(1, Math.max(0, -rect.top / travel)) : 1;
+      const vh = window.innerHeight;
+      const travel = range === "exit" ? el.offsetHeight : range === "view" ? el.offsetHeight + vh : el.offsetHeight - vh;
+      const start = range === "view" ? vh - rect.top : -rect.top;
+      const p = travel > 0 ? Math.min(1, Math.max(0, start / travel)) : 1;
       el.style.setProperty("--p", p.toFixed(4));
       el.toggleAttribute("data-expanded", p >= expandAt);
     };

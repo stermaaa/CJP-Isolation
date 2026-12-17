@@ -308,6 +308,113 @@
   }
 }
 
+/* ------------------------------------------------------------------
+   Étapes en défilement horizontal épinglé (ProcessSteps).
+------------------------------------------------------------------- */
+.hs {
+  --card: min(80vw, 30rem);
+  --gap: 1.25rem;
+  --pad: max(1.25rem, calc((100vw - 80rem) / 2 + 1.5rem));
+}
+.hs-stage { padding-block: 6rem; }
+.hs-track {
+  display: flex;
+  gap: var(--gap);
+  padding-inline: var(--pad);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.hs-card { flex: 0 0 var(--card); scroll-snap-align: center; }
+.hs-photo { height: min(22rem, 36svh); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hs { height: calc(var(--n) * 70svh); }
+  .hs-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 5.5rem 2rem;
+  }
+  .hs-track {
+    overflow: visible;
+    width: max-content;
+    translate: calc(var(--p) * -1 * (var(--n) * var(--card) + (var(--n) - 1) * var(--gap) + 2 * var(--pad) - 100vw)) 0;
+    will-change: translate;
+  }
+  .hs-bar { scale: var(--p) 1; }
+}
+
+/* ------------------------------------------------------------------
+   Bento des engagements + halo qui suit la souris (.spotlight).
+------------------------------------------------------------------- */
+.bento { display: grid; gap: 1rem; }
+/* Mobile : carrousel horizontal à aimantation plutôt qu'une pile de cartes. */
+@media (max-width: 639px) {
+  .bento, .svc-row {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+  }
+  .bento > li, .svc-row > li { flex: 0 0 84%; scroll-snap-align: start; }
+  .bento > .bento-photo-a, .bento > .bento-photo-b { min-height: 26rem; }
+}
+@media (min-width: 640px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento-photo-a, .bento-photo-b { grid-column: span 2; }
+}
+@media (min-width: 1024px) {
+  .bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "a a t1 t2"
+      "a a t3 t4"
+      "t5 t6 b b";
+  }
+  .bento-photo-a { grid-area: a; }
+  .bento-photo-b { grid-area: b; }
+  .bento-1 { grid-area: t1; } .bento-2 { grid-area: t2; } .bento-3 { grid-area: t3; }
+  .bento-4 { grid-area: t4; } .bento-5 { grid-area: t5; } .bento-6 { grid-area: t6; }
+}
+.bento-tile {
+  position: relative;
+  border-radius: 2rem;
+  background: var(--color-paper);
+  padding: 1.75rem;
+  box-shadow: inset 0 0 0 1px rgb(43 41 41 / 0.06);
+  transition: translate 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
+}
+.bento-tile:hover { translate: 0 -4px; box-shadow: inset 0 0 0 1px rgb(245 129 53 / 0.35), var(--shadow-header); }
+.spotlight { isolation: isolate; overflow: hidden; }
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, -30%), rgb(245 129 53 / 0.14), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.spotlight:hover::before { opacity: 1; }
+
+/* Galerie : colonnes qui défilent à des vitesses différentes (PhotoGallery). */
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-col { will-change: translate; }
+  .gallery-col[data-col="0"] { translate: 0 calc((0.5 - var(--p)) * 5rem); }
+  .gallery-col[data-col="1"] { translate: 0 calc((var(--p) - 0.5) * 9rem); }
+  .gallery-col[data-col="2"] { translate: 0 calc((0.5 - var(--p)) * 7rem); }
+}
+
 /* Fondu d'entrée à chaque changement de page (app/template.tsx). Remplissage
    « backwards » : aucune transformation ne reste appliquée après l'animation. */
 @media (prefers-reduced-motion: no-preference) {

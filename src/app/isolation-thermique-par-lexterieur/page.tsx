@@ -4,6 +4,7 @@ import { IteStepsDiagram } from "@/components/diagrams/ite-steps-diagram";
 import { ThermalBridgeDiagram } from "@/components/diagrams/thermal-bridge-diagram";
 import { PageHero } from "@/components/page/page-hero";
 import { FeatureCards, Section } from "@/components/page/prose-split";
+import { PhotoGallery } from "@/components/sections/photo-gallery";
 import { CtaBand } from "@/components/sections/cta-band";
 import { FaqSection } from "@/components/sections/faq-section";
 import { Accent } from "@/components/ui/section-heading";
@@ -21,29 +22,34 @@ export const metadata = pageMetadata({
 
 const benefits = [
   {
+    image: photos.maisonOssature,
     title: "Aucune surface perdue",
     text: "L'isolant est posé à l'extérieur : les pièces gardent leurs dimensions, et vous n'avez pas à vider la maison.",
   },
   {
+    image: photos.isolantProjete,
     title: "Une enveloppe continue",
     text: "L'isolant passe devant les planchers et les murs de refend, là où l'isolation intérieure est interrompue.",
   },
   {
+    image: photos.facadeEchafaudage,
     title: "Une façade rénovée",
     text: "Le chantier isole et refait l'aspect de la maison en une seule intervention, avec la finition de votre choix.",
   },
 ];
 
 const finishes = [
-  { tag: "Finition", title: "Enduit", text: "La finition la plus courante, en différentes teintes et grains, à choisir dans un nuancier." },
+  { tag: "Finition", image: photos.enduitTruelle, title: "Enduit", text: "La finition la plus courante, en différentes teintes et grains, à choisir dans un nuancier." },
   {
     tag: "Finition",
+    image: photos.maisonBois,
     title: "Bardage bois ou PVC",
     text: "Des lames rapportées sur l'isolant : l'aspect chaleureux du bois, ou le rendu net et l'entretien simple du PVC.",
   },
-  { tag: "Finition", title: "Bardage fibrociment", text: "Des lames ou panneaux au rendu plus minéral, dans des teintes variées." },
+  { tag: "Finition", image: photos.maisonBardageNoir, title: "Bardage fibrociment", text: "Des lames ou panneaux au rendu plus minéral, dans des teintes variées." },
   {
     tag: "Finition",
+    image: photos.maisonPorteBleue,
     title: "Plaquettes de parement",
     text: "De fines plaquettes collées sur l'isolant : la solution pour retrouver un aspect brique, typique du Nord.",
   },
@@ -124,11 +130,19 @@ export default function ItePage() {
         <IteStepsDiagram />
       </Section>
 
+      <PhotoGallery
+        title={
+          <>
+            Façades, enduits, bardages&nbsp;: <Accent tone="dark">l&apos;isolation qui se voit.</Accent>
+          </>
+        }
+        images={[photos.maisonCrepuscule, photos.facadeEchafaudage, photos.enduitTruelle, photos.maisonBardageNoir, photos.maisonEchafaudage, photos.maisonBois, photos.maisonGarage, photos.chantier, photos.maisonEclairee]}
+      />
       <FaqSection
         items={iteFaq}
         title={
           <>
-            Isolation extérieure : <Accent>vos questions.</Accent>
+            Isolation extérieure&nbsp;: <Accent>vos questions.</Accent>
           </>
         }
       />

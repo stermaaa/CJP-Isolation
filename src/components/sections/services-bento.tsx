@@ -74,7 +74,7 @@ export function ServicesBento() {
                   </Link>
                 </h3>
                 <p className="mt-4 max-w-md text-stone/80">{s.summary}</p>
-                <ul className="mt-5 flex flex-wrap gap-2">
+                <ul className="mt-5 hidden flex-wrap gap-2 sm:flex">
                   {s.items.map((item) => (
                     <li key={item} className="rounded-full bg-stone/12 px-3 py-1 text-sm text-stone ring-1 ring-stone/15 backdrop-blur">
                       {item}

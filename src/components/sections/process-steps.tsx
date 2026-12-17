@@ -1,18 +1,46 @@
+// « Votre projet, étape par étape » en défilement horizontal épinglé, inspiré
+// des « Horizontal Scroll Gallery » / « Sticky Scroll » de 21st.dev : la
+// section reste à l'écran et les étapes défilent de droite à gauche au rythme
+// du défilement vertical, avec une barre de progression.
+// Sans animation (réduction demandée) : simple rangée défilable au doigt.
+import Image from "next/image";
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
+import { photos, type Photo } from "@/data/photos";
+import { ScrollProgress } from "./scroll-progress";
 
 /**
  * Déroulé d'un projet. Formulation générique à faire confirmer par l'entreprise
  * (voir CONTENT_CHECKLIST.md, « Déroulé d'un chantier type »).
  */
-export const processSteps = [
-  { title: "Vous nous présentez votre projet", text: "Par téléphone ou via la demande de devis en ligne : quelques informations suffisent pour commencer." },
-  { title: "Nous étudions votre logement", text: "Nous faisons le point sur l'existant et vos attentes pour identifier la solution la plus pertinente." },
-  { title: "Vous recevez un devis détaillé", text: "Travaux, matériaux et finitions sont décrits clairement. Le devis est gratuit et sans engagement." },
-  { title: "Nous réalisons les travaux", text: "Nos équipes interviennent chez vous, puis nous faisons le point ensemble à la fin du chantier." },
+export const processSteps: { title: string; text: string; image: Photo }[] = [
+  {
+    title: "Vous nous présentez votre projet",
+    text: "Par téléphone ou via la demande de devis en ligne : quelques informations suffisent pour commencer.",
+    image: photos.maisonPorteBleue,
+  },
+  {
+    title: "Nous étudions votre logement",
+    text: "Nous faisons le point sur l'existant et vos attentes pour identifier la solution la plus pertinente.",
+    image: photos.chantierPlans,
+  },
+  {
+    title: "Vous recevez un devis détaillé",
+    text: "Travaux, matériaux et finitions sont décrits clairement. Le devis est gratuit et sans engagement.",
+    image: photos.murOsb,
+  },
+  {
+    title: "Nous réalisons les travaux",
+    text: "Nos équipes interviennent chez vous, puis nous faisons le point ensemble à la fin du chantier.",
+    image: photos.facadeEchafaudage,
+  },
+  {
+    title: "Vous profitez de votre maison",
+    text: "Une maison mieux isolée, plus agréable à vivre en hiver comme en été.",
+    image: photos.salonCheminee,
+  },
 ];
 
 export function ProcessSteps({
-  steps = processSteps,
   eyebrow = "Votre projet, étape par étape",
   title = (
     <>
@@ -20,31 +48,56 @@ export function ProcessSteps({
     </>
   ),
 }: {
-  steps?: { title: string; text: string }[];
   eyebrow?: string;
   title?: React.ReactNode;
 }) {
   return (
-    <section aria-labelledby="process-title" className="bg-ink py-24 text-stone lg:py-36">
-      <div className="container-site">
-        <SectionHeading id="process-title" tone="dark" eyebrow={eyebrow} title={title} />
-        <ol className="mt-16 grid gap-4 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <li key={s.title} className="reveal flex flex-col rounded-3xl bg-ink-soft p-7 ring-1 ring-stone/[0.06] lg:p-8">
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="font-display text-6xl text-orange tabular-nums">
+    <ScrollProgress
+      aria-labelledby="process-title"
+      className="hs bg-ink text-stone"
+      style={{ "--n": processSteps.length } as React.CSSProperties}
+    >
+      <div className="hs-stage">
+        <div className="container-site flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading id="process-title" tone="dark" eyebrow={eyebrow} title={title} />
+          <div aria-hidden="true" className="hs-meter hidden w-56 shrink-0 lg:block">
+            <div className="h-px w-full bg-stone/15">
+              <div className="hs-bar h-px origin-left bg-orange" />
+            </div>
+            <p className="mt-3 text-sm text-stone/55">Faites défiler pour avancer</p>
+          </div>
+        </div>
+
+        <ol className="hs-track mt-10 lg:mt-14">
+          {processSteps.map((s, i) => (
+            <li key={s.title} className="hs-card group">
+              <figure data-unveil className="relative overflow-hidden rounded-[1.75rem] bg-ink-soft">
+                <div className="hs-photo relative">
+                  <Image
+                    src={s.image.src}
+                    alt={s.image.alt}
+                    fill
+                    sizes="(min-width: 640px) 30rem, 80vw"
+                    className="object-cover transition-[scale] duration-[1.4s] ease-out-expo group-hover:scale-[1.05]"
+                    style={{ objectPosition: s.image.position }}
+                  />
+                </div>
+                <figcaption className="absolute top-4 left-4 rounded-full bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md">
+                  Photo d&apos;illustration
+                </figcaption>
+                <span
+                  aria-hidden="true"
+                  className="absolute right-4 bottom-4 grid size-14 place-items-center rounded-full bg-orange font-display text-2xl text-anthracite tabular-nums"
+                >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                {i < steps.length - 1 && (
-                  <span aria-hidden="true" className="hidden h-px flex-1 bg-gradient-to-r from-stone/25 to-transparent lg:block" />
-                )}
-              </div>
-              <h3 className="mt-12 font-display text-title">{s.title}</h3>
-              <p className="mt-3 leading-relaxed text-stone/65">{s.text}</p>
+              </figure>
+              <h3 className="mt-6 font-display text-title">{s.title}</h3>
+              <p className="mt-2 max-w-sm leading-relaxed text-stone/65">{s.text}</p>
             </li>
           ))}
         </ol>
       </div>
-    </section>
+    </ScrollProgress>
   );
 }

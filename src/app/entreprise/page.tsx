@@ -1,6 +1,7 @@
 import { PageHero } from "@/components/page/page-hero";
 import { FeatureCards, Section } from "@/components/page/prose-split";
 import { Commitments } from "@/components/sections/commitments";
+import { PhotoGallery } from "@/components/sections/photo-gallery";
 import { CtaBand } from "@/components/sections/cta-band";
 import { ProcessSteps } from "@/components/sections/process-steps";
 import { ServiceArea } from "@/components/sections/service-area";
@@ -40,10 +41,18 @@ export default function EntreprisePage() {
         }
         intro="Murs, toiture, planchers, façade et ouvertures : traiter l'ensemble de l'enveloppe avec une seule entreprise, c'est éviter les travaux qui se contredisent."
       >
-        <FeatureCards items={services.map((s) => ({ tag: s.index, title: s.title, text: s.summary }))} />
+        <FeatureCards items={services.map((s) => ({ tag: s.index, title: s.title, text: s.summary, image: s.image }))} />
       </Section>
       <Commitments />
       <ProcessSteps />
+      <PhotoGallery
+        title={
+          <>
+            Nos métiers <Accent tone="dark">en images.</Accent>
+          </>
+        }
+        images={[photos.couvreur, photos.maisonCrepuscule, photos.artisanPerceuse, photos.salonCheminee, photos.poseTuiles, photos.chantierPlans, photos.outils, photos.maisonBois, photos.enduitTruelle]}
+      />
       <ServiceArea />
       <CtaBand />
     </>

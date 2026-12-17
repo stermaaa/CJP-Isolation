@@ -1,6 +1,8 @@
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { company } from "@/data/company";
+import { ClipboardList, FileText, MapPin, Palette, Scale, Users } from "lucide-react";
 import { PhotoFrame } from "@/components/ui/photo-frame";
+import { Spotlight } from "@/components/ui/spotlight";
 import { photos } from "@/data/photos";
 
 /**
@@ -36,51 +38,64 @@ const points = [
   },
 ];
 
+const icons = [Users, FileText, Scale, ClipboardList, Palette, MapPin];
+
+/**
+ * Grille « bento » (inspirée des Bento Grid / Spotlight Card de 21st.dev) :
+ * deux grandes photos et six engagements, avec un halo qui suit la souris.
+ */
 export function Commitments() {
   return (
     <section aria-labelledby="why-title" className="bg-sand/70 py-24 lg:py-36">
-      <div className="container-site grid gap-16 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-5">
+      <div className="container-site">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <SectionHeading
             id="why-title"
             eyebrow="Pourquoi CJP Isolation"
+            className="lg:col-span-7"
             title={
               <>
                 Pour un meilleur DPE, <Accent>une seule solution.</Accent>
               </>
             }
-            intro="Une maison perd sa chaleur par les murs, la toiture, les sols et les ouvertures. CJP Isolation traite ces points ensemble pour améliorer la performance énergétique de votre logement et son DPE."
           />
-          <PhotoFrame
-            photo={photos.maisonNuit}
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="reveal mt-12 aspect-[4/5] max-w-xl"
-          />
+          <p className="text-lead text-graphite lg:col-span-5 lg:pb-3">
+            Une maison perd sa chaleur par les murs, la toiture, les sols et les ouvertures. CJP Isolation traite ces
+            points ensemble pour améliorer la performance énergétique de votre logement et son DPE.
+          </p>
         </div>
 
-        <ol className="grid content-start gap-4 sm:grid-cols-2 lg:col-span-6 lg:col-start-7 lg:self-center">
-          {points.map((p, i) => (
-            <li
-              key={p.title}
-              className="reveal group flex flex-col rounded-3xl bg-paper p-7 shadow-hairline ring-1 ring-anthracite/[0.06] lg:p-8"
-            >
-              <span
-                aria-hidden="true"
-                className="grid size-11 place-items-center rounded-full bg-anthracite font-display text-lg text-orange tabular-nums"
-              >
-                {i + 1}
-              </span>
-              <h3 className="mt-10 font-display text-title">{p.title}</h3>
-              <p className="mt-3 leading-relaxed text-graphite">{p.text}</p>
-            </li>
-          ))}
+        <ul className="bento mt-14 lg:mt-20">
+          <li className="bento-photo-a">
+            <PhotoFrame photo={photos.salonCheminee} sizes="(min-width: 1024px) 50vw, 100vw" className="h-full min-h-80 rounded-[2rem]">
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
+              <p className="absolute inset-x-6 bottom-6 font-display text-3xl text-stone lg:inset-x-8 lg:bottom-8 lg:text-4xl">
+                Isoler, c&apos;est d&apos;abord <span className="text-orange">gagner en confort.</span>
+              </p>
+            </PhotoFrame>
+          </li>
+          {points.map((p, i) => {
+            const Icon = icons[i];
+            return (
+              <Spotlight key={p.title} className={`bento-tile reveal bento-${i + 1}`}>
+                <span className="grid size-12 place-items-center rounded-2xl bg-anthracite text-orange">
+                  <Icon aria-hidden="true" className="size-5" />
+                </span>
+                <h3 className="mt-8 font-display text-title">{p.title}</h3>
+                <p className="mt-3 leading-relaxed text-graphite">{p.text}</p>
+              </Spotlight>
+            );
+          })}
+          <li className="bento-photo-b">
+            <PhotoFrame photo={photos.chantierPlans} sizes="(min-width: 1024px) 50vw, 100vw" className="h-full min-h-72 rounded-[2rem]" />
+          </li>
           {company.certifications.map((c) => (
-            <li key={c.name} className="reveal rounded-3xl bg-paper p-7 ring-1 ring-anthracite/[0.06] lg:p-8">
+            <li key={c.name} className="bento-tile reveal">
               <h3 className="font-display text-title">{c.name}</h3>
               <p className="mt-3 leading-relaxed text-graphite">{c.detail}</p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

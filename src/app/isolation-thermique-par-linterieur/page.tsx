@@ -2,6 +2,7 @@ import { PhotoFrame } from "@/components/ui/photo-frame";
 import { ItiHouseDiagram } from "@/components/diagrams/iti-house-diagram";
 import { PageHero } from "@/components/page/page-hero";
 import { FeatureCards, Section } from "@/components/page/prose-split";
+import { PhotoGallery } from "@/components/sections/photo-gallery";
 import { CtaBand } from "@/components/sections/cta-band";
 import { FaqSection } from "@/components/sections/faq-section";
 import { ProcessSteps } from "@/components/sections/process-steps";
@@ -21,21 +22,25 @@ export const metadata = pageMetadata({
 const zones = [
   {
     tag: "Combles perdus",
+    image: photos.comblesIsolation,
     title: "Le grenier non habité",
     text: "Un isolant en vrac est soufflé sur le plancher du grenier, en couche régulière, sans toucher aux pièces de vie.",
   },
   {
     tag: "Toiture et rampants",
+    image: photos.chambreCombles,
     title: "Les combles aménagés",
     text: "L'isolant est posé entre et sous les chevrons, puis fermé par un pare-vapeur et des plaques de plâtre.",
   },
   {
     tag: "Murs",
+    image: photos.poseLaine,
     title: "Le doublage des murs",
     text: "Isolant, ossature et plaque de plâtre côté intérieur : la solution quand la façade doit rester telle quelle.",
   },
   {
     tag: "Plancher bas",
+    image: photos.murOsb,
     title: "Au-dessus d'une cave",
     text: "Des panneaux isolants sont fixés sous le plancher, depuis la cave, le vide sanitaire ou le garage.",
   },
@@ -112,11 +117,19 @@ export default function ItiPage() {
 
       <ProcessSteps />
 
+      <PhotoGallery
+        title={
+          <>
+            Combles, murs, rampants&nbsp;: <Accent tone="dark">du chantier au confort.</Accent>
+          </>
+        }
+        images={[photos.comblesIsolation, photos.salonCheminee, photos.isolantProjete, photos.bureauCombles, photos.renovationInterieure, photos.chambreCombles, photos.poseLaine, photos.salonBaies, photos.charpente]}
+      />
       <FaqSection
         items={itiFaq}
         title={
           <>
-            Isolation intérieure : <Accent>vos questions.</Accent>
+            Isolation intérieure&nbsp;: <Accent>vos questions.</Accent>
           </>
         }
       />

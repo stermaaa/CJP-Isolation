@@ -1,6 +1,7 @@
 import { WindowSectionDiagram } from "@/components/diagrams/window-section-diagram";
 import { PageHero } from "@/components/page/page-hero";
 import { FeatureCards, Section } from "@/components/page/prose-split";
+import { PhotoGallery } from "@/components/sections/photo-gallery";
 import { CtaBand } from "@/components/sections/cta-band";
 import { FaqSection } from "@/components/sections/faq-section";
 import { ProcessSteps } from "@/components/sections/process-steps";
@@ -18,10 +19,10 @@ export const metadata = pageMetadata({
 });
 
 const products = [
-  { tag: "01", title: "Fenêtres", text: "Fenêtres et portes-fenêtres sur mesure, en remplacement ou en neuf." },
-  { tag: "02", title: "Portes d'entrée", text: "Une entrée qui ferme bien, isole et donne le ton de la façade." },
-  { tag: "03", title: "Volets", text: "Des volets pour l'occultation, la protection et le confort d'été comme d'hiver." },
-  { tag: "04", title: "Portes de garage", text: "Des portes de garage adaptées à l'ouverture existante et à l'usage." },
+  { tag: "01", image: photos.fenetreBlanche, title: "Fenêtres", text: "Fenêtres et portes-fenêtres sur mesure, en remplacement ou en neuf." },
+  { tag: "02", image: photos.porteEntree, title: "Portes d'entrée", text: "Une entrée qui ferme bien, isole et donne le ton de la façade." },
+  { tag: "03", image: photos.facadeVolets, title: "Volets", text: "Des volets pour l'occultation, la protection et le confort d'été comme d'hiver." },
+  { tag: "04", image: photos.maisonGarage, title: "Portes de garage", text: "Des portes de garage adaptées à l'ouverture existante et à l'usage." },
 ];
 
 const materials = [
@@ -75,7 +76,7 @@ export default function MenuiseriePage() {
         eyebrow="Les matériaux"
         title={
           <>
-            PVC, bois ou aluminium : <Accent>à chacun ses atouts.</Accent>
+            PVC, bois ou aluminium&nbsp;: <Accent>à chacun ses atouts.</Accent>
           </>
         }
         intro="Le bon choix dépend des caractéristiques et du style de la maison, de sa localisation, de vos souhaits et de votre budget. Nous vous aidons à choisir."
@@ -98,11 +99,19 @@ export default function MenuiseriePage() {
 
       <ProcessSteps />
 
+      <PhotoGallery
+        title={
+          <>
+            Fenêtres, portes, volets&nbsp;: <Accent tone="dark">des ouvertures qui changent tout.</Accent>
+          </>
+        }
+        images={[photos.fenetreBanquette, photos.porteEntree, photos.fenetresFacade, photos.maisonEclairee, photos.fenetreBlanche, photos.poseFenetreToit, photos.maisonPorteBleue, photos.salonLumineux, photos.maisonGarage]}
+      />
       <FaqSection
         items={menuiserieFaq}
         title={
           <>
-            Menuiserie : <Accent>vos questions.</Accent>
+            Menuiserie&nbsp;: <Accent>vos questions.</Accent>
           </>
         }
       />
