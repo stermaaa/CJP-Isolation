@@ -24,17 +24,17 @@ export function CtaBand({
 }) {
   return (
     <section aria-labelledby="cta-title" className="px-3 pb-3 sm:px-4 sm:pb-4">
-      <div className="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-[#fff1e6] via-white to-[#eef4fa] px-6 py-20 text-anthracite ring-1 ring-black/[0.05] sm:px-12 lg:px-20 lg:py-32">
+      <div className="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-sand via-white to-[#f1f4f7] px-6 py-20 text-anthracite ring-1 ring-black/[0.05] sm:px-12 lg:px-20 lg:py-32">
         <FlickeringGrid
           aria-hidden="true"
           className="absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_80%_at_85%_20%,#000_10%,transparent_75%)]"
           squareSize={4}
           gridGap={6}
-          color="#f58135"
-          maxOpacity={0.22}
+          color="#a1a1aa"
+          maxOpacity={0.18}
           flickerChance={0.1}
         />
-        <div aria-hidden="true" className="pointer-events-none absolute -top-40 -right-20 -z-10 size-[40rem] rounded-full bg-[#ffd8bd]/70 blur-[120px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-40 -right-20 -z-10 size-[40rem] rounded-full bg-[#eee7e1]/70 blur-[120px]" />
         <svg
           aria-hidden="true"
           viewBox="0 0 1152 460"

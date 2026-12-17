@@ -49,7 +49,7 @@ export function MobileCtaBar() {
         </a>
         <Link
           href={quoteHref}
-          className="flex h-12 items-center justify-center gap-2 rounded-lg bg-orange text-sm font-semibold text-anthracite"
+          className="flex h-12 items-center justify-center gap-2 rounded-lg bg-anthracite text-sm font-semibold text-white"
         >
           <FileText className="size-4" aria-hidden="true" />
           Devis gratuit

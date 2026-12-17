@@ -86,7 +86,7 @@ export function SiteHeader() {
             href={company.phone.href}
             className={cn(
               "hidden items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold tabular-nums transition-colors duration-200 lg:inline-flex",
-              overDark ? "text-stone hover:text-orange" : "text-anthracite hover:text-orange-deep",
+              overDark ? "text-stone hover:text-orange" : "text-anthracite hover:text-graphite",
             )}
           >
             <Phone aria-hidden="true" className="size-4" />
@@ -129,7 +129,7 @@ export function SiteHeader() {
                       <li key={item.href} className="border-b border-stone/10">
                         <Link href={item.href} onClick={() => setOpen(false)} className="group flex items-baseline gap-4 py-4">
                           <span className="text-sm text-mist tabular-nums">0{i + 1}</span>
-                          <span className="font-display text-4xl transition-colors duration-200 group-hover:text-orange">
+                          <span className="font-display text-4xl transition-colors duration-200 group-hover:text-graphite">
                             {item.label}
                           </span>
                         </Link>
@@ -212,7 +212,7 @@ function DesktopNav({ pathname, overDark }: { pathname: string; overDark: boolea
                         className="object-cover transition-[scale] duration-700 ease-out-expo group-hover/card:scale-[1.06]"
                         style={{ objectPosition: s.image.position }}
                       />
-                      <span className="absolute top-3 right-3 grid size-9 place-items-center rounded-lg bg-paper text-anthracite transition-[rotate,background-color] duration-500 ease-out-expo group-hover/card:rotate-45 group-hover/card:bg-orange">
+                      <span className="absolute top-3 right-3 grid size-9 place-items-center rounded-lg bg-paper text-anthracite transition-[rotate,background-color] duration-500 ease-out-expo group-hover/card:rotate-45 group-hover/card:bg-anthracite group-hover/card:text-white">
                         <ArrowUpRight aria-hidden="true" className="size-4" />
                       </span>
                     </span>

@@ -11,7 +11,7 @@ export function ContactCards({ mailtoHref }: { mailtoHref?: string }) {
         <a href={company.phone.href} className={card}>
           <IconBadge icon={Phone} />
           <span className="eyebrow mt-8 text-graphite">Téléphone</span>
-          <span className="mt-3 font-display text-4xl tabular-nums group-hover:text-orange-deep">{company.phone.display}</span>
+          <span className="mt-3 font-display text-4xl tabular-nums group-hover:text-graphite">{company.phone.display}</span>
           <span className="mt-3 text-sm text-graphite">Le plus rapide pour parler de votre projet.</span>
         </a>
       </li>
@@ -19,7 +19,7 @@ export function ContactCards({ mailtoHref }: { mailtoHref?: string }) {
         <a href={mailtoHref ?? `mailto:${company.email}`} className={card}>
           <IconBadge icon={Mail} />
           <span className="eyebrow mt-8 text-graphite">E-mail</span>
-          <span className="mt-3 font-display text-2xl break-all group-hover:text-orange-deep">{company.email}</span>
+          <span className="mt-3 font-display text-2xl break-all group-hover:text-graphite">{company.email}</span>
           <span className="mt-3 text-sm text-graphite">Joignez des photos de votre maison si vous le souhaitez.</span>
         </a>
       </li>
@@ -27,7 +27,7 @@ export function ContactCards({ mailtoHref }: { mailtoHref?: string }) {
         <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className={card}>
           <IconBadge icon={MapPin} />
           <span className="eyebrow mt-8 text-graphite">Adresse</span>
-          <span className="mt-3 font-display text-2xl group-hover:text-orange-deep">
+          <span className="mt-3 font-display text-2xl group-hover:text-graphite">
             {company.address.street}
             <br />
             {company.address.postalCode} {company.address.city}

@@ -18,7 +18,7 @@ const initial: ContactState = { status: "idle" };
  * Server Action (Resend) : aucun succès n'est affiché si l'e-mail n'est pas
  * réellement parti.
  */
-export function ContactForm({ defaultProject }: { defaultProject?: (typeof projectTypes)[number] }) {
+export function ContactForm({ defaultProject, compact = false }: { defaultProject?: (typeof projectTypes)[number]; compact?: boolean }) {
   const [state, action, pending] = useActionState(sendContact, initial);
   const uid = useId();
   const values = "values" in state ? state.values : {};
@@ -61,16 +61,16 @@ export function ContactForm({ defaultProject }: { defaultProject?: (typeof proje
     ) : null;
 
   const input =
-    "mt-2 block w-full rounded-2xl border-0 bg-sand/70 px-4 py-3.5 text-base text-anthracite ring-1 ring-inset ring-border transition-[box-shadow,background-color] duration-200 placeholder:text-graphite/60 hover:bg-sand focus:bg-white focus:ring-2 focus:ring-orange focus:outline-none aria-invalid:ring-red-600";
+    cn("mt-1.5 block w-full rounded-xl border-0 bg-sand/70 px-4 text-base text-anthracite ring-1 ring-inset ring-border transition-[box-shadow,background-color] duration-200 placeholder:text-graphite/60 hover:bg-sand focus:bg-white focus:ring-2 focus:ring-anthracite/40 focus:outline-none aria-invalid:ring-red-600", compact ? "py-2.5" : "py-3.5");
   const label = "text-sm font-semibold text-anthracite";
 
   return (
     <form
       action={action}
       noValidate
-      className="relative overflow-hidden rounded-2xl bg-paper p-6 shadow-[0_30px_80px_-40px_rgb(0_0_0/0.35)] ring-1 ring-border sm:p-10"
+      className={cn("relative overflow-hidden rounded-2xl bg-paper p-6 shadow-[0_30px_80px_-40px_rgb(0_0_0/0.25)] ring-1 ring-border", compact ? "sm:p-7" : "sm:p-10")}
     >
-      <BorderBeam size={140} duration={9} colorFrom="#f58135" colorTo="#ffd2ad" borderWidth={2} />
+      <BorderBeam size={140} duration={9} colorFrom="#d4d4d8" colorTo="#f5c4a1" borderWidth={1.5} />
 
       {state.status === "unavailable" && (
         <div role="alert" className="mb-8 flex gap-3 rounded-2xl bg-orange/10 p-5 text-anthracite ring-1 ring-orange/40">
@@ -113,7 +113,7 @@ export function ContactForm({ defaultProject }: { defaultProject?: (typeof proje
 
       <fieldset>
         <legend className={label}>Votre projet</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className={cn("flex flex-wrap gap-2", compact ? "mt-2" : "mt-3")}>
           {projectTypes.map((p) => (
             <label key={p} className="cursor-pointer">
               <input
@@ -124,7 +124,7 @@ export function ContactForm({ defaultProject }: { defaultProject?: (typeof proje
                 className="peer sr-only"
                 aria-describedby={errors.project ? id("project-err") : undefined}
               />
-              <span className="inline-flex rounded-lg bg-sand/70 px-4 py-2 text-sm font-medium text-anthracite ring-1 ring-border transition-colors duration-200 peer-checked:bg-anthracite peer-checked:text-stone peer-checked:ring-anthracite peer-focus-visible:ring-2 peer-focus-visible:ring-orange hover:bg-sand">
+              <span className="inline-flex rounded-lg bg-sand/70 px-3.5 py-1.5 text-sm font-medium text-anthracite ring-1 ring-border transition-colors duration-200 peer-checked:bg-anthracite peer-checked:text-stone peer-checked:ring-anthracite peer-focus-visible:ring-2 peer-focus-visible:ring-anthracite/40 hover:bg-sand">
                 {p}
               </span>
             </label>
@@ -133,55 +133,55 @@ export function ContactForm({ defaultProject }: { defaultProject?: (typeof proje
         {err("project")}
       </fieldset>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2">
-        <div>
+      <div className={cn("grid", compact ? "mt-5 gap-x-4 gap-y-3 sm:grid-cols-12" : "mt-8 gap-5 sm:grid-cols-2")}>
+        <div className={cn(compact && "sm:col-span-6")}>
           <label htmlFor={id("firstName")} className={label}>
             Prénom
           </label>
           <input {...field("firstName")} autoComplete="given-name" required className={input} />
           {err("firstName")}
         </div>
-        <div>
+        <div className={cn(compact && "sm:col-span-6")}>
           <label htmlFor={id("lastName")} className={label}>
             Nom
           </label>
           <input {...field("lastName")} autoComplete="family-name" required className={input} />
           {err("lastName")}
         </div>
-        <div>
+        <div className={cn(compact && "sm:col-span-5")}>
           <label htmlFor={id("email")} className={label}>
             E-mail
           </label>
           <input {...field("email")} type="email" autoComplete="email" required className={input} />
           {err("email")}
         </div>
-        <div>
+        <div className={cn(compact && "sm:col-span-4")}>
           <label htmlFor={id("phone")} className={label}>
             Téléphone <span className="font-normal text-graphite">(facultatif)</span>
           </label>
           <input {...field("phone")} type="tel" autoComplete="tel" className={input} />
           {err("phone")}
         </div>
-        <div className="sm:col-span-2">
+        <div className={compact ? "sm:col-span-3" : "sm:col-span-2"}>
           <label htmlFor={id("postalCode")} className={label}>
-            Code postal du chantier <span className="font-normal text-graphite">(facultatif)</span>
+            {compact ? "Code postal" : "Code postal du chantier"} <span className="font-normal text-graphite">(facultatif)</span>
           </label>
           <input
             {...field("postalCode")}
             inputMode="numeric"
             autoComplete="postal-code"
             maxLength={5}
-            className={cn(input, "sm:max-w-48")}
+            className={cn(input, !compact && "sm:max-w-48")}
           />
           {err("postalCode")}
         </div>
-        <div className="sm:col-span-2">
+        <div className={compact ? "sm:col-span-12" : "sm:col-span-2"}>
           <label htmlFor={id("message")} className={label}>
             Votre message
           </label>
           <textarea
             {...field("message")}
-            rows={5}
+            rows={compact ? 3 : 5}
             required
             placeholder="Type de logement, surfaces approximatives, travaux envisagés…"
             className={cn(input, "resize-y")}
@@ -196,15 +196,15 @@ export function ContactForm({ defaultProject }: { defaultProject?: (typeof proje
         <input id={id("website")} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-6">
-        <label className="flex cursor-pointer items-start gap-3 text-sm text-graphite">
+      <div className={compact ? "mt-4" : "mt-6"}>
+        <label className={cn("flex cursor-pointer items-start gap-3 text-graphite", compact ? "text-xs" : "text-sm")}>
           <input
             type="checkbox"
             name="consent"
             defaultChecked={values.consent === "on"}
             aria-invalid={errors.consent ? true : undefined}
             aria-describedby={errors.consent ? id("consent-err") : undefined}
-            className="mt-0.5 size-5 shrink-0 accent-orange-deep"
+            className="mt-0.5 size-5 shrink-0 accent-anthracite"
           />
           <span>
             J&apos;accepte que CJP Isolation utilise ces informations pour me recontacter au sujet de ma demande.{" "}
@@ -216,15 +216,15 @@ export function ContactForm({ defaultProject }: { defaultProject?: (typeof proje
         {err("consent")}
       </div>
 
-      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className={cn("flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between", compact ? "mt-5" : "mt-8")}>
         <ShimmerButton
           type="submit"
           disabled={pending}
-          background="#f58135"
-          shimmerColor="#ffffff"
+          background="#18181b"
+          shimmerColor="#ffd2ad"
           shimmerDuration="2.6s"
       borderRadius="12px"
-          className="h-14 gap-2.5 border-white/25 px-8 text-base font-semibold text-anthracite disabled:cursor-wait disabled:opacity-80"
+          className={cn("gap-2.5 border-white/10 px-8 text-base font-semibold text-white disabled:cursor-wait disabled:opacity-80", compact ? "h-12" : "h-14")}
         >
           <span className="relative z-10 inline-flex items-center gap-2.5">
             {pending ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <Send className="size-4" aria-hidden="true" />}

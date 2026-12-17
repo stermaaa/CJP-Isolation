@@ -89,7 +89,7 @@ export function FeatureCards({
                 ) : null}
               </PhotoFrame>
             ) : null}
-            <h3 className="mt-6 font-display text-title transition-colors duration-300 group-hover:text-orange-deep">{it.title}</h3>
+            <h3 className="mt-6 font-display text-title transition-colors duration-300 group-hover:text-graphite">{it.title}</h3>
             <p className={cn("mt-2 leading-relaxed", muted)}>{it.text}</p>
           </li>
         ))}

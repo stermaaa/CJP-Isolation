@@ -46,7 +46,7 @@ export function ServiceArea() {
             <div className="rounded-xl bg-paper p-6 ring-1 ring-border">
               <dt className="eyebrow text-graphite">Téléphone</dt>
               <dd className="mt-4">
-                <a href={company.phone.href} className="inline-flex items-center gap-4 font-display text-3xl tabular-nums hover:text-orange-deep">
+                <a href={company.phone.href} className="inline-flex items-center gap-4 font-display text-3xl tabular-nums hover:text-graphite">
                   <IconBadge icon={Phone} size="sm" />
                   {company.phone.display}
                 </a>

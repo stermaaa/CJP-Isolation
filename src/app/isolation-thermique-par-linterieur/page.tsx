@@ -120,7 +120,7 @@ export default function ItiPage() {
       <PhotoGallery
         title={
           <>
-            Combles, murs, rampants&nbsp;: <Accent tone="dark">du chantier au confort.</Accent>
+            Combles, murs, rampants&nbsp;: <Accent>du chantier au confort.</Accent>
           </>
         }
         images={[photos.comblesIsolation, photos.salonCheminee, photos.isolantProjete, photos.bureauCombles, photos.renovationInterieure, photos.chambreCombles, photos.poseLaine, photos.salonBaies, photos.charpente]}

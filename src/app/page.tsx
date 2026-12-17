@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Commitments } from "@/components/sections/commitments";
-import { CtaBand } from "@/components/sections/cta-band";
 import { FaqSection } from "@/components/sections/faq-section";
+import { HomeContact } from "@/components/sections/home-contact";
 import { HomeHero } from "@/components/sections/home-hero";
 import { PhotoGallery } from "@/components/sections/photo-gallery";
 import { ProcessSteps } from "@/components/sections/process-steps";
@@ -24,6 +24,7 @@ export default function HomePage() {
       <HomeHero />
       <ServicesBento />
       <Commitments />
+      <ServiceArea />
       <ProcessSteps />
       <PhotoGallery
         tone="light"
@@ -34,9 +35,8 @@ export default function HomePage() {
         }
         images={[photos.couvreur, photos.salonCheminee, photos.maisonCrepuscule, photos.isolantProjete, photos.fenetreBanquette, photos.facadeEchafaudage, photos.maisonBardageNoir, photos.chambreCombles, photos.poseTuiles, photos.porteEntree, photos.enduitTruelle, photos.salonLumineux]}
       />
-      <ServiceArea />
       <FaqSection items={homeFaq} />
-      <CtaBand />
+      <HomeContact />
     </>
   );
 }

@@ -48,7 +48,7 @@ export default function EntreprisePage() {
       <PhotoGallery
         title={
           <>
-            Nos métiers <Accent tone="dark">en images.</Accent>
+            Nos métiers <Accent>en images.</Accent>
           </>
         }
         images={[photos.couvreur, photos.maisonCrepuscule, photos.artisanPerceuse, photos.salonCheminee, photos.poseTuiles, photos.chantierPlans, photos.outils, photos.maisonBois, photos.enduitTruelle]}

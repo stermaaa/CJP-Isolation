@@ -25,11 +25,11 @@ export function IconBadge({
         className,
       )}
     >
-      <ShineBorder borderWidth={1.5} duration={10} shineColor={["#f58135", "#ffd2ad"]} />
-      <svg viewBox="0 0 24 14" className="absolute top-1.5 left-1/2 h-1.5 w-3 -translate-x-1/2 text-orange/50">
+      <ShineBorder borderWidth={1.5} duration={10} shineColor={["#d4d4d8", "#a1a1aa"]} />
+      <svg viewBox="0 0 24 14" className="absolute top-1.5 left-1/2 h-1.5 w-3 -translate-x-1/2 text-mist/60">
         <path fill="currentColor" d="M0 9.3 12 0l12 9.3V14L12 4.7 0 14Z" />
       </svg>
-      <Icon className={cn("relative mt-1 text-orange-deep", size === "sm" ? "size-5" : size === "lg" ? "size-7" : "size-6")} strokeWidth={1.6} />
+      <Icon className={cn("relative mt-1 text-anthracite/80", size === "sm" ? "size-5" : size === "lg" ? "size-7" : "size-6")} strokeWidth={1.6} />
     </span>
   );
 }

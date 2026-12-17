@@ -44,7 +44,7 @@ export function ProcessSteps({
   eyebrow = "Votre projet, étape par étape",
   title = (
     <>
-      Du premier appel <Accent tone="dark">à la fin du chantier.</Accent>
+      Du premier appel <Accent>à la fin du chantier.</Accent>
     </>
   ),
 }: {
@@ -54,24 +54,24 @@ export function ProcessSteps({
   return (
     <ScrollProgress
       aria-labelledby="process-title"
-      className="snap-section hs bg-ink text-stone"
+      className="snap-section hs bg-paper text-anthracite"
       style={{ "--n": processSteps.length } as React.CSSProperties}
     >
       <div className="hs-stage">
         <div className="container-site flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading id="process-title" tone="dark" eyebrow={eyebrow} title={title} />
+          <SectionHeading id="process-title" eyebrow={eyebrow} title={title} />
           <div aria-hidden="true" className="hs-meter hidden w-56 shrink-0 lg:block">
-            <div className="h-px w-full bg-stone/15">
-              <div className="hs-bar h-px origin-left bg-orange" />
+            <div className="h-px w-full bg-anthracite/10">
+              <div className="hs-bar h-px origin-left bg-anthracite/60" />
             </div>
-            <p className="mt-3 text-sm text-stone/55">Faites défiler pour avancer</p>
+            <p className="mt-3 text-sm text-mist">Faites défiler pour avancer</p>
           </div>
         </div>
 
         <ol className="hs-track mt-10 lg:mt-14">
           {processSteps.map((s, i) => (
             <li key={s.title} className="hs-card group">
-              <figure data-unveil className="relative overflow-hidden rounded-2xl bg-ink-soft">
+              <figure data-unveil className="relative overflow-hidden rounded-2xl bg-sand">
                 <div className="hs-photo relative">
                   <Image
                     src={s.image.src}
@@ -87,13 +87,13 @@ export function ProcessSteps({
                 </figcaption>
                 <span
                   aria-hidden="true"
-                  className="absolute right-4 bottom-4 grid size-14 place-items-center rounded-lg bg-orange font-display text-2xl text-anthracite tabular-nums"
+                  className="absolute right-4 bottom-4 grid size-12 place-items-center rounded-lg bg-white/90 font-display text-xl text-anthracite tabular-nums shadow-sm backdrop-blur"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </figure>
               <h3 className="mt-6 font-display text-title">{s.title}</h3>
-              <p className="mt-2 max-w-sm leading-relaxed text-stone/65">{s.text}</p>
+              <p className="mt-2 max-w-sm leading-relaxed text-graphite">{s.text}</p>
             </li>
           ))}
         </ol>

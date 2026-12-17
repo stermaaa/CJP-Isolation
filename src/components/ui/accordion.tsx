@@ -39,7 +39,7 @@ export function AccordionTrigger({
         {children}
         <span
           aria-hidden="true"
-          className="relative grid size-10 shrink-0 place-items-center rounded-lg bg-sand transition-[transform,background-color] duration-300 ease-out-expo group-hover:bg-concrete group-data-[state=open]:rotate-45 group-data-[state=open]:bg-orange"
+          className="relative grid size-10 shrink-0 place-items-center rounded-lg bg-sand transition-[transform,background-color] duration-300 ease-out-expo group-hover:bg-concrete group-data-[state=open]:rotate-45 group-data-[state=open]:bg-anthracite group-data-[state=open]:text-white"
         >
           <span className="absolute h-0.5 w-3.5 rounded-lg bg-anthracite" />
           <span className="absolute h-3.5 w-0.5 rounded-lg bg-anthracite" />

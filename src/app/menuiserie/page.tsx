@@ -102,7 +102,7 @@ export default function MenuiseriePage() {
       <PhotoGallery
         title={
           <>
-            Fenêtres, portes, volets&nbsp;: <Accent tone="dark">des ouvertures qui changent tout.</Accent>
+            Fenêtres, portes, volets&nbsp;: <Accent>des ouvertures qui changent tout.</Accent>
           </>
         }
         images={[photos.fenetreBanquette, photos.porteEntree, photos.fenetresFacade, photos.maisonEclairee, photos.fenetreBlanche, photos.poseFenetreToit, photos.maisonPorteBleue, photos.salonLumineux, photos.maisonGarage]}

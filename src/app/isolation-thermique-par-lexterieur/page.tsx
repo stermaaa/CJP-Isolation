@@ -133,7 +133,7 @@ export default function ItePage() {
       <PhotoGallery
         title={
           <>
-            Façades, enduits, bardages&nbsp;: <Accent tone="dark">l&apos;isolation qui se voit.</Accent>
+            Façades, enduits, bardages&nbsp;: <Accent>l&apos;isolation qui se voit.</Accent>
           </>
         }
         images={[photos.maisonCrepuscule, photos.facadeEchafaudage, photos.enduitTruelle, photos.maisonBardageNoir, photos.maisonEchafaudage, photos.maisonBois, photos.maisonGarage, photos.chantier, photos.maisonEclairee]}

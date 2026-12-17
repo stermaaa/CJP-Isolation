@@ -7,7 +7,7 @@
 // Différences avec l'original : la photo démarre sous le titre et ne le recouvre jamais
 // (hauteur mesurée, --t0), aucun blocage du défilement, pas de framer-motion
 // (variable CSS --p), version fixe complète si l'on réduit les animations.
-import { AppWindow, ArrowDown, Check, Home, Layers } from "lucide-react";
+import { AppWindow, ArrowDown, Check, Home, Layers, MapPin } from "lucide-react";
 import Image from "next/image";
 import { AuroraText } from "@/components/21st/aurora-text";
 import { CtaLink } from "@/components/ui/cta-link";
@@ -38,7 +38,7 @@ const keywords = [
 // Repères posés sur la photo du hero (en % de l'image) : on voit d'emblée
 // ce que traite CJP Isolation.
 const hotspots = [
-  { label: "Toiture et combles", x: "42%", y: "42%", mx: "42%", my: "42%", side: "right", mside: "right", icon: Home },
+  { label: "Toiture et combles", x: "40%", y: "47%", mx: "42%", my: "45%", side: "right", mside: "right", icon: Home },
   { label: "Murs isolés", x: "35.5%", y: "73%", mx: "46%", my: "71%", side: "right", mside: "right", icon: Layers },
   { label: "Fenêtres et portes", x: "56.5%", y: "55%", mx: "56.5%", my: "56%", side: "right", mside: "left", icon: AppWindow },
 ] as const;
@@ -47,7 +47,7 @@ const reassurance = ["Devis gratuit et détaillé", "Un seul interlocuteur", `Ba
 
 export function RoofGlyph({ className }: { className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 14" className={cn("h-3 w-5 shrink-0 text-orange", className)}>
+    <svg aria-hidden="true" viewBox="0 0 24 14" className={cn("h-3 w-5 shrink-0 text-concrete", className)}>
       <path fill="currentColor" d="M0 9.3 12 0l12 9.3V14L12 4.7 0 14Z" />
     </svg>
   );
@@ -67,10 +67,16 @@ export function HomeHero() {
           </div>
 
           {/* Titre */}
-          <div data-measure className="xh-title container-site pt-32 text-center lg:pt-36">
+          <div data-measure className="xh-title container-site pt-28 text-center lg:pt-32">
+            <p className="mb-5 inline-flex items-center gap-2 rounded-lg bg-white/70 px-3 py-1.5 text-sm text-graphite ring-1 ring-border backdrop-blur">
+              <MapPin className="size-4 text-mist" aria-hidden="true" />
+              <span>
+                <strong className="font-semibold text-anthracite">{company.address.city}</strong> · interventions dans tout le Nord (59)
+              </span>
+            </p>
             <h1 id="hero-title" className="xh-h1 mx-auto max-w-[16ch] font-display sm:max-w-none">
               Une maison mieux isolée,{" "}
-              <AuroraText colors={["#a1a1aa", "#e3a37c", "#a1a1aa", "#9fb6c9"]} speed={0.5}>
+              <AuroraText colors={["#a1a1aa", "#c8beb6", "#a1a1aa", "#b3bcc6"]} speed={0.5}>
                 de la façade aux fenêtres.
               </AuroraText>
             </h1>
@@ -95,7 +101,7 @@ export function HomeHero() {
                   <li key={h.label} className="xh-spot" data-side={h.side} data-mside={h.mside} style={{ "--x": h.x, "--mx": h.mx, "--y": h.y, "--my": h.my } as React.CSSProperties}>
                     <span className="xh-spot-dot" />
                     <span className="xh-spot-label">
-                      <h.icon className="size-3.5 text-orange-deep" strokeWidth={2.2} />
+                      <h.icon className="size-3.5 text-anthracite/70" strokeWidth={2.2} />
                       {h.label}
                     </span>
                   </li>
@@ -123,7 +129,7 @@ export function HomeHero() {
                 mesure pour votre maison, à {company.address.city} et dans tout le Nord.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
-                <ShimmerCta href={quoteHref}>Demander un devis gratuit</ShimmerCta>
+                <ShimmerCta href={quoteHref} tone="light">Demander un devis gratuit</ShimmerCta>
                 <CtaLink href={company.phone.href} variant="outline-light" size="lg">
                   {company.phone.display}
                 </CtaLink>

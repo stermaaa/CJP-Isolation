@@ -1,90 +1,70 @@
-// Pied de page en colonnes (logo + appel à l'action, navigation, contact),
-// inspiré des footers multi-colonnes de 21st.dev.
-import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+// Pied de page clair et compact : logo, navigation, coordonnées, mentions.
+// Il tient sous la dernière section, sans fond noir.
+import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
-import { CtaLink } from "@/components/ui/cta-link";
 import { company, googleMapsUrl } from "@/data/company";
-import { legalNav, mainNav, quoteHref } from "@/data/navigation";
+import { legalNav, mainNav } from "@/data/navigation";
 import { services } from "@/data/services";
 
+const link = "text-graphite transition-colors hover:text-anthracite";
+
 export function SiteFooter() {
+  const nav = [
+    ...services.map((s) => ({ href: s.href, label: s.shortTitle })),
+    ...mainNav.filter((n) => !services.some((s) => s.href === n.href)),
+  ];
 
   return (
-    <footer id="site-footer" className="relative overflow-hidden bg-ink pt-24 pb-28 text-stone sm:pb-10 lg:pt-28">
-      <div className="container-site relative z-10">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
+    <footer id="site-footer" className="border-t border-border bg-sand/60 pt-12 pb-28 text-sm sm:pb-8 lg:pt-14">
+      <div className="container-site">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <Logo variant="full" tone="dark" className="w-28" />
-            <p className="mt-8 max-w-xs text-mist leading-relaxed">
+            <Logo variant="horizontal" className="w-36" />
+            <p className="mt-5 max-w-xs leading-relaxed text-graphite">
               Isolation intérieure, isolation extérieure et menuiserie à {company.address.city}, dans le Nord.
             </p>
-            <CtaLink href={quoteHref} className="mt-8">
-              Demander un devis gratuit
-            </CtaLink>
           </div>
 
-          <nav aria-label="Plan du site" className="lg:col-span-3">
+          <nav aria-label="Plan du site" className="lg:col-span-4">
             <h2 className="eyebrow text-mist">Navigation</h2>
-            <ul className="mt-6 space-y-3">
-              {services.map((s) => (
-                <li key={s.slug}>
-                  <Link href={s.href} className="transition-colors hover:text-orange">
-                    {s.shortTitle}
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
+              {nav.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className={link}>
+                    {n.label}
                   </Link>
                 </li>
               ))}
-              {mainNav
-                .filter((n) => !services.some((s) => s.href === n.href))
-                .map((n) => (
-                  <li key={n.href}>
-                    <Link href={n.href} className="transition-colors hover:text-orange">
-                      {n.label}
-                    </Link>
-                  </li>
-                ))}
             </ul>
           </nav>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <h2 className="eyebrow text-mist">Nous contacter</h2>
-            <address className="mt-6 space-y-5 not-italic">
-              <a href={company.phone.href} className="group flex items-center gap-4">
-                <span className="grid size-11 place-items-center rounded-lg bg-stone/[0.07] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
-                  <Phone className="size-4" aria-hidden="true" />
-                </span>
-                <span className="font-display text-4xl tabular-nums">
-                  {company.phone.display}
-                </span>
+            <address className="mt-4 space-y-2.5 not-italic">
+              <a href={company.phone.href} className="flex items-center gap-2.5 font-semibold text-anthracite tabular-nums">
+                <Phone className="size-4 text-mist" aria-hidden="true" />
+                {company.phone.display}
               </a>
-              <a href={`mailto:${company.email}`} className="group flex items-center gap-4">
-                <span className="grid size-11 place-items-center rounded-lg bg-stone/[0.07] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
-                  <Mail className="size-4" aria-hidden="true" />
-                </span>
-                <span className="break-all">{company.email}</span>
+              <a href={`mailto:${company.email}`} className={`flex items-center gap-2.5 break-all ${link}`}>
+                <Mail className="size-4 shrink-0 text-mist" aria-hidden="true" />
+                {company.email}
               </a>
-              <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-stone/[0.07] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
-                  <MapPin className="size-4" aria-hidden="true" />
-                </span>
-                <span>
-                  {company.address.street}, {company.address.postalCode} {company.address.city}
-                  <ArrowUpRight className="ml-1 inline size-3.5 text-mist" aria-hidden="true" />
-                  <span className="sr-only"> (ouvre Google Maps dans un nouvel onglet)</span>
-                </span>
+              <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className={`flex items-center gap-2.5 ${link}`}>
+                <MapPin className="size-4 shrink-0 text-mist" aria-hidden="true" />
+                {company.address.street}, {company.address.postalCode} {company.address.city}
+                <span className="sr-only"> (ouvre Google Maps dans un nouvel onglet)</span>
               </a>
             </address>
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col gap-4 border-t border-stone/10 pt-8 text-sm text-mist md:flex-row md:items-center md:justify-between">
-          <p>
-            © {company.legalName}. Tous droits réservés.
-          </p>
+        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-xs text-mist md:flex-row md:items-center md:justify-between">
+          <p>© {company.legalName}. Tous droits réservés.</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalNav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="transition-colors hover:text-stone">
+                <Link href={n.href} className="transition-colors hover:text-anthracite">
                   {n.label}
                 </Link>
               </li>
@@ -92,7 +72,6 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-
     </footer>
   );
 }

@@ -14,7 +14,7 @@ export function PhotoGallery({
   title,
   intro,
   images,
-  tone = "dark",
+  tone = "light",
 }: {
   id?: string;
   eyebrow?: string;

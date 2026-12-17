@@ -1,7 +1,7 @@
 // Boutons du site. Le style « avec pastille » s'inspire des boutons à icône
 // glissante de 21st.dev (catégorie Buttons) : une pastille ronde à droite dont
 // la flèche pivote au survol. Le bouton principal reprend le carré du logo :
-// fond orange, texte anthracite (contraste 5,6:1, conforme WCAG AA).
+// fond anthracite sobre ; l'orange reste réservé au logo et à de petits repères.
 import { cva, type VariantProps } from "class-variance-authority";
 import { ArrowUpRight } from "lucide-react";
 import { Slot } from "radix-ui";
@@ -14,7 +14,7 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-orange text-anthracite shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_10px_30px_-12px_rgb(245_129_53/0.8)] hover:bg-orange-soft",
+          "bg-anthracite text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_8px_20px_-12px_rgb(0_0_0/0.45)] hover:bg-[#2a2a2e]",
         dark: "bg-anthracite text-stone hover:bg-ink",
         outline: "border border-anthracite/20 text-anthracite hover:border-anthracite/60 hover:bg-anthracite/[0.04]",
         "outline-light": "border border-stone/25 text-stone hover:border-stone/60 hover:bg-stone/[0.06]",
@@ -37,7 +37,7 @@ export const buttonVariants = cva(
 );
 
 const arrowTone: Record<string, string> = {
-  primary: "bg-white/40 text-anthracite",
+  primary: "bg-white/12 text-white",
   dark: "bg-white/15 text-white",
   outline: "bg-anthracite text-stone",
   "outline-light": "bg-stone text-anthracite",
