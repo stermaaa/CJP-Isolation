@@ -12,7 +12,7 @@
 | RCS | Valenciennes B 830 046 397 | SIREN 830 046 397 | Greffe toujours Valenciennes ? |
 | SIRET du siège | non affiché | 830 046 397 00022 | À afficher ? |
 | N° TVA intracommunautaire | non affiché | — (calculable : FR + clé + SIREN) | À fournir (obligatoire pour une société assujettie) |
-| **Siège social** | **14 Route de Saint-Saulve, 59860 Bruay-sur-l'Escaut** (mentions légales) | **350 rue Arthur Brunet, 59220 Denain** (siège depuis le 01/06/2021) | 🔴 **Les mentions légales actuelles semblent obsolètes.** Quelle adresse est le siège ? L'adresse de Bruay est-elle encore utilisée ? |
+| **Siège social** | **14 Route de Saint-Saulve, 59860 Bruay-sur-l'Escaut** (mentions légales) | **350 rue Arthur Brunet, 59220 Denain** (siège depuis le 01/06/2021) | ✅ **Denain retenu** (confirmé le 17/12). Les anciennes mentions légales (Bruay) étaient obsolètes. |
 | Gérant | Eric GUIDEZ | GUIDEZ Eric, gérant | ✅ cohérent |
 | Directeur de la publication | Eric Guidez | — | Confirmer |
 | Téléphone | 03 27 37 74 49 | — | Confirmer |

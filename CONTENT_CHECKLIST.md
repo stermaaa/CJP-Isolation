@@ -7,14 +7,16 @@
 
 | Prio | Élément | Détail | Statut |
 |---|---|---|---|
-| 🔴 | Logo officiel | Idéalement en **SVG** (sinon PNG haute définition fond transparent). Versions fond clair / fond sombre si elles existent | À fournir |
+| ✅ | Logo officiel | Reçu (BMP), vectorisé en SVG avec variantes fond clair / fond sombre / symbole | Fait |
+| 🟠 | Version horizontale du logo (header) | Maison + « ISOLATION » côte à côte, créée pour la lisibilité dans le header | À valider |
 | 🟠 | Charte existante | Couleurs, polices déjà utilisées (camion, cartes de visite, devis) | À confirmer |
 
 ## 2. Photographies
 
 | Prio | Élément | Détail | Statut |
 |---|---|---|---|
-| 🔴 | Originaux des photos du site actuel | Fichiers `CJPIsolation-BRUAY-0xx` en pleine résolution | À fournir |
+| ℹ️ | Photos du site actuel | **Ce sont des photos de banque d'images, pas des chantiers CJP.** Elles ne sont pas reprises (licence inconnue) | Constat |
+| 🔴 | Vraies photos de chantiers | Rien ne remplace de vraies photos pour la confiance : même prises au smartphone, elles valent mieux que des photos de catalogue | À fournir |
 | 🟠 | Photos de chantiers par prestation | Au moins 3 à 5 par prestation (menuiserie, ITI, ITE), horizontales, en haute définition | À fournir |
 | 🟠 | Paires avant / après | Même cadrage avant et après travaux (façades surtout) | À fournir |
 | 🟠 | Autorisation des clients | Pour chaque chantier : peut-on montrer la photo ? Citer la commune ? | À confirmer |
@@ -26,7 +28,7 @@ Pour chaque réalisation publiée : prestation, commune (si autorisée), année,
 
 | Prio | Question | Pourquoi | Statut |
 |---|---|---|---|
-| 🔴 | **Quelle adresse publier ?** Denain (350 rue Arthur Brunet, siège selon le registre public) et/ou Bruay-sur-l'Escaut (14 route de Saint-Saulve) ? Les deux sont-elles actives (bureau, dépôt, showroom) ? | Cohérence NAP = SEO local | À confirmer |
+| ✅ | **Adresse publiée** : 350 rue Arthur Brunet, 59220 Denain | Cohérence NAP = SEO local | Confirmé le 17/12 |
 | 🔴 | Téléphone 03 27 37 74 49 et email cjp-isolation@orange.fr toujours valides ? Un numéro mobile à afficher ? | Contact | À confirmer |
 | 🔴 | Adresse email qui recevra les demandes de devis | Formulaire | À fournir |
 | 🟠 | Horaires d'ouverture / de joignabilité téléphonique | Contact + Google | À fournir |
@@ -82,7 +84,7 @@ Recommandation : un **article pédagogique** sourcé (France Rénov', service-pu
 
 | Prio | Élément | Statut |
 |---|---|---|
-| 🔴 | **Compte 21st.dev** + clé API (ou abonnement si on dépasse la limite gratuite de 2 composants/jour) | À créer par vous |
+| 🟢 | Compte 21st.dev gratuit (facultatif, sans clé API) | Pas de clé API : les composants sont récupérés depuis leurs dépôts open source ou réimplémentés |
 | 🟠 | **Clé API Resend** + vérification du domaine d'envoi (enregistrements DNS) | À créer par vous |
 | 🟠 | Compte **Vercel** relié au dépôt GitHub | À créer par vous |
 | 🟠 | Accès au **nom de domaine** cjpisolation.fr (chez Orange ?) pour le basculement DNS | À confirmer |

@@ -112,7 +112,7 @@ Les redirections seront déclarées dans `next.config.ts` (`redirects()`, `perma
 
 ## 4. Direction artistique
 
-> ⚠️ **Provisoire tant que le logo n'est pas reçu.** La palette définitive sera dérivée du logo.
+> Logo reçu le 17/12/2026 et vectorisé (`public/brand/`). La palette ci-dessous en est directement dérivée.
 
 ### 4.1 Concept : « L'enveloppe du bâtiment »
 
@@ -123,17 +123,27 @@ Le métier de CJP, c'est l'enveloppe de la maison : façade, toiture, ouvertures
 - **Couches et matières** : le motif graphique récurrent est la **coupe de mur** (parement / isolant / structure), utilisée avec parcimonie pour illustrer les prestations et rythmer les sections.
 - **Calme et précision** plutôt qu'effets : peu d'animations, mais très bien exécutées.
 
-### 4.2 Palette proposée (à ajuster au logo)
+### 4.2 Palette (issue du logo)
 
 | Rôle | Couleur | Usage |
 |---|---|---|
-| Anthracite | `#1B1E21` | Textes, fonds sombres (hero, footer) |
+| Anthracite du logo | `#2B2929` | Textes, lettres « cjp », texte des boutons orange |
+| Encre | `#1E1C1B` | Fonds sombres (hero, méthode, footer) |
+| Orange du logo | `#F58135` | Boutons d'action (texte anthracite : contraste 5,6:1), grand bloc CTA |
+| Orange vif « ISOLATION » | `#FF6600` | Logo uniquement (contraste insuffisant pour du texte) |
+| Orange profond | `#A9480C` | Petits textes d'accent sur fond clair (contraste 5,1:1) |
 | Pierre claire | `#F3F0EA` | Fond principal, chaleureux (pas de blanc pur clinique) |
-| Béton | `#D9D4CB` | Séparateurs, cartes |
-| Graphite | `#5B6168` | Textes secondaires (contraste AA vérifié) |
-| Accent | dérivé du logo | CTA uniquement, pour qu'ils ressortent toujours |
+| Sable / Béton | `#E8E2D8` / `#D6CFC3` | Fonds secondaires, filets |
+| Graphite | `#5E5A55` | Textes secondaires (contraste AA vérifié) |
 
-Règle : **l'accent est réservé aux appels à l'action**. Sur le site, la couleur signifie « cliquez ici ».
+Règle : **l'orange est réservé aux appels à l'action et aux repères**. Le bouton principal reproduit le carré du logo : fond orange, texte anthracite.
+
+### 4.2 bis Déclinaisons du logo
+
+- `logo-cjp-isolation.svg` : logo officiel vectorisé (fond clair).
+- `logo-cjp-isolation-fond-sombre.svg` : toit et socle en pierre claire pour les fonds sombres.
+- `logo-cjp-symbole.svg` : maison seule, pour le favicon.
+- **Version horizontale** (maison + « ISOLATION » à droite) pour le header : le logo vertical serait illisible à 50 px de haut. ⚠️ Déclinaison à faire valider par l'entreprise.
 
 ### 4.3 Typographie
 
@@ -144,7 +154,9 @@ Règle : **l'accent est réservé aux appels à l'action**. Sur le site, la coul
 
 ### 4.4 Photographie
 
-- Priorité absolue aux **vraies photos de chantiers CJP** (originaux haute définition à récupérer).
+- Priorité absolue aux **vraies photos de chantiers CJP**.
+- ⚠️ **Constat** : les photos du site actuel sont des photos de banque d'images (ouvriers en tenue générique, mises en scène de catalogue), pas des chantiers CJP, et leur licence est inconnue. Elles ne sont **pas reprises**.
+- En attendant, le site utilise des photos libres de droits Unsplash, toutes légendées « Photo d'illustration » (liste dans `public/images/illustrations/CREDITS.md`).
 - Photos d'illustration (banques libres) autorisées **uniquement** pour des visuels d'ambiance, jamais sur la page Réalisations, et jamais légendées comme des chantiers CJP.
 - Traitement homogène : légère désaturation, tons chauds, même étalonnage sur tout le site.
 
@@ -170,7 +182,12 @@ Règle : **l'accent est réservé aux appels à l'action**. Sur le site, la coul
 
 **Écartés volontairement** : témoignages (on n'a pas d'avis vérifiés, on n'en inventera pas), fonds shader/WebGL (lourds, hors sujet pour un artisan), carrousels 3D (gadgets), heroes vidéo « scroll film » (poids trop important sur mobile).
 
-**Règle d'intégration** : chaque composant est installé via le registre 21st (`npx shadcn add …`), puis **réécrit à nos couleurs, nos polices et nos règles d'accessibilité**. L'objectif est une identité unique, pas un patchwork.
+**Règle d'intégration** : chaque composant est **réécrit à nos couleurs, nos polices et nos règles d'accessibilité**. L'objectif est une identité unique, pas un patchwork.
+
+**Accès au code (mise à jour du 17/12)** : sans compte 21st.dev, le code source des composants n'est pas consultable. Deux cas :
+- composants issus d'une bibliothèque open source (Magic UI, shadcn/ui, Dice UI…) : code récupéré directement depuis le dépôt GitHub d'origine (licence MIT) ;
+- composants publiés uniquement sur 21st.dev (Scroll Expansion Hero, Header 1, Wordmark Footer, Expanding Cards…) : **réimplémentés** d'après leur démo, et signalés comme tels en tête de fichier.
+Un compte 21st gratuit (connexion GitHub, sans clé API ni paiement) permettrait de récupérer 2 sources originales par jour.
 
 ---
 
