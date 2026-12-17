@@ -1,67 +1,59 @@
 /**
- * Photos d'illustration (jamais des réalisations CJP Isolation).
- * Crédits complets : public/images/CREDITS-PHOTOS-NORD-CHANTIER.md
+ * Photos d'illustration (Unsplash). Jamais présentées comme des réalisations
+ * de CJP Isolation : elles sont toutes légendées « Photo d'illustration ».
+ * Sources : public/images/photos/CREDITS.md
  */
-export type Photo = {
-  src: string;
-  alt: string;
-  /** Légende courte affichée sur la photo (lieu). */
-  place?: string;
-  /** Crédit obligatoire pour les licences CC BY-SA. */
-  credit?: string;
-};
+export type Photo = { src: string; alt: string; position?: string };
 
 export const photos = {
-  denainPoste: {
-    src: "/images/nord/denain-rue-de-villars-ancienne-poste.jpg",
-    alt: "Bâtiment en brique rouge et pierre à l'angle de la rue de Villars à Denain",
-    place: "Denain, rue de Villars",
-    credit: "Jpcuvelier, CC BY-SA 4.0, Wikimedia Commons",
+  maisonLumiere: {
+    src: "/images/photos/maison-brique-lumiere.jpg",
+    alt: "Maison en brique rouge et toiture en tuiles, éclairée par le soleil de fin de journée",
+    position: "50% 40%",
   },
-  denainRue: {
-    src: "/images/nord/denain-rue-de-villars.jpg",
-    alt: "Rue de Villars à Denain, maisons de ville en brique et tramway",
-    place: "Denain, rue de Villars",
-    credit: "Yzergues, CC BY-SA 4.0, Wikimedia Commons",
+  maisonModerne: {
+    src: "/images/photos/maison-brique-moderne.jpg",
+    alt: "Maison contemporaine en brique rouge avec un grand jardin",
+    position: "50% 50%",
   },
-  denainMaison: {
-    src: "/images/nord/denain-maison-brique.jpg",
-    alt: "Maison de ville en brique rouge à Denain, encadrements clairs et toiture en ardoise",
-    place: "Denain",
-    credit: "Jpcuvelier, CC BY-SA 4.0, Wikimedia Commons",
+  facadeVolets: {
+    src: "/images/photos/facade-brique-volets.jpg",
+    alt: "Façade en brique avec fenêtres blanches, volets bleus et jardinières fleuries",
+    position: "50% 45%",
   },
-  oisyLongere: {
-    src: "/images/nord/oisy-longere.jpg",
-    alt: "Longère blanche à toit de tuiles orangées à Oisy, dans le Nord",
-    place: "Oisy (Nord)",
-    credit: "J.-G.-H. Jähnick, CC BY-SA 3.0, Wikimedia Commons",
+  fenetresFacade: {
+    src: "/images/photos/fenetres-facade-brique.jpg",
+    alt: "Fenêtres à petits bois blanches sur une façade en brique",
+    position: "50% 40%",
   },
-  valenciennes: {
-    src: "/images/nord/valenciennes-maison-du-prevot.jpg",
-    alt: "Maison du Prévôt à Valenciennes, brique et pignon à gradins",
-    place: "Valenciennes",
-    credit: "Jpcuvelier, domaine public, Wikimedia Commons",
+  maisonNuit: {
+    src: "/images/photos/maison-brique-nuit.jpg",
+    alt: "Maison en brique le soir, fenêtres éclairées d'une lumière chaude",
+    position: "50% 60%",
   },
-  echafaudage: {
-    src: "/images/chantier/echafaudage-ravalement-facade.jpg",
-    alt: "Immeuble sous échafaudage pendant un ravalement de façade",
-    place: "Chantier de ravalement",
-    credit: "Sebleouf, CC BY-SA 4.0, Wikimedia Commons",
+  maisonAngle: {
+    src: "/images/photos/maison-brique-angle.jpg",
+    alt: "Maison de ville en brique rouge à l'angle d'une rue",
+    position: "50% 50%",
   },
-  lilleEchafaudage: {
-    src: "/images/chantier/lille-echafaudages-brume.jpg",
-    alt: "Façade sous échafaudages bâchés dans la brume, à Lille",
-    place: "Lille",
-    credit: "Lamiot, CC BY-SA 4.0, Wikimedia Commons",
+  chantier: {
+    src: "/images/photos/chantier-echafaudage-brique.jpg",
+    alt: "Maison en travaux sous échafaudage",
+    position: "50% 40%",
   },
   poseLaine: {
-    src: "/images/chantier/pose-laine-isolante.jpg",
+    src: "/images/photos/pose-laine-isolante.jpg",
     alt: "Pose de panneaux de laine isolante entre les montants d'une ossature",
-    place: "Pose d'isolant",
+    position: "35% 50%",
+  },
+  maisonsTuiles: {
+    src: "/images/photos/maisons-brique-tuiles.jpg",
+    alt: "Maisons en brique aux fenêtres blanches et toits de tuiles",
+    position: "50% 50%",
   },
   renovationInterieure: {
-    src: "/images/chantier/renovation-isolation-interieure.jpg",
+    src: "/images/photos/renovation-isolation-interieure.jpg",
     alt: "Pièce en rénovation, murs et plafond isolés avant la pose des plaques",
-    place: "Isolation intérieure en cours",
+    position: "50% 40%",
   },
 } satisfies Record<string, Photo>;

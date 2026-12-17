@@ -1,10 +1,10 @@
 import { MapPin, Phone } from "lucide-react";
-import Image from "next/image";
 import { CtaLink } from "@/components/ui/cta-link";
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { company, googleMapsUrl } from "@/data/company";
 import { quoteHref } from "@/data/navigation";
 import { photos } from "@/data/photos";
+import { PhotoFrame } from "@/components/ui/photo-frame";
 
 /**
  * Zone d'intervention. Volontairement sans liste de communes tant que
@@ -14,24 +14,16 @@ export function ServiceArea() {
   return (
     <section aria-labelledby="area-title" className="py-24 lg:py-36">
       <div className="container-site grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
-        <figure className="reveal relative aspect-[4/5] overflow-hidden rounded-3xl lg:col-span-5">
-          <Image
-            src={photos.denainMaison.src}
-            alt={photos.denainMaison.alt}
-            fill
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-x-4 bottom-4 flex flex-col items-start gap-3">
-            <span className="rounded-2xl bg-paper/90 px-4 py-3 backdrop-blur">
-              <span className="block font-display text-5xl leading-none">59</span>
-              <span className="text-sm text-graphite">Département du Nord</span>
-            </span>
-            <figcaption className="rounded-full bg-ink/60 px-2.5 py-1 text-xs text-stone/80 backdrop-blur">
-              {photos.denainMaison.place} · Photo d&apos;illustration · {photos.denainMaison.credit}
-            </figcaption>
-          </div>
-        </figure>
+        <PhotoFrame
+          photo={photos.maisonAngle}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          className="reveal aspect-[4/5] lg:col-span-5"
+        >
+          <span className="absolute bottom-4 left-4 rounded-2xl bg-paper/90 px-4 py-3 backdrop-blur">
+            <span className="block font-display text-5xl leading-none">59</span>
+            <span className="text-sm text-graphite">Département du Nord</span>
+          </span>
+        </PhotoFrame>
 
         <div className="lg:col-span-6 lg:col-start-7">
           <SectionHeading

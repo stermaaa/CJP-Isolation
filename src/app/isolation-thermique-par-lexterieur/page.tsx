@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PhotoFrame } from "@/components/ui/photo-frame";
 import { IteLayersDiagram } from "@/components/diagrams/ite-layers-diagram";
 import { IteStepsDiagram } from "@/components/diagrams/ite-steps-diagram";
 import { ThermalBridgeDiagram } from "@/components/diagrams/thermal-bridge-diagram";
@@ -57,7 +57,7 @@ export default function ItePage() {
           </>
         }
         lead={`Un isolant posé sur les murs extérieurs, puis une finition neuve : la maison est enveloppée sans perdre un mètre carré à l'intérieur. Nous intervenons à ${company.address.city} et dans le Nord.`}
-        photo={{ ...photos.lilleEchafaudage, position: "50% 50%" }}
+        photo={photos.maisonModerne}
       />
 
       <Section
@@ -99,18 +99,7 @@ export default function ItePage() {
         intro="L'isolation par l'extérieur est l'occasion de choisir un nouvel aspect pour la maison. Nous vous présentons les possibilités lors de l'étude."
       >
         <div className="grid gap-4 lg:grid-cols-12">
-          <figure className="reveal relative min-h-80 overflow-hidden rounded-3xl lg:col-span-5 lg:row-span-2">
-            <Image
-              src={photos.denainRue.src}
-              alt={photos.denainRue.alt}
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-            />
-            <figcaption className="absolute inset-x-3 bottom-3 w-fit rounded-2xl bg-ink/65 px-3 py-1.5 text-xs text-stone/80 backdrop-blur">
-              <span className="text-stone">{photos.denainRue.place} · </span>Photo d&apos;illustration · {photos.denainRue.credit}
-            </figcaption>
-          </figure>
+          <PhotoFrame photo={photos.maisonsTuiles} sizes="(min-width: 1024px) 40vw, 100vw" className="reveal min-h-80 lg:col-span-5 lg:row-span-2" />
           <div className="lg:col-span-7">
             <FeatureCards items={finishes} columns={2} />
           </div>

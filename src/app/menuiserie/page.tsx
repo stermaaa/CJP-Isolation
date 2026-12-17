@@ -54,7 +54,7 @@ export default function MenuiseriePage() {
           </>
         }
         lead={`Fenêtres, portes, volets et portes de garage en PVC, bois ou aluminium, posés sur mesure à ${company.address.city} et dans le Nord.`}
-        photo={{ ...photos.denainMaison, position: "50% 45%" }}
+        photo={photos.facadeVolets}
       />
 
       <Section

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { CtaLink } from "@/components/ui/cta-link";
+import { PhotoFrame } from "@/components/ui/photo-frame";
 import { company } from "@/data/company";
 import { quoteHref } from "@/data/navigation";
 import type { Photo } from "@/data/photos";
@@ -21,7 +21,7 @@ export function PageHero({
   eyebrow: string;
   title: React.ReactNode;
   lead: React.ReactNode;
-  photo?: Photo & { position?: string };
+  photo?: Photo;
   ctas?: boolean;
 }) {
   return (
@@ -49,22 +49,12 @@ export function PageHero({
           ) : null}
         </div>
         {photo ? (
-          <figure className="relative aspect-[4/5] overflow-hidden rounded-3xl sm:aspect-[16/10] lg:col-span-5 lg:aspect-[4/5]">
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              preload
-              fetchPriority="high"
-              sizes="(min-width: 1024px) 40vw, 92vw"
-              className="object-cover"
-              style={{ objectPosition: photo.position }}
-            />
-            <figcaption className="absolute inset-x-3 bottom-3 w-fit max-w-[calc(100%-1.5rem)] rounded-2xl bg-ink/65 px-3 py-1.5 text-xs text-stone/80 backdrop-blur">
-              {photo.place ? <span className="text-stone">{photo.place} · </span> : null}
-              Photo d&apos;illustration{photo.credit ? ` · ${photo.credit}` : ""}
-            </figcaption>
-          </figure>
+          <PhotoFrame
+            photo={photo}
+            priority
+            sizes="(min-width: 1024px) 40vw, 92vw"
+            className="aspect-[4/5] sm:aspect-[16/10] lg:col-span-5 lg:aspect-[4/5]"
+          />
         ) : null}
       </div>
     </section>

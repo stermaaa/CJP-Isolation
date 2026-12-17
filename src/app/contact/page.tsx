@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PhotoFrame } from "@/components/ui/photo-frame";
 import { ContactCards } from "@/components/page/contact-cards";
 import { PageHero } from "@/components/page/page-hero";
 import { Section } from "@/components/page/prose-split";
@@ -38,12 +38,7 @@ export default function ContactPage() {
         }
       >
         <ContactCards />
-        <figure className="reveal relative mt-4 aspect-[21/9] min-h-56 overflow-hidden rounded-3xl">
-          <Image src={photos.oisyLongere.src} alt={photos.oisyLongere.alt} fill sizes="100vw" className="object-cover" />
-          <figcaption className="absolute inset-x-3 bottom-3 w-fit rounded-2xl bg-ink/65 px-3 py-1.5 text-xs text-stone/80 backdrop-blur">
-            <span className="text-stone">{photos.oisyLongere.place} · </span>Photo d&apos;illustration · {photos.oisyLongere.credit}
-          </figcaption>
-        </figure>
+        <PhotoFrame photo={photos.maisonNuit} sizes="100vw" className="reveal mt-4 aspect-[4/3] sm:aspect-[21/9]" />
       </Section>
       <CtaBand />
     </>

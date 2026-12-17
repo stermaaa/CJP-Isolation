@@ -3,6 +3,7 @@ import { PageHero } from "@/components/page/page-hero";
 import { Section } from "@/components/page/prose-split";
 import { Accent } from "@/components/ui/section-heading";
 import { company } from "@/data/company";
+import { photos } from "@/data/photos";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -47,6 +48,7 @@ export default function DevisPage() {
         }
         lead="Appelez-nous ou envoyez-nous un e-mail : nous revenons vers vous pour parler de votre projet, puis nous préparons un devis détaillé, sans engagement."
         ctas={false}
+        photo={photos.maisonsTuiles}
       />
       <Section
         id="contacter"

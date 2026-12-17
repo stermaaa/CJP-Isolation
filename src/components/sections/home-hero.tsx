@@ -1,17 +1,11 @@
-// Inspiré du composant 21st.dev « Scroll Expansion Hero » (@arunachalam, MIT) :
-// au défilement, la photo encadrée s'agrandit jusqu'à occuper tout l'écran,
-// comme si l'on s'approchait de la maison.
-// Adaptations CJP :
-//  - mise en page éditoriale (texte à gauche, photo à droite) au lieu d'un média centré ;
-//  - effet piloté en CSS pur (« scroll-driven animations ») : zéro JavaScript ;
-//  - actif uniquement sur grand écran, sur les navigateurs compatibles, et si
-//    l'utilisateur n'a pas demandé à réduire les animations ;
-//  - la photo est préchargée en priorité (meilleur LCP) et le titre n'est jamais animé.
+// Hero d'accueil, inspiré des « Hero Sections » à image de 21st.dev
+// (composition texte + grande photo encadrée, cartes flottantes).
+// Volontairement statique : rien ne bouge ni ne se superpose au défilement.
 // Bandeau défilant : Magic UI « Marquee » (MIT), via 21st.dev.
-import { ArrowDown } from "lucide-react";
-import Image from "next/image";
+import { Check } from "lucide-react";
 import { CtaLink } from "@/components/ui/cta-link";
 import { Marquee } from "@/components/ui/marquee";
+import { PhotoFrame } from "@/components/ui/photo-frame";
 import { company } from "@/data/company";
 import { quoteHref } from "@/data/navigation";
 import { photos } from "@/data/photos";
@@ -32,6 +26,8 @@ const keywords = [
   "Portes de garage",
 ];
 
+const reassurance = ["Devis gratuit et détaillé", "Un seul interlocuteur", `Basés à ${company.address.city}`];
+
 export function RoofGlyph({ className }: { className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 14" className={cn("h-3 w-5 shrink-0 text-orange", className)}>
@@ -42,70 +38,57 @@ export function RoofGlyph({ className }: { className?: string }) {
 
 export function HomeHero() {
   return (
-    <section aria-labelledby="hero-title" data-header-dark className="hero-expand relative bg-ink text-stone">
-      <div className="hero-track">
-        <div className="flex flex-col lg:sticky lg:top-0 lg:block lg:h-svh lg:min-h-[660px] lg:overflow-hidden">
-          {/* Photo */}
-          <figure
-            className={cn(
-              "hero-frame relative order-2 mx-4 aspect-[4/5] overflow-hidden rounded-3xl sm:mx-8 sm:aspect-[16/10]",
-              "lg:absolute lg:inset-0 lg:m-0 lg:aspect-auto lg:rounded-none",
-              "lg:[clip-path:inset(17%_3.5%_8%_54%_round_24px)]",
-            )}
-          >
-            <div className="hero-zoom absolute inset-0">
-              <Image
-                src={photos.denainPoste.src}
-                alt={photos.denainPoste.alt}
-                fill
-                preload
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 100vw, 92vw"
-                className="object-cover object-[60%_45%]"
-              />
-            </div>
-            <div
-              aria-hidden="true"
-              className="hero-veil absolute inset-0 hidden bg-gradient-to-r from-ink via-ink/80 to-ink/10 opacity-0 lg:block"
-            />
-            <figcaption className="absolute right-3 bottom-3 rounded-full bg-ink/60 px-2.5 py-1 text-xs text-stone/80 backdrop-blur lg:right-[calc(3.5%+1rem)] lg:bottom-[calc(8%+1rem)]">
-              <span className="text-stone">{photos.denainPoste.place}</span> · Photo d&apos;illustration ·{" "}
-              {photos.denainPoste.credit}
-            </figcaption>
-          </figure>
-
-          {/* Texte */}
-          <div className="container-site relative z-10 order-1 pt-32 pb-10 lg:flex lg:h-full lg:flex-col lg:justify-center lg:pt-24 lg:pb-0">
-            <div className="lg:max-w-[50%] lg:pr-10">
-              <p className="eyebrow inline-flex items-center gap-2.5 rounded-full border border-stone/15 px-3.5 py-2 text-stone/80">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
-                Isolation &amp; menuiserie · {company.address.city}, Nord
-              </p>
-              <h1 id="hero-title" className="mt-8 font-display text-h1">
-                Une maison mieux isolée, <span className="text-orange">de la façade aux fenêtres.</span>
-              </h1>
-              <p className="mt-8 max-w-xl text-lead text-stone/70">
-                Isolation par l&apos;intérieur, isolation par l&apos;extérieur, remplacement de fenêtres, portes et
-                volets : CJP Isolation améliore le confort de votre logement à {company.address.city} et dans le Nord.
-              </p>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <CtaLink href={quoteHref} size="lg">
-                  Demander un devis gratuit
-                </CtaLink>
-                <CtaLink href={company.phone.href} variant="outline-light" size="lg">
-                  {company.phone.display}
-                </CtaLink>
-              </div>
-            </div>
-
-            <p
-              className="hero-hint absolute bottom-10 left-[clamp(1.25rem,4vw,3.5rem)] hidden items-center gap-3 text-sm text-stone/60"
-              aria-hidden="true"
-            >
-              <ArrowDown className="size-4" />
-              Faites défiler
-            </p>
+    <section aria-labelledby="hero-title" data-header-dark className="relative bg-ink text-stone">
+      <div className="container-site grid gap-12 pt-32 pb-16 lg:min-h-[min(100svh,58rem)] lg:grid-cols-12 lg:items-center lg:gap-12 lg:pt-36 lg:pb-20">
+        {/* Texte */}
+        <div className="lg:col-span-6">
+          <p className="eyebrow inline-flex items-center gap-2.5 rounded-full border border-stone/15 px-3.5 py-2 text-stone/80">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
+            Isolation &amp; menuiserie · {company.address.city}, Nord
+          </p>
+          <h1 id="hero-title" className="mt-8 font-display text-h1 text-balance">
+            Une maison mieux isolée, <span className="text-orange">de la façade aux fenêtres.</span>
+          </h1>
+          <p className="mt-7 max-w-xl text-lead text-stone/70">
+            Isolation par l&apos;intérieur, par l&apos;extérieur, remplacement de fenêtres, portes et volets : CJP
+            Isolation améliore le confort de votre maison à {company.address.city} et dans le Nord.
+          </p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <CtaLink href={quoteHref} size="lg">
+              Demander un devis gratuit
+            </CtaLink>
+            <CtaLink href={company.phone.href} variant="outline-light" size="lg">
+              {company.phone.display}
+            </CtaLink>
           </div>
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-stone/70">
+            {reassurance.map((r) => (
+              <li key={r} className="flex items-center gap-2">
+                <span className="grid size-5 place-items-center rounded-full bg-orange/15 text-orange">
+                  <Check className="size-3" aria-hidden="true" />
+                </span>
+                {r}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Photo */}
+        <div className="lg:col-span-6">
+          <PhotoFrame
+            photo={photos.maisonLumiere}
+            priority
+            sizes="(min-width: 1024px) 45vw, 92vw"
+            className="aspect-[4/5] sm:aspect-[4/3] lg:aspect-[5/6]"
+          >
+            <div className="absolute inset-x-4 bottom-4 flex flex-wrap gap-2 sm:inset-x-5 sm:bottom-5">
+              {["Isolation intérieure", "Isolation extérieure", "Menuiserie"].map((s) => (
+                <span key={s} className="rounded-full bg-paper/90 px-3.5 py-1.5 text-sm font-medium text-anthracite backdrop-blur">
+                  {s}
+                </span>
+              ))}
+            </div>
+          </PhotoFrame>
         </div>
       </div>
 

@@ -156,7 +156,7 @@ Règle : **l'orange est réservé aux appels à l'action et aux repères**. Le b
 
 - Priorité absolue aux **vraies photos de chantiers CJP**.
 - ⚠️ **Constat** : les photos du site actuel sont des photos de banque d'images (ouvriers en tenue générique, mises en scène de catalogue), pas des chantiers CJP, et leur licence est inconnue. Elles ne sont **pas reprises**.
-- En attendant, le site utilise des photos libres de droits Unsplash, toutes légendées « Photo d'illustration » (liste dans `public/images/illustrations/CREDITS.md`).
+- En attendant, le site utilise des photos libres de droits Unsplash, toutes légendées « Photo d'illustration » (liste dans `public/images/photos/CREDITS.md`).
 - Photos d'illustration (banques libres) autorisées **uniquement** pour des visuels d'ambiance, jamais sur la page Réalisations, et jamais légendées comme des chantiers CJP.
 - Traitement homogène : légère désaturation, tons chauds, même étalonnage sur tout le site.
 

@@ -1,9 +1,8 @@
-// Inspiré du composant 21st.dev « Footer with Big Wordmark » (@vilqor, MIT) :
-// colonnes de liens + très grand mot-symbole en fond. Ici, le mot est celui du
-// logo officiel (« ISOLATION » vectorisé), pas une police.
+// Pied de page en colonnes (logo + appel à l'action, navigation, contact),
+// inspiré des footers multi-colonnes de 21st.dev.
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
-import { Logo, LogoWordmark } from "@/components/brand/logo";
+import { Logo } from "@/components/brand/logo";
 import { CtaLink } from "@/components/ui/cta-link";
 import { company, googleMapsUrl } from "@/data/company";
 import { legalNav, mainNav, quoteHref } from "@/data/navigation";
@@ -94,7 +93,6 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <LogoWordmark className="pointer-events-none mx-auto mt-16 w-[min(96vw,110rem)] px-[2vw] text-stone/[0.06] select-none" />
     </footer>
   );
 }

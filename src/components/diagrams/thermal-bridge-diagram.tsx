@@ -69,6 +69,7 @@ export function ThermalBridgeDiagram({ className }: { className?: string }) {
         </>
       }
     >
+      <p className="mb-3 text-xs text-graphite sm:hidden">Faites glisser le schéma pour comparer →</p>
       <svg viewBox="0 0 640 380" className="h-auto w-full min-w-[540px]" role="img" aria-labelledby={id("t")}>
         <title id={id("t")}>Comparaison des ponts thermiques au niveau des planchers, isolation intérieure et extérieure</title>
         <defs>

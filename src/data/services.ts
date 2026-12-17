@@ -3,6 +3,8 @@
  * Contenu issu du site actuel (liste des prestations et finitions),
  * reformulé. Aucune promesse chiffrée.
  */
+import { photos, type Photo } from "./photos";
+
 export type Service = {
   slug: "menuiserie" | "isolation-interieure" | "isolation-exterieure";
   href: string;
@@ -12,7 +14,7 @@ export type Service = {
   tagline: string;
   summary: string;
   items: string[];
-  image: { src: string; alt: string; position?: string; credit?: string };
+  image: Photo;
 };
 
 export const services: Service[] = [
@@ -26,12 +28,7 @@ export const services: Service[] = [
     summary:
       "Un isolant posé sur les murs extérieurs, puis une finition au choix : la maison est isolée sans perdre de surface habitable, et sa façade est entièrement refaite.",
     items: ["Enduit avec nuancier", "Bardage PVC", "Bardage fibrociment", "Plaquettes de parement"],
-    image: {
-      src: "/images/chantier/echafaudage-ravalement-facade.jpg",
-      alt: "Immeuble sous échafaudage pendant des travaux de façade (photo d'illustration)",
-      position: "50% 35%",
-      credit: "Sebleouf, CC BY-SA 4.0",
-    },
+    image: photos.chantier,
   },
   {
     slug: "isolation-interieure",
@@ -43,11 +40,7 @@ export const services: Service[] = [
     summary:
       "Murs, toiture, combles perdus ou planchers bas : nous identifions les points faibles de votre logement et proposons l'isolation adaptée à chacun.",
     items: ["Isolation des murs", "Toitures et rampants", "Combles perdus", "Planchers bas"],
-    image: {
-      src: "/images/chantier/pose-laine-isolante.jpg",
-      alt: "Pose de panneaux de laine isolante entre les montants d'une ossature (photo d'illustration)",
-      position: "35% 50%",
-    },
+    image: photos.poseLaine,
   },
   {
     slug: "menuiserie",
@@ -59,10 +52,6 @@ export const services: Service[] = [
     summary:
       "Remplacement de fenêtres, portes, volets et portes de garage, en PVC, bois ou aluminium, posés sur mesure pour compléter l'isolation de la maison.",
     items: ["Fenêtres", "Portes d'entrée", "Volets", "Portes de garage", "PVC, bois, aluminium"],
-    image: {
-      src: "/images/illustrations/grandes-fenetres-bois.jpg",
-      alt: "Grandes fenêtres à petits bois ouvrant sur un jardin arboré (photo d'illustration)",
-      position: "50% 50%",
-    },
+    image: photos.facadeVolets,
   },
 ];

@@ -1,6 +1,7 @@
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { company } from "@/data/company";
-import { WallSectionDiagram } from "./wall-section-diagram";
+import { PhotoFrame } from "@/components/ui/photo-frame";
+import { photos } from "@/data/photos";
 
 /**
  * « Pourquoi CJP » : uniquement des engagements déjà publiés par l'entreprise
@@ -42,16 +43,18 @@ export function Commitments() {
             }
             intro="Une maison perd sa chaleur par les murs, la toiture, les sols et les ouvertures. Traiter ces points ensemble, c'est éviter les travaux qui se contredisent."
           />
-          <div className="reveal mt-14 max-w-xl rounded-3xl bg-paper p-6 lg:p-8">
-            <WallSectionDiagram className="text-anthracite" />
-          </div>
+          <PhotoFrame
+            photo={photos.maisonNuit}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="reveal mt-12 aspect-[4/5] max-w-xl"
+          />
         </div>
 
-        <ol className="grid content-start gap-4 self-start sm:grid-cols-2 lg:col-span-6 lg:col-start-7 lg:mt-24">
+        <ol className="grid content-start gap-4 sm:grid-cols-2 lg:col-span-6 lg:col-start-7 lg:self-center">
           {points.map((p, i) => (
             <li
               key={p.title}
-              className="reveal group flex flex-col rounded-3xl bg-paper p-7 shadow-hairline ring-1 ring-anthracite/[0.06] lg:p-8 sm:even:translate-y-10"
+              className="reveal group flex flex-col rounded-3xl bg-paper p-7 shadow-hairline ring-1 ring-anthracite/[0.06] lg:p-8"
             >
               <span
                 aria-hidden="true"

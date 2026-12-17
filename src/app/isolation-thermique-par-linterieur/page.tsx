@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { PhotoFrame } from "@/components/ui/photo-frame";
 import { ItiHouseDiagram } from "@/components/diagrams/iti-house-diagram";
 import { PageHero } from "@/components/page/page-hero";
 import { FeatureCards, Section } from "@/components/page/prose-split";
@@ -68,7 +68,7 @@ export default function ItiPage() {
           </>
         }
         lead={`Murs, toiture, combles perdus ou planchers bas : nous repérons les points faibles de votre logement et proposons l'isolation adaptée à chacun, à ${company.address.city} et dans le Nord.`}
-        photo={{ ...photos.renovationInterieure, position: "50% 40%" }}
+        photo={photos.renovationInterieure}
       />
 
       <Section
@@ -100,18 +100,7 @@ export default function ItiPage() {
         intro="Dans le Nord, beaucoup de maisons ont une façade en brique que l'on souhaite conserver. L'isolation par l'intérieur est alors la solution naturelle."
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          <figure className="reveal relative min-h-96 overflow-hidden rounded-3xl sm:row-span-3">
-            <Image
-              src={photos.valenciennes.src}
-              alt={photos.valenciennes.alt}
-              fill
-              sizes="(min-width: 1024px) 28vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover"
-            />
-            <figcaption className="absolute inset-x-3 bottom-3 w-fit rounded-2xl bg-ink/65 px-3 py-1.5 text-xs text-stone/80 backdrop-blur">
-              <span className="text-stone">{photos.valenciennes.place} · </span>Photo d&apos;illustration · {photos.valenciennes.credit}
-            </figcaption>
-          </figure>
+          <PhotoFrame photo={photos.fenetresFacade} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 50vw, 100vw" className="reveal min-h-96 sm:row-span-3" />
           {when.map((w) => (
             <div key={w.title} className="reveal rounded-3xl bg-paper p-6 ring-1 ring-anthracite/[0.06]">
               <h3 className="font-display text-title">{w.title}</h3>
