@@ -56,19 +56,24 @@ export function SiteHeader() {
       <div
         className={cn(
           "pointer-events-auto mx-auto flex items-center gap-4 transition-[max-width,background-color,border-color,box-shadow,padding] duration-500 ease-out-expo",
-          scrolled
-            ? cn(
-                "max-w-[78rem] rounded-full border py-2 pr-2 pl-5 shadow-header backdrop-blur-xl lg:pl-6",
-                overDark ? "border-stone/10 bg-ink/75" : "border-anthracite/10 bg-paper/85",
-              )
-            : "max-w-[90rem] rounded-none border border-transparent px-[clamp(0.5rem,3vw,2.75rem)] py-3",
+          // Pilule de verre flottante dès le haut de page (inspirée de « Navbar 1 »,
+          // HextaUI, sur 21st.dev), qui se resserre et s'opacifie au défilement.
+          "rounded-full border py-2 pr-2 pl-5 backdrop-blur-xl lg:pl-6",
+          scrolled ? "max-w-[78rem] shadow-header" : "max-w-[86rem]",
+          overDark
+            ? scrolled
+              ? "border-stone/10 bg-ink/75"
+              : "border-stone/10 bg-ink/25"
+            : scrolled
+              ? "border-anthracite/10 bg-paper/85"
+              : "border-anthracite/10 bg-paper/60",
         )}
       >
         <Link href="/" aria-label="CJP Isolation, retour à l'accueil" className="shrink-0">
           <Logo
             variant="horizontal"
             tone={overDark ? "dark" : "light"}
-            className={cn("transition-[width] duration-500 ease-out-expo", scrolled ? "w-[7.5rem]" : "w-[8.5rem] lg:w-[10rem]")}
+            className={cn("transition-[width] duration-500 ease-out-expo", scrolled ? "w-[7.5rem]" : "w-[8rem] lg:w-[8.5rem]")}
           />
         </Link>
 

@@ -27,6 +27,12 @@ export function ScrollProgress({
     const el = ref.current;
     if (!el) return;
     let frame = 0;
+    // Bas du bloc marqué data-measure (ex. le titre du hero), publié dans --t0
+    // pour que la photo démarre juste en dessous, sans jamais le recouvrir.
+    const measure = () => {
+      const m = el.querySelector<HTMLElement>("[data-measure]");
+      if (m) el.style.setProperty("--t0", `${m.offsetTop + m.offsetHeight}px`);
+    };
     const update = () => {
       frame = 0;
       const rect = el.getBoundingClientRect();
@@ -38,12 +44,19 @@ export function ScrollProgress({
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+    measure();
     update();
+    // Les polices web peuvent changer la hauteur du titre après le chargement.
+    document.fonts?.ready.then(measure);
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       if (frame) cancelAnimationFrame(frame);
     };
   }, [expandAt, range]);

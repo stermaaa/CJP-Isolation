@@ -1,7 +1,7 @@
 // Nos métiers en « accordéon horizontal », inspiré des galeries extensibles de
 // 21st.dev (« Expandable Gallery », « Image Accordion ») : sur ordinateur, le
-// panneau survolé ou ciblé au clavier s'élargit et dévoile son texte, les
-// autres se resserrent. Sur mobile, tablette et écrans tactiles, les panneaux
+// panneau survolé ou ciblé au clavier s'élargit lentement et dévoile son texte,
+// les autres se resserrent et n'affichent qu'un titre vertical. Sur mobile, tablette et écrans tactiles, les panneaux
 // s'empilent avec tout leur contenu visible. Transitions CSS uniquement.
 import { ArrowUpRight, Phone } from "lucide-react";
 import Image from "next/image";
@@ -36,25 +36,36 @@ export function ServicesBento() {
         <ul className="svc-row reveal mt-14 lg:mt-20">
           {services.map((s) => (
             <li key={s.slug} data-unveil className="svc group">
-              <Image
-                src={s.image.src}
-                alt={s.image.alt}
-                fill
-                sizes="(min-width: 1024px) 60vw, 100vw"
-                className="svc-img object-cover"
-                style={{ objectPosition: s.image.position }}
-              />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/5" />
+              {/* Photo à largeur fixe : seul le cadrage change pendant l'animation,
+                  l'image n'est jamais redimensionnée (animation plus fluide). */}
+              <div aria-hidden="true" className="svc-photo">
+                <Image
+                  src={s.image.src}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 60vw, 100vw"
+                  className="svc-img object-cover"
+                  style={{ objectPosition: s.image.position }}
+                />
+              </div>
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/5" />
               <span className="absolute top-4 left-4 rounded-full bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md">
                 Photo d&apos;illustration
               </span>
               <span
                 aria-hidden="true"
-                className="absolute top-4 right-4 grid size-12 place-items-center rounded-full bg-stone text-anthracite transition-[transform,background-color] duration-500 ease-out-expo group-hover:rotate-45 group-hover:bg-orange group-focus-within:bg-orange"
+                className="absolute top-4 right-4 grid size-12 place-items-center rounded-full bg-stone text-anthracite transition-[rotate,background-color] duration-700 ease-out-expo group-hover:rotate-45 group-hover:bg-orange group-focus-within:bg-orange"
               >
                 <ArrowUpRight className="size-5" />
               </span>
 
+              {/* Panneau fermé : titre vertical (doublon visuel, masqué aux lecteurs d'écran) */}
+              <p aria-hidden="true" className="svc-label">
+                <span className="eyebrow text-orange tabular-nums">{s.index}</span>
+                <span className="font-display text-3xl text-stone xl:text-4xl">{s.shortTitle}</span>
+              </p>
+
+              {/* Panneau ouvert : largeur fixe, il apparaît en fondu sans se recomposer */}
               <div className="svc-body">
                 <span className="eyebrow text-orange tabular-nums">{s.index}</span>
                 <h3 className="mt-3 font-display text-4xl text-stone xl:text-5xl">
@@ -62,16 +73,14 @@ export function ServicesBento() {
                     {s.shortTitle}
                   </Link>
                 </h3>
-                <div className="svc-details">
-                  <p className="mt-4 max-w-md text-stone/80">{s.summary}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {s.items.map((item) => (
-                      <li key={item} className="rounded-full bg-stone/12 px-3 py-1 text-sm text-stone ring-1 ring-stone/15 backdrop-blur">
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <p className="mt-4 max-w-md text-stone/80">{s.summary}</p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {s.items.map((item) => (
+                    <li key={item} className="rounded-full bg-stone/12 px-3 py-1 text-sm text-stone ring-1 ring-stone/15 backdrop-blur">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </li>
           ))}

@@ -125,48 +125,108 @@
 }
 
 /* ------------------------------------------------------------------
-   Hero d'accueil : entrée animée puis détachement au défilement.
-   --p (0 → 1) est publié par <ScrollProgress range="exit">.
+   Hero d'accueil « Scroll Expansion » (adapté de 21st.dev).
+   --p (0 → 1) : avancement du défilement, --t0 : bas du titre (mesuré),
+   publiés par <ScrollProgress>. Par défaut : version fixe (titre, photo,
+   texte empilés) ; la mise en scène ne s'active que sans réduction des
+   animations.
 ------------------------------------------------------------------- */
 @property --p {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }
-.hero-line { display: inline; }
+.xh { --hx: 0.75rem; --hb: 0.75rem; --ht: 5.75rem; --sx: 4vw; }
+@media (min-width: 640px) { .xh { --hx: 2vw; --hb: 2vw; --sx: 10vw; } }
+@media (min-width: 1024px) { .xh { --sx: 16vw; } }
+
+.xh-stage { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 100svh; }
+.xh-bg {
+  background-image:
+    radial-gradient(55% 45% at 50% 0%, rgb(245 129 53 / 0.16), transparent 70%),
+    linear-gradient(to right, rgb(244 241 236 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(244 241 236 / 0.035) 1px, transparent 1px);
+  background-size: auto, 72px 72px, 72px 72px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 20%, #000 35%, transparent 85%);
+}
+.xh-title { position: relative; z-index: 1; }
+.xh-h1 {
+  font-size: clamp(2.9rem, min(8vw, 11svh), 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+}
+.xh-media {
+  position: relative;
+  margin: 2rem var(--hx) 0;
+  aspect-ratio: 4 / 5;
+  border-radius: 1.5rem;
+}
+@media (min-width: 640px) { .xh-media { aspect-ratio: 16 / 9; } }
+.xh-hint { display: none; }
+.xh-content { position: relative; padding: 2.5rem 1.25rem 3rem; }
+@media (min-width: 640px) { .xh-content { padding-inline: calc(var(--hx) + 2.5rem); } }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Arrivée : la photo se dévoile du haut vers le bas, le bas reste fixe. */
-  .hero-photo { animation: unveil-down 1.5s var(--ease-out-expo) backwards; }
-  .hero-photo-img { animation: settle 2.2s var(--ease-out-expo) backwards; }
-  /* Le titre monte ligne par ligne derrière un masque. */
-  .hero-line { display: block; overflow: clip; overflow-clip-margin: 0.12em; padding-bottom: 0.06em; }
-  .hero-line > span { display: block; animation: line-up 1.1s var(--ease-out-expo) var(--d, 0s) both; }
-  .hero-in { animation: fade-up 1s var(--ease-out-expo) var(--d, 0s) both; }
+  .xh { height: 260svh; }
+  .xh-stage { position: sticky; top: 0; display: block; height: 100svh; min-height: 0; }
+  .xh-bg { opacity: calc(1 - var(--p) * 1.5); }
 
-  /* Défilement : la photo se détache en carte arrondie, le texte s'efface. */
-  .hero-photo {
+  /* Le titre remonte et s'efface avant que la photo n'arrive à sa hauteur. */
+  .xh-title {
+    position: absolute;
+    inset: 0 0 auto;
+    translate: 0 calc(var(--p) * -16svh);
+    opacity: calc(1 - var(--p) * 4.5);
+  }
+  .xh-title > * { animation: fade-up 1.1s var(--ease-out-expo) backwards; }
+  .xh-title > h1 { animation-delay: 0.12s; }
+
+  /* La photo démarre sous le titre, puis s'agrandit jusqu'au plein cadre. */
+  .xh-media {
+    --q: min(1, calc(var(--p) / 0.8));
+    --e: calc(1 - var(--q));
+    position: absolute;
+    inset: var(--ht) var(--hx) var(--hb);
+    margin: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
     clip-path: inset(
-      calc(var(--p) * 6rem) calc(var(--p) * 4vw) 0 round calc(var(--p) * 3rem)
+      calc(var(--e) * max(0px, var(--t0, 50svh) + 1.5rem - var(--ht)))
+      calc(var(--e) * var(--sx))
+      0
+      round calc(1.75rem - var(--q) * 0.5rem)
     );
   }
-  .hero-photo-img { scale: calc(1 + var(--p) * 0.12); }
-  .hero-content {
-    translate: 0 calc(var(--p) * -12svh);
-    opacity: calc(1 - var(--p) * 1.6);
+  .xh-img {
+    scale: calc(1.15 - var(--q) * 0.15);
+    animation: unveil-down 1.6s var(--ease-out-expo) 0.2s backwards;
   }
+  .xh-shade { opacity: calc(0.35 + var(--q) * 0.65); }
+  /* La mention « Photo d'illustration » suit le coin visible de la photo. */
+  .xh-cap {
+    top: calc(var(--e) * max(0px, var(--t0, 50svh) + 1.5rem - var(--ht)) + 1rem);
+    left: calc(var(--e) * var(--sx) + 1rem);
+  }
+  .xh-hint { display: flex; opacity: calc(1 - var(--p) * 5); }
+
+  /* Le texte final apparaît une fois la photo déployée. */
+  .xh-content {
+    position: absolute;
+    inset: auto var(--hx) var(--hb);
+    padding: 1.5rem;
+    opacity: calc((var(--p) - 0.8) * 5);
+    translate: 0 calc((1 - var(--p)) * 5rem);
+  }
+  @media (min-width: 640px) { .xh-content { padding: 2.5rem; } }
+  @media (min-width: 1024px) { .xh-content { padding: 3.5rem; } }
+  .xh:not([data-expanded]) .xh-content { visibility: hidden; }
+  .xh[data-expanded] .xh-title { visibility: hidden; }
 }
 @keyframes unveil-down {
   from { clip-path: inset(0 0 100% 0); }
   to { clip-path: inset(0 0 0 0); }
-}
-@keyframes settle {
-  from { transform: scale(1.18) translateY(-3%); }
-  to { transform: none; }
-}
-@keyframes line-up {
-  from { transform: translateY(105%); }
-  to { transform: none; }
 }
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(1.5rem); }
@@ -175,10 +235,13 @@
 
 /* ------------------------------------------------------------------
    Nos métiers : panneaux empilés, puis accordéon horizontal sur les grands
-   écrans à souris (le panneau survolé ou ciblé s'élargit).
+   écrans à souris. Pour la fluidité : la photo garde une largeur fixe (seul
+   le cadrage change), le texte du panneau ouvert a une largeur fixe et
+   apparaît en fondu une fois le panneau élargi ; rien ne se recompose.
 ------------------------------------------------------------------- */
 .svc-row { display: grid; gap: 1rem; }
 .svc {
+  --svc-ease: cubic-bezier(0.25, 1, 0.5, 1);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -189,10 +252,12 @@
   flex-direction: column;
   justify-content: flex-end;
 }
-.svc > :is(img, div[aria-hidden]) { z-index: -1; }
+.svc > [aria-hidden]:not(.svc-label) { z-index: -1; }
+.svc-photo { position: absolute; inset: 0; }
+.svc-img { transition: scale 1.4s var(--svc-ease); }
+.svc:hover .svc-img { scale: 1.05; }
+.svc-label { display: none; }
 .svc-body { padding: 1.75rem; }
-.svc-img { transition: scale 1.2s var(--ease-out-expo); }
-.svc:hover .svc-img { scale: 1.06; }
 
 @media (min-width: 1024px) and (hover: hover) {
   .svc-row { display: flex; height: 38rem; gap: 0.75rem; }
@@ -200,31 +265,47 @@
     flex: 1 1 0;
     min-width: 0;
     min-height: 0;
-    transition: flex-grow 0.9s var(--ease-out-expo);
+    transition: flex-grow 0.85s var(--svc-ease);
   }
-  .svc-body { padding: 1.5rem; }
-  @media (min-width: 1280px) { .svc-body { padding: 2.25rem; } }
-  /* Panneau ouvert : le premier par défaut, sinon celui survolé ou ciblé. */
+  .svc-photo { inset: 0 auto 0 50%; width: max(100%, 52rem); translate: -50% 0; }
+  .svc-body {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 32rem;
+    padding: 2.25rem;
+  }
+  .svc-label {
+    position: absolute;
+    left: 1.75rem;
+    bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    white-space: nowrap;
+  }
+
+  /* Ouvert : le premier par défaut, sinon le panneau survolé ou ciblé. */
   .svc-row:not(:hover, :focus-within) .svc:first-child,
   .svc:hover,
-  .svc:focus-within { flex-grow: 2.2; }
-  .svc-details {
-    opacity: 0;
-    translate: 0 1rem;
-    transition: opacity 0.35s ease, translate 0.6s var(--ease-out-expo);
-  }
-  .svc-row:not(:hover, :focus-within) .svc:first-child .svc-details,
-  .svc:hover .svc-details,
-  .svc:focus-within .svc-details {
+  .svc:focus-within { flex-grow: 2.4; }
+
+  /* Fermé : titre vertical visible, texte masqué. */
+  .svc-body { opacity: 0; translate: 0 1.25rem; transition: opacity 0.25s ease, translate 0.25s ease; }
+  .svc-label { opacity: 1; transition: opacity 0.45s ease 0.35s; }
+
+  /* Ouvert : le texte arrive quand le panneau a presque fini de s'élargir. */
+  :is(.svc-row:not(:hover, :focus-within) .svc:first-child, .svc:hover, .svc:focus-within) .svc-body {
     opacity: 1;
     translate: 0 0;
-    transition-delay: 0.25s;
+    transition: opacity 0.6s ease 0.4s, translate 0.8s var(--svc-ease) 0.4s;
   }
-  /* Texte réservé au panneau ouvert : largeur fixe pour ne pas se recomposer
-     pendant l'animation, masqué tant que le panneau est fermé. */
-  .svc-details { width: min(29.5rem, calc(100vw * 0.4)); }
-  .svc:not(:hover, :focus-within) .svc-details { visibility: hidden; }
-  .svc-row:not(:hover, :focus-within) .svc:first-child .svc-details { visibility: visible; }
+  :is(.svc-row:not(:hover, :focus-within) .svc:first-child, .svc:hover, .svc:focus-within) .svc-label {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
 }
 
 /* Fondu d'entrée à chaque changement de page (app/template.tsx). Remplissage
