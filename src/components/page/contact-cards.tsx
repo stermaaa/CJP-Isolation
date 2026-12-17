@@ -4,7 +4,7 @@ import { company, googleMapsUrl } from "@/data/company";
 
 /** Les trois moyens de contact confirmés : téléphone, e-mail, adresse. */
 export function ContactCards({ mailtoHref }: { mailtoHref?: string }) {
-  const card = "reveal group flex flex-col h-full rounded-3xl bg-paper p-7 ring-1 ring-border transition-[translate,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-[0_28px_50px_-28px_rgb(245_129_53/0.55)]";
+  const card = "reveal group flex flex-col h-full rounded-xl bg-paper p-7 ring-1 ring-border transition-[translate,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-[0_28px_50px_-28px_rgb(245_129_53/0.55)]";
   return (
     <ul className="grid gap-4 lg:grid-cols-3">
       <li>

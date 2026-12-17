@@ -54,7 +54,7 @@ export function ProcessSteps({
   return (
     <ScrollProgress
       aria-labelledby="process-title"
-      className="hs bg-ink text-stone"
+      className="snap-section hs bg-ink text-stone"
       style={{ "--n": processSteps.length } as React.CSSProperties}
     >
       <div className="hs-stage">
@@ -71,7 +71,7 @@ export function ProcessSteps({
         <ol className="hs-track mt-10 lg:mt-14">
           {processSteps.map((s, i) => (
             <li key={s.title} className="hs-card group">
-              <figure data-unveil className="relative overflow-hidden rounded-[1.75rem] bg-ink-soft">
+              <figure data-unveil className="relative overflow-hidden rounded-2xl bg-ink-soft">
                 <div className="hs-photo relative">
                   <Image
                     src={s.image.src}
@@ -82,12 +82,12 @@ export function ProcessSteps({
                     style={{ objectPosition: s.image.position }}
                   />
                 </div>
-                <figcaption className="absolute top-4 left-4 rounded-full bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md">
+                <figcaption className="absolute top-4 left-4 rounded-lg bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md">
                   Photo d&apos;illustration
                 </figcaption>
                 <span
                   aria-hidden="true"
-                  className="absolute right-4 bottom-4 grid size-14 place-items-center rounded-full bg-orange font-display text-2xl text-anthracite tabular-nums"
+                  className="absolute right-4 bottom-4 grid size-14 place-items-center rounded-lg bg-orange font-display text-2xl text-anthracite tabular-nums"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>

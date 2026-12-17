@@ -14,7 +14,7 @@ export function AccordionItem({ className, ...props }: React.ComponentProps<type
   return (
     <AccordionPrimitive.Item
       className={cn(
-        "rounded-3xl bg-paper ring-1 ring-anthracite/[0.06] transition-colors duration-200 data-[state=open]:bg-white",
+        "rounded-xl bg-paper ring-1 ring-anthracite/[0.06] transition-colors duration-200 data-[state=open]:bg-white",
         className,
       )}
       {...props}
@@ -31,7 +31,7 @@ export function AccordionTrigger({
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "group flex flex-1 items-center justify-between gap-6 rounded-3xl px-6 py-5 text-left font-display text-title lg:px-8 lg:py-6",
+          "group flex flex-1 items-center justify-between gap-6 rounded-xl px-6 py-5 text-left font-display text-title lg:px-8 lg:py-6",
           className,
         )}
         {...props}
@@ -39,10 +39,10 @@ export function AccordionTrigger({
         {children}
         <span
           aria-hidden="true"
-          className="relative grid size-10 shrink-0 place-items-center rounded-full bg-sand transition-[transform,background-color] duration-300 ease-out-expo group-hover:bg-concrete group-data-[state=open]:rotate-45 group-data-[state=open]:bg-orange"
+          className="relative grid size-10 shrink-0 place-items-center rounded-lg bg-sand transition-[transform,background-color] duration-300 ease-out-expo group-hover:bg-concrete group-data-[state=open]:rotate-45 group-data-[state=open]:bg-orange"
         >
-          <span className="absolute h-0.5 w-3.5 rounded-full bg-anthracite" />
-          <span className="absolute h-3.5 w-0.5 rounded-full bg-anthracite" />
+          <span className="absolute h-0.5 w-3.5 rounded-lg bg-anthracite" />
+          <span className="absolute h-3.5 w-0.5 rounded-lg bg-anthracite" />
         </span>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

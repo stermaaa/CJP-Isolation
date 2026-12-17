@@ -58,7 +58,7 @@ export function SiteHeader() {
           "pointer-events-auto mx-auto flex items-center gap-4 transition-[max-width,background-color,border-color,box-shadow,padding] duration-500 ease-out-expo",
           // Pilule de verre flottante dès le haut de page (inspirée de « Navbar 1 »,
           // HextaUI, sur 21st.dev), qui se resserre et s'opacifie au défilement.
-          "rounded-full border py-2 pr-2 pl-5 backdrop-blur-xl lg:pl-6",
+          "rounded-2xl border py-2 pr-2 pl-5 backdrop-blur-xl lg:pl-6",
           scrolled ? "max-w-[78rem] shadow-header" : "max-w-[86rem]",
           overDark
             ? scrolled
@@ -83,7 +83,7 @@ export function SiteHeader() {
           <a
             href={company.phone.href}
             className={cn(
-              "hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold tabular-nums transition-colors duration-200 lg:inline-flex",
+              "hidden items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold tabular-nums transition-colors duration-200 lg:inline-flex",
               overDark ? "text-stone hover:text-orange" : "text-anthracite hover:text-orange-deep",
             )}
           >
@@ -97,14 +97,14 @@ export function SiteHeader() {
           <Dialog.Root open={open} onOpenChange={setOpen}>
             <Dialog.Trigger
               className={cn(
-                "inline-flex h-10 items-center gap-2.5 rounded-full px-3.5 text-sm font-semibold xl:hidden",
+                "inline-flex h-10 items-center gap-2.5 rounded-lg px-3.5 text-sm font-semibold xl:hidden",
                 overDark ? "text-stone hover:bg-stone/10" : "text-anthracite hover:bg-anthracite/5",
               )}
             >
               Menu
               <span aria-hidden="true" className="flex w-5 flex-col gap-1.5">
-                <span className="h-0.5 w-full rounded-full bg-current" />
-                <span className="h-0.5 w-3/5 self-end rounded-full bg-current" />
+                <span className="h-0.5 w-full rounded-lg bg-current" />
+                <span className="h-0.5 w-3/5 self-end rounded-lg bg-current" />
               </span>
             </Dialog.Trigger>
             <Dialog.Portal>
@@ -116,7 +116,7 @@ export function SiteHeader() {
                 <Dialog.Title className="sr-only">Menu</Dialog.Title>
                 <div className="flex items-center justify-between px-6 py-5">
                   <Logo variant="horizontal" tone="dark" className="w-[8.5rem]" />
-                  <Dialog.Close className="inline-flex size-11 items-center justify-center rounded-full bg-stone/10 hover:bg-stone/15">
+                  <Dialog.Close className="inline-flex size-11 items-center justify-center rounded-lg bg-stone/10 hover:bg-stone/15">
                     <X className="size-5" aria-hidden="true" />
                     <span className="sr-only">Fermer le menu</span>
                   </Dialog.Close>
@@ -171,7 +171,7 @@ function DesktopNav({ pathname, overDark }: { pathname: string; overDark: boolea
   const servicesActive = services.some((s) => pathname === s.href);
   const linkCls = (active: boolean) =>
     cn(
-      "relative z-10 flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200",
+      "relative z-10 flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200",
       overDark ? "text-stone/75 hover:text-stone data-[state=open]:text-stone" : "text-anthracite/70 hover:text-anthracite data-[state=open]:text-anthracite",
       active && (overDark ? "text-stone" : "text-anthracite"),
     );
@@ -183,7 +183,7 @@ function DesktopNav({ pathname, overDark }: { pathname: string; overDark: boolea
         <li
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute inset-y-0 rounded-full transition-[left,width,opacity] duration-500 ease-out-expo",
+            "pointer-events-none absolute inset-y-0 rounded-lg transition-[left,width,opacity] duration-500 ease-out-expo",
             overDark ? "bg-stone/10" : "bg-anthracite/[0.06]",
             pill ? "opacity-100" : "opacity-0",
           )}
@@ -196,10 +196,10 @@ function DesktopNav({ pathname, overDark }: { pathname: string; overDark: boolea
             {servicesActive ? <ActiveDot /> : null}
           </NavigationMenu.Trigger>
           <NavigationMenu.Content className="absolute top-full left-1/2 mt-3 w-[min(56rem,calc(100vw-2rem))] -translate-x-1/2 data-[state=open]:animate-[menu-in_400ms_cubic-bezier(0.16,1,0.3,1)]">
-            <div className="grid grid-cols-3 gap-2 rounded-[1.75rem] border border-anthracite/10 bg-paper p-2 shadow-header">
+            <div className="grid grid-cols-3 gap-2 rounded-2xl border border-anthracite/10 bg-paper p-2 shadow-header">
               {services.map((s) => (
                 <NavigationMenu.Link key={s.href} asChild active={pathname === s.href}>
-                  <Link href={s.href} className="group/card block rounded-[1.35rem] p-2 transition-colors hover:bg-stone focus-visible:bg-stone">
+                  <Link href={s.href} className="group/card block rounded-xl p-2 transition-colors hover:bg-stone focus-visible:bg-stone">
                     <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-ink">
                       <Image
                         src={s.image.src}
@@ -209,7 +209,7 @@ function DesktopNav({ pathname, overDark }: { pathname: string; overDark: boolea
                         className="object-cover transition-[scale] duration-700 ease-out-expo group-hover/card:scale-[1.06]"
                         style={{ objectPosition: s.image.position }}
                       />
-                      <span className="absolute top-3 right-3 grid size-9 place-items-center rounded-full bg-paper text-anthracite transition-[rotate,background-color] duration-500 ease-out-expo group-hover/card:rotate-45 group-hover/card:bg-orange">
+                      <span className="absolute top-3 right-3 grid size-9 place-items-center rounded-lg bg-paper text-anthracite transition-[rotate,background-color] duration-500 ease-out-expo group-hover/card:rotate-45 group-hover/card:bg-orange">
                         <ArrowUpRight aria-hidden="true" className="size-4" />
                       </span>
                     </span>

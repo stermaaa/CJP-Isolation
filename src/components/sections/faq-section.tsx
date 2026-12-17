@@ -7,7 +7,7 @@ import { JsonLd, faqJsonLd } from "@/lib/seo";
 
 export function FaqSection({ items, title }: { items: FaqItem[]; title?: React.ReactNode }) {
   return (
-    <section aria-labelledby="faq-title" className="py-24 lg:py-36">
+    <section aria-labelledby="faq-title" className="snap-section py-24 lg:py-32">
       <JsonLd data={faqJsonLd(items)} />
       <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
@@ -22,7 +22,7 @@ export function FaqSection({ items, title }: { items: FaqItem[]; title?: React.R
               )
             }
           />
-          <div className="mt-10 rounded-3xl bg-anthracite p-6 text-stone">
+          <div className="mt-10 rounded-xl bg-anthracite p-6 text-stone">
             <p className="text-stone/70">Une autre question sur votre projet ?</p>
             <a href={company.phone.href} className="mt-2 inline-flex items-center gap-2.5 font-display text-3xl tabular-nums hover:text-orange">
               <Phone className="size-5 text-orange" aria-hidden="true" />

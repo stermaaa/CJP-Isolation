@@ -27,7 +27,7 @@ export function ContactForm({ defaultProject }: { defaultProject?: (typeof proje
 
   if (state.status === "sent") {
     return (
-      <div role="status" className="relative overflow-hidden rounded-[2rem] bg-paper p-8 ring-1 ring-border sm:p-12">
+      <div role="status" className="relative overflow-hidden rounded-2xl bg-paper p-8 ring-1 ring-border sm:p-12">
         <BorderBeam size={120} duration={8} colorFrom="#f58135" colorTo="#ffd2ad" borderWidth={2} />
         <CheckCircle2 className="size-10 text-orange-deep" aria-hidden="true" />
         <h3 className="mt-6 font-display text-h2">
@@ -68,7 +68,7 @@ export function ContactForm({ defaultProject }: { defaultProject?: (typeof proje
     <form
       action={action}
       noValidate
-      className="relative overflow-hidden rounded-[2rem] bg-paper p-6 shadow-[0_30px_80px_-40px_rgb(0_0_0/0.35)] ring-1 ring-border sm:p-10"
+      className="relative overflow-hidden rounded-2xl bg-paper p-6 shadow-[0_30px_80px_-40px_rgb(0_0_0/0.35)] ring-1 ring-border sm:p-10"
     >
       <BorderBeam size={140} duration={9} colorFrom="#f58135" colorTo="#ffd2ad" borderWidth={2} />
 
@@ -124,7 +124,7 @@ export function ContactForm({ defaultProject }: { defaultProject?: (typeof proje
                 className="peer sr-only"
                 aria-describedby={errors.project ? id("project-err") : undefined}
               />
-              <span className="inline-flex rounded-full bg-sand/70 px-4 py-2 text-sm font-medium text-anthracite ring-1 ring-border transition-colors duration-200 peer-checked:bg-anthracite peer-checked:text-stone peer-checked:ring-anthracite peer-focus-visible:ring-2 peer-focus-visible:ring-orange hover:bg-sand">
+              <span className="inline-flex rounded-lg bg-sand/70 px-4 py-2 text-sm font-medium text-anthracite ring-1 ring-border transition-colors duration-200 peer-checked:bg-anthracite peer-checked:text-stone peer-checked:ring-anthracite peer-focus-visible:ring-2 peer-focus-visible:ring-orange hover:bg-sand">
                 {p}
               </span>
             </label>
@@ -223,6 +223,7 @@ export function ContactForm({ defaultProject }: { defaultProject?: (typeof proje
           background="#f58135"
           shimmerColor="#ffffff"
           shimmerDuration="2.6s"
+      borderRadius="12px"
           className="h-14 gap-2.5 border-white/25 px-8 text-base font-semibold text-anthracite disabled:cursor-wait disabled:opacity-80"
         >
           <span className="relative z-10 inline-flex items-center gap-2.5">

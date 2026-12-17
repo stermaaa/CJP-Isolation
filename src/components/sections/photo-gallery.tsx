@@ -1,5 +1,6 @@
-// Galerie en colonnes décalées qui défilent à des vitesses différentes,
-// inspirée des « Parallax Scroll » / « Image Gallery » de 21st.dev.
+// Galerie en colonnes décalées qui défilent à des vitesses différentes
+// (« Parallax Scroll »), avec l'effet « Focus Cards » d'Aceternity UI (21st.dev) :
+// au survol, les autres photos se floutent et la légende apparaît.
 // Mouvement piloté par --p (ScrollProgress, range « view ») ; fixe si l'on
 // réduit les animations. Toutes les images sont des photos d'illustration.
 import Image from "next/image";
@@ -30,7 +31,7 @@ export function PhotoGallery({
     <ScrollProgress
       range="view"
       aria-labelledby={id}
-      className={cn("gallery overflow-hidden py-24 lg:py-36", tone === "dark" ? "bg-ink text-stone" : "bg-sand/50")}
+      className={cn("snap-section gallery overflow-hidden py-24 lg:py-36", tone === "dark" ? "bg-ink text-stone" : "bg-sand/50")}
     >
       <div className="container-site">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -40,23 +41,26 @@ export function PhotoGallery({
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-20 lg:grid-cols-3">
+        <div className="focus-grid mt-14 grid grid-cols-2 gap-3 sm:gap-4 lg:mt-20 lg:grid-cols-3">
           {cols.map((col, c) => (
             <div key={c} className={cn("gallery-col grid content-start gap-3 sm:gap-4", c === 2 && "hidden lg:grid")} data-col={c}>
               {col.map((img, i) => (
                 <figure
                   key={img.src}
                   data-unveil
-                  className={cn("group relative overflow-hidden rounded-[1.5rem] bg-ink-soft", ratios[(i + c) % ratios.length])}
+                  className={cn("photo-frame group relative overflow-hidden rounded-xl bg-ink-soft", ratios[(i + c) % ratios.length])}
                 >
                   <Image
                     src={img.src}
                     alt={img.alt}
                     fill
                     sizes="(min-width: 1024px) 31vw, 48vw"
-                    className="object-cover transition-[scale] duration-[1.4s] ease-out-expo group-hover:scale-[1.06]"
+                    className="photo-drift object-cover"
                     style={{ objectPosition: img.position }}
                   />
+                  <figcaption className="focus-cap absolute inset-0 flex items-end bg-gradient-to-t from-black/60 via-black/10 to-transparent px-4 py-5 text-sm font-semibold text-white sm:text-base">
+                    {img.alt}
+                  </figcaption>
                 </figure>
               ))}
             </div>

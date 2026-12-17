@@ -107,7 +107,7 @@ export default function ItiPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <PhotoFrame photo={photos.fenetresFacade} sizes="(min-width: 1024px) 28vw, (min-width: 640px) 50vw, 100vw" className="reveal min-h-96 sm:row-span-3" />
           {when.map((w) => (
-            <div key={w.title} className="reveal rounded-3xl bg-paper p-6 ring-1 ring-anthracite/[0.06]">
+            <div key={w.title} className="reveal rounded-xl bg-paper p-6 ring-1 ring-anthracite/[0.06]">
               <h3 className="font-display text-title">{w.title}</h3>
               <p className="mt-2 text-graphite">{w.text}</p>
             </div>

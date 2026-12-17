@@ -113,7 +113,7 @@ export function CompanyMap({ className }: { className?: string }) {
     <div
       ref={boxRef}
       className={cn(
-        "map-shell relative isolate overflow-hidden rounded-[2rem] bg-sand text-anthracite shadow-[0_30px_80px_-40px_rgb(0_0_0/0.35)] ring-1 ring-black/[0.06]",
+        "map-shell relative isolate overflow-hidden rounded-2xl bg-sand text-anthracite shadow-[0_30px_80px_-40px_rgb(0_0_0/0.35)] ring-1 ring-black/[0.06]",
         className,
       )}
     >
@@ -152,7 +152,7 @@ export function CompanyMap({ className }: { className?: string }) {
 
       {/* Carte d'adresse flottante */}
       <div className="absolute inset-x-3 top-3 sm:inset-x-auto sm:top-5 sm:left-5 sm:max-w-sm">
-        <div className="relative overflow-hidden rounded-3xl bg-white/75 p-4 shadow-[0_12px_40px_-16px_rgb(0_0_0/0.3)] ring-1 ring-black/[0.06] backdrop-blur-xl sm:p-5">
+        <div className="relative overflow-hidden rounded-xl bg-white/75 p-4 shadow-[0_12px_40px_-16px_rgb(0_0_0/0.3)] ring-1 ring-black/[0.06] backdrop-blur-xl sm:p-5">
           <BorderBeam size={90} duration={7} colorFrom="#f58135" colorTo="#ffd2ad" borderWidth={1.5} />
           <p className="eyebrow inline-flex items-center gap-2 text-graphite">
             <MapPin className="size-3.5" aria-hidden="true" />
@@ -169,7 +169,7 @@ export function CompanyMap({ className }: { className?: string }) {
             href={googleMapsDirectionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-3 inline-flex sm:mt-4 items-center gap-2 rounded-full bg-orange px-4 py-2 text-sm font-semibold text-anthracite transition-colors hover:bg-orange-soft"
+            className="group mt-3 inline-flex sm:mt-4 items-center gap-2 rounded-lg bg-orange px-4 py-2 text-sm font-semibold text-anthracite transition-colors hover:bg-orange-soft"
           >
             <Navigation className="size-4" aria-hidden="true" />
             Itinéraire

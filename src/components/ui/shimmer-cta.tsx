@@ -24,6 +24,7 @@ export function ShimmerCta({
       background={orange ? "linear-gradient(135deg, #ff9d5c, #f58135)" : "#18181b"}
       shimmerColor="#ffffff"
       shimmerDuration="2.6s"
+      borderRadius="12px"
       className={cn(
         "h-14 gap-3 pr-2 pl-7 text-base font-semibold shadow-[0_12px_32px_-14px_rgb(245_129_53/0.9)]",
         orange ? "border-white/25 text-anthracite" : "border-white/10 text-stone",
@@ -34,7 +35,7 @@ export function ShimmerCta({
       <span
         aria-hidden="true"
         className={cn(
-          "relative z-10 grid size-10 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5",
+          "relative z-10 grid size-10 place-items-center rounded-lg transition-transform duration-300 group-hover:translate-x-0.5",
           orange ? "bg-white/40 text-anthracite" : "bg-white/15 text-white",
         )}
       >

@@ -9,7 +9,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "group/btn inline-flex shrink-0 items-center justify-center gap-3 rounded-full font-semibold whitespace-nowrap transition-[background-color,color,border-color,box-shadow] duration-300 ease-out-expo active:translate-y-px [&_svg]:size-[1.05em] [&_svg]:shrink-0",
+  "group/btn inline-flex shrink-0 items-center justify-center gap-3 rounded-xl font-semibold whitespace-nowrap transition-[background-color,color,border-color,box-shadow] duration-300 ease-out-expo active:translate-y-px [&_svg]:size-[1.05em] [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -50,7 +50,7 @@ export function ButtonArrow({ variant = "primary", size = "md" }: { variant?: st
     <span
       aria-hidden="true"
       className={cn(
-        "grid place-items-center rounded-full transition-transform duration-300 ease-out-expo group-hover/btn:rotate-45",
+        "grid place-items-center rounded-lg transition-transform duration-300 ease-out-expo group-hover/btn:rotate-45",
         size === "lg" ? "size-10" : size === "sm" ? "size-8" : "size-9",
         arrowTone[variant ?? "primary"],
       )}

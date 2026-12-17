@@ -4,7 +4,7 @@
    Design system CJP Isolation
    - Couleurs dérivées du logo : anthracite (toit, socle, lettres) et
      orange (carré « cjp », mot « ISOLATION »).
-   - Geist pour tout le site ; titres bicolores (fin de titre en gris doux).
+   - Manrope pour tout le site ; titres bicolores (fin de titre en gris doux).
      Fonds clairs et frais, halos flous, orange réservé aux actions.
    - Règle : l'orange est réservé aux appels à l'action et aux repères.
 ------------------------------------------------------------------- */
@@ -34,7 +34,7 @@
   --color-background: #ffffff;   /* utilisé par les composants Magic UI */
   --color-border: #e4e4e7;
 
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   /* Échelle typographique (pas de tailles « au hasard ») */
@@ -47,14 +47,14 @@
   --text-title: clamp(1.4rem, 1.8vw, 1.75rem);
   --text-title--line-height: 1.1;
   --text-title--letter-spacing: -0.015em;
-  --text-h2: clamp(2.4rem, 5.2vw, 4.75rem);
-  --text-h2--line-height: 0.95;
+  --text-h2: clamp(2.2rem, 4vw, 3.75rem);
+  --text-h2--line-height: 1.02;
   --text-h2--letter-spacing: -0.025em;
-  --text-h1: clamp(2.9rem, 7vw, 6.5rem);
-  --text-h1--line-height: 0.92;
+  --text-h1: clamp(2.6rem, 5.4vw, 5rem);
+  --text-h1--line-height: 1;
   --text-h1--letter-spacing: -0.03em;
   --text-display: clamp(3.2rem, 8.6vw, 8.75rem);
-  --text-display--line-height: 0.88;
+  --text-display--line-height: 0.98;
   --text-display--letter-spacing: -0.035em;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -96,11 +96,11 @@
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 
-/* Titres : Geist semi-grasse, interlettrage serré */
+/* Titres : Manrope grasse, interlettrage serré */
 @utility font-display {
   font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
 
 
@@ -151,8 +151,8 @@
 .xh-stage { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 100svh; }
 .xh-title { position: relative; z-index: 1; }
 .xh-h1 {
-  font-size: clamp(2.9rem, min(8vw, 11svh), 8rem);
-  line-height: 0.9;
+  font-size: clamp(2.6rem, min(6.4vw, 9.5svh), 6.25rem);
+  line-height: 0.98;
   letter-spacing: -0.035em;
   overflow-wrap: break-word;
 }
@@ -160,10 +160,63 @@
   position: relative;
   margin: 2rem var(--hx) 0;
   aspect-ratio: 4 / 5;
-  border-radius: 1.5rem;
+  border-radius: 1rem;
 }
 @media (min-width: 640px) { .xh-media { aspect-ratio: 16 / 9; } }
 .xh-hint { display: none; }
+.xh-media { container-type: size; }
+.xh-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  aspect-ratio: 2400 / 1590;
+  width: max(100cqw, calc(100cqh * 2400 / 1590));
+}
+.xh-spots { position: absolute; inset: 0; }
+.xh-spot { position: absolute; left: var(--x); width: 0; height: 0; z-index: 2; }
+.xh-spot-dot {
+  position: absolute;
+  left: -0.5rem;
+  top: -0.5rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  background: #f58135;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.85), 0 6px 18px rgb(0 0 0 / 0.3);
+}
+.xh-spot-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgb(255 255 255 / 0.9);
+  opacity: 0;
+}
+.xh-spot-label {
+  position: absolute;
+  top: 50%;
+  left: 1.1rem;
+  translate: 0 -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.6rem;
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(0 0 0 / 0.05);
+  color: var(--color-anthracite);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.xh-spot[data-side="left"] .xh-spot-label { left: auto; right: 1.1rem; }
+@media (max-width: 639px) {
+  .xh-spot { left: var(--mx); }
+  .xh-spot-label { font-size: 0.75rem; padding: 0.35rem 0.55rem; left: auto; right: 1.1rem; }
+}
 .xh-content { position: relative; padding: 2.5rem 1.25rem 3rem; }
 @media (min-width: 640px) { .xh-content { padding-inline: calc(var(--hx) + 2.5rem); } }
 
@@ -195,13 +248,18 @@
       calc(var(--e) * max(0px, var(--t0, 50svh) + 1.5rem - var(--ht)))
       calc(var(--e) * var(--sx))
       0
-      round calc(1.75rem - var(--q) * 0.5rem)
+      round calc(1rem - var(--q) * 0.25rem)
     );
   }
-  .xh-img {
-    scale: calc(1.15 - var(--q) * 0.15);
-    animation: unveil-down 1.6s var(--ease-out-expo) 0.2s backwards;
-  }
+  .xh-frame { scale: calc(1.15 - var(--q) * 0.15); }
+  .xh-img { animation: unveil-down 1.6s var(--ease-out-expo) 0.2s backwards; }
+  /* Repères : arrivent un par un, puis s'effacent quand le texte final apparaît. */
+  .xh-spot { opacity: clamp(0, calc((0.8 - var(--p)) * 6), 1); }
+  .xh-spot > * { animation: fade-up 0.9s var(--ease-out-expo) backwards; }
+  .xh-spot:nth-child(1) > * { animation-delay: 1.2s; }
+  .xh-spot:nth-child(2) > * { animation-delay: 1.45s; }
+  .xh-spot:nth-child(3) > * { animation-delay: 1.7s; }
+  .xh-spot-dot::after { animation: pin-wave 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) 2s infinite; }
   .xh-shade { opacity: calc(0.35 + var(--q) * 0.65); }
   /* La mention « Photo d'illustration » suit le coin visible de la photo. */
   .xh-cap {
@@ -246,7 +304,7 @@
   isolation: isolate;
   overflow: hidden;
   min-height: 30rem;
-  border-radius: 2rem;
+  border-radius: 1rem;
   background: var(--color-ink);
   display: flex;
   flex-direction: column;
@@ -260,7 +318,7 @@
 .svc-body { padding: 1.75rem; }
 
 @media (min-width: 1024px) and (hover: hover) {
-  .svc-row { display: flex; height: 38rem; gap: 0.75rem; }
+  .svc-row { display: flex; height: min(36rem, calc(100svh - 19rem)); min-height: 26rem; gap: 0.75rem; }
   .svc {
     flex: 1 1 0;
     min-width: 0;
@@ -393,7 +451,7 @@
 }
 .bento-tile {
   position: relative;
-  border-radius: 2rem;
+  border-radius: 1rem;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -16px rgb(0 0 0 / 0.18);
   transition: translate 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
 }
@@ -423,8 +481,8 @@
   .unveil-ready [data-unveil] {
     transition: clip-path 1.3s var(--ease-out-expo);
   }
-  .unveil-ready [data-unveil]:not([data-shown]) { clip-path: inset(0 0 100% 0 round 2rem); }
-  .unveil-ready [data-unveil][data-shown] { clip-path: inset(0 0 0 0 round 2rem); }
+  .unveil-ready [data-unveil]:not([data-shown]) { clip-path: inset(0 0 100% 0 round 1rem); }
+  .unveil-ready [data-unveil][data-shown] { clip-path: inset(0 0 0 0 round 1rem); }
 }
 
 /* Texte long des pages légales */
@@ -436,26 +494,35 @@
 .legal-prose a:hover { color: var(--color-orange-deep); }
 .legal-prose strong { color: var(--color-anthracite); font-weight: 600; }
 
-/* Photos : léger parallaxe au défilement + zoom doux au survol des cartes. */
+/* Photos : à l'entrée dans l'écran, l'image arrive zoomée, désaturée et
+   éclaircie, puis se pose ; ensuite elle continue de glisser
+   doucement (parallaxe). Animation liée au défilement (scroll-driven). */
 @media (prefers-reduced-motion: no-preference) {
-  .photo-drift {
-    scale: 1.1;
-    transition: scale 0.9s var(--ease-out-expo);
-  }
-  .group:hover .photo-drift { scale: 1.15; }
+  .photo-drift { scale: 1.08; }
   @supports (animation-timeline: view()) {
-    /* Le cadre (overflow: hidden) est lui-même un conteneur de défilement :
-       la chronologie est donc portée par le cadre, pas par l'image. */
+    /* Le cadre (overflow: hidden) porte la chronologie, pas l'image. */
     .photo-frame { view-timeline-name: --photo; }
     .photo-drift {
       animation: photo-drift linear both;
       animation-timeline: --photo;
+      animation-range: entry 0% exit 100%;
     }
   }
 }
 @keyframes photo-drift {
-  from { translate: 0 -4%; }
-  to { translate: 0 4%; }
+  0% { scale: 1.4; translate: 0 -8%; filter: saturate(0.5) brightness(1.1); }
+  30% { scale: 1.08; translate: 0 0; filter: none; }
+  100% { scale: 1.08; translate: 0 6%; filter: none; }
+}
+
+/* Galerie « Focus Cards » (Aceternity UI, 21st.dev) : au survol d'une photo,
+   les autres se floutent et reculent, la photo survolée affiche sa légende. */
+.focus-grid .focus-cap { opacity: 0; }
+@media (hover: hover) {
+  .focus-grid figure { transition: filter 0.3s ease-out, scale 0.3s ease-out; }
+  .focus-grid:has(figure:hover) figure:not(:hover) { filter: blur(4px); scale: 0.98; }
+  .focus-grid figure .focus-cap { opacity: 0; transition: opacity 0.3s ease-out; }
+  .focus-grid figure:hover .focus-cap { opacity: 1; }
 }
 
 /* ------------------------------------------------------------------
@@ -570,4 +637,14 @@
 /* Animations décoratives des composants 21st.dev coupées si l'on réduit les animations. */
 @media (prefers-reduced-motion: reduce) {
   .animate-aurora, .animate-shiny-text, .animate-shine, .animate-shimmer-slide, .animate-spin-around { animation: none !important; }
+}
+
+/* ------------------------------------------------------------------
+   Défilement aimanté (ordinateur) : près du début d'une section, la page
+   s'y cale pour occuper tout l'écran. « proximity » : jamais de blocage.
+------------------------------------------------------------------- */
+.snap-mark { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html { scroll-snap-type: y proximity; scroll-padding-top: 0; }
+  .snap-section, .snap-mark { scroll-snap-align: start; }
 }

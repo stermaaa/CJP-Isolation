@@ -12,9 +12,9 @@ import { CompanyMap } from "./company-map";
  */
 export function ServiceArea() {
   return (
-    <section aria-labelledby="area-title" className="py-24 lg:py-36">
+    <section aria-labelledby="area-title" className="snap-section flex min-h-svh flex-col justify-center py-24 lg:pt-28 lg:pb-12">
       <div className="container-site grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
-        <CompanyMap className="reveal aspect-[4/5] max-h-[80svh] w-full sm:aspect-[4/3] lg:col-span-5 lg:aspect-[4/5]" />
+        <CompanyMap className="reveal aspect-[4/5] max-h-[80svh] w-full sm:aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:h-[min(42rem,calc(100svh-10rem))] lg:max-h-none" />
 
         <div className="lg:col-span-6 lg:col-start-7">
           <SectionHeading
@@ -29,7 +29,7 @@ export function ServiceArea() {
           />
 
           <dl className="mt-12 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-3xl bg-paper p-6 ring-1 ring-border">
+            <div className="rounded-xl bg-paper p-6 ring-1 ring-border">
               <dt className="eyebrow text-graphite">Adresse</dt>
               <dd className="mt-4">
                 <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-4">
@@ -43,7 +43,7 @@ export function ServiceArea() {
                 </a>
               </dd>
             </div>
-            <div className="rounded-3xl bg-paper p-6 ring-1 ring-border">
+            <div className="rounded-xl bg-paper p-6 ring-1 ring-border">
               <dt className="eyebrow text-graphite">Téléphone</dt>
               <dd className="mt-4">
                 <a href={company.phone.href} className="inline-flex items-center gap-4 font-display text-3xl tabular-nums hover:text-orange-deep">

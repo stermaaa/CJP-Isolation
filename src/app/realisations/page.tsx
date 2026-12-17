@@ -44,11 +44,11 @@ export default function RealisationsPage() {
             <li key={s.href} className="reveal">
               <Link
                 href={s.href}
-                className="group flex h-full flex-col rounded-3xl bg-paper p-7 ring-1 ring-anthracite/[0.06] transition-shadow duration-300 hover:shadow-header"
+                className="group flex h-full flex-col rounded-xl bg-paper p-7 ring-1 ring-anthracite/[0.06] transition-shadow duration-300 hover:shadow-header"
               >
                 <span className="flex items-center justify-between">
                   <span className="eyebrow text-orange-deep tabular-nums">{s.index}</span>
-                  <span className="grid size-10 place-items-center rounded-full bg-anthracite text-stone transition-[rotate,background-color,color] duration-500 ease-out-expo group-hover:rotate-45 group-hover:bg-orange group-hover:text-anthracite">
+                  <span className="grid size-10 place-items-center rounded-lg bg-anthracite text-stone transition-[rotate,background-color,color] duration-500 ease-out-expo group-hover:rotate-45 group-hover:bg-orange group-hover:text-anthracite">
                     <ArrowUpRight aria-hidden="true" className="size-4" />
                   </span>
                 </span>

@@ -126,7 +126,7 @@ export function IteStepsDiagram({ className }: { className?: string }) {
   return (
     <ol className={className ? className : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"}>
       {iteSteps.map((s, i) => (
-        <li key={s.title} className="reveal flex flex-col rounded-3xl bg-paper p-6 ring-1 ring-anthracite/[0.06]">
+        <li key={s.title} className="reveal flex flex-col rounded-xl bg-paper p-6 ring-1 ring-anthracite/[0.06]">
           <div className="rounded-2xl bg-stone p-3">
             <StepGlyph step={i + 1} uid={`${uid}-${i}`} />
           </div>

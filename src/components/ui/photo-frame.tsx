@@ -22,7 +22,7 @@ export function PhotoFrame({
   tone?: "dark" | "light";
 }) {
   return (
-    <figure data-unveil className={cn("photo-frame relative isolate overflow-hidden rounded-[2rem] bg-ink", className)}>
+    <figure data-unveil className={cn("photo-frame relative isolate overflow-hidden rounded-2xl bg-ink", className)}>
       <Image
         src={photo.src}
         alt={photo.alt}
@@ -35,7 +35,7 @@ export function PhotoFrame({
       />
       <figcaption
         className={cn(
-          "absolute top-4 left-4 rounded-full px-3 py-1 text-xs backdrop-blur-md",
+          "absolute top-4 left-4 rounded-lg px-3 py-1 text-xs backdrop-blur-md",
           tone === "dark" ? "bg-ink/55 text-stone/85" : "bg-paper/80 text-graphite",
         )}
       >

@@ -15,7 +15,7 @@ import { services } from "@/data/services";
 
 export function ServicesBento() {
   return (
-    <section aria-labelledby="services-title" className="py-24 lg:py-36">
+    <section aria-labelledby="services-title" className="snap-section py-24 lg:pt-20 lg:pb-28">
       <div className="container-site">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <SectionHeading
@@ -34,7 +34,7 @@ export function ServicesBento() {
           </p>
         </div>
 
-        <ul className="svc-row reveal mt-14 lg:mt-20">
+        <ul className="svc-row reveal mt-12">
           {services.map((s) => (
             <li key={s.slug} data-unveil className="svc group">
               {/* Photo à largeur fixe : seul le cadrage change pendant l'animation,
@@ -50,12 +50,12 @@ export function ServicesBento() {
                 />
               </div>
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/5" />
-              <span className="absolute top-4 left-4 rounded-full bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md">
+              <span className="absolute top-4 left-4 rounded-lg bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md">
                 Photo d&apos;illustration
               </span>
               <span
                 aria-hidden="true"
-                className="absolute top-4 right-4 grid size-12 place-items-center rounded-full bg-stone text-anthracite transition-[rotate,background-color] duration-700 ease-out-expo group-hover:rotate-45 group-hover:bg-orange group-focus-within:bg-orange"
+                className="absolute top-4 right-4 grid size-12 place-items-center rounded-lg bg-stone text-anthracite transition-[rotate,background-color] duration-700 ease-out-expo group-hover:rotate-45 group-hover:bg-orange group-focus-within:bg-orange"
               >
                 <ArrowUpRight className="size-5" />
               </span>
@@ -77,7 +77,7 @@ export function ServicesBento() {
                 <p className="mt-4 max-w-md text-stone/80">{s.summary}</p>
                 <ul className="mt-5 hidden flex-wrap gap-2 sm:flex">
                   {s.items.map((item) => (
-                    <li key={item} className="rounded-full bg-stone/12 px-3 py-1 text-sm text-stone ring-1 ring-stone/15 backdrop-blur">
+                    <li key={item} className="rounded-lg bg-stone/12 px-3 py-1 text-sm text-stone ring-1 ring-stone/15 backdrop-blur">
                       {item}
                     </li>
                   ))}
@@ -88,7 +88,7 @@ export function ServicesBento() {
         </ul>
 
         {/* Bandeau d'action sous les métiers */}
-        <div className="reveal mt-4 flex flex-col gap-6 rounded-[2.25rem] bg-white/70 p-7 text-anthracite shadow-[0_20px_60px_-30px_rgb(0_0_0/0.25)] ring-1 ring-black/[0.05] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between lg:p-10">
+        <div className="reveal mt-4 flex flex-col gap-6 rounded-2xl bg-white/70 p-7 text-anthracite shadow-[0_20px_60px_-30px_rgb(0_0_0/0.25)] ring-1 ring-black/[0.05] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between lg:p-10">
           <p className="font-display text-3xl lg:text-4xl">
             <span className="sr-only">Un projet pour vos murs, vos combles, votre façade ou vos fenêtres ?</span>
             <span aria-hidden="true" className="block">
@@ -105,7 +105,7 @@ export function ServicesBento() {
             <ShimmerCta href={quoteHref}>Demander un devis</ShimmerCta>
             <a
               href={company.phone.href}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-anthracite/15 px-6 font-semibold tabular-nums transition-colors duration-200 hover:border-anthracite/50"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-anthracite/15 px-6 font-semibold tabular-nums transition-colors duration-200 hover:border-anthracite/50"
             >
               <Phone className="size-4" aria-hidden="true" />
               {company.phone.display}

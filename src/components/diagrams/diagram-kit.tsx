@@ -107,7 +107,7 @@ export function Legend({ items, className, columns = 1 }: { items: LegendItem[];
         <li key={String(it.n)} className="flex gap-3">
           <span
             aria-hidden="true"
-            className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-anthracite text-xs font-bold text-paper tabular-nums"
+            className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg bg-anthracite text-xs font-bold text-paper tabular-nums"
           >
             {it.n}
           </span>
@@ -140,7 +140,7 @@ export function DiagramFrame({
   return (
     <figure
       className={cn(
-        "rounded-[2rem] bg-paper p-5 ring-1 ring-anthracite/[0.06] sm:p-8 lg:p-10",
+        "rounded-2xl bg-paper p-5 ring-1 ring-anthracite/[0.06] sm:p-8 lg:p-10",
         legend && layout === "side" && "lg:grid lg:grid-cols-12 lg:items-center lg:gap-10",
         className,
       )}

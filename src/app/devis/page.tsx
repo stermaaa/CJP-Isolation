@@ -77,7 +77,7 @@ export default function DevisPage() {
       >
         <ol className="grid gap-4 sm:grid-cols-2">
           {checklist.map((c, i) => (
-            <li key={c.title} className="reveal rounded-3xl bg-paper p-6 ring-1 ring-border">
+            <li key={c.title} className="reveal rounded-xl bg-paper p-6 ring-1 ring-border">
               <span className="font-display text-3xl text-orange-deep tabular-nums">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-4 font-display text-title">{c.title}</h3>
               <p className="mt-2 text-graphite">{c.text}</p>

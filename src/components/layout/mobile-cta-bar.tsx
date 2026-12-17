@@ -39,17 +39,17 @@ export function MobileCtaBar() {
         visible ? "translate-y-0" : "translate-y-[150%]",
       )}
     >
-      <div className="grid grid-cols-2 gap-1.5 rounded-full bg-ink/95 p-1.5 shadow-float backdrop-blur">
+      <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-ink/95 p-1.5 shadow-float backdrop-blur">
         <a
           href={company.phone.href}
-          className="flex h-12 items-center justify-center gap-2 rounded-full text-sm font-semibold text-stone"
+          className="flex h-12 items-center justify-center gap-2 rounded-lg text-sm font-semibold text-stone"
         >
           <Phone className="size-4" aria-hidden="true" />
           Appeler
         </a>
         <Link
           href={quoteHref}
-          className="flex h-12 items-center justify-center gap-2 rounded-full bg-orange text-sm font-semibold text-anthracite"
+          className="flex h-12 items-center justify-center gap-2 rounded-lg bg-orange text-sm font-semibold text-anthracite"
         >
           <FileText className="size-4" aria-hidden="true" />
           Devis gratuit

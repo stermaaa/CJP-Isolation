@@ -80,10 +80,10 @@ export function FeatureCards({
               <PhotoFrame
                 photo={it.image}
                 sizes={columns === 4 ? "(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw" : "(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw"}
-                className="aspect-[4/3] rounded-[1.75rem]"
+                className="aspect-[4/3] rounded-2xl"
               >
                 {it.tag ? (
-                  <span className="absolute bottom-4 left-4 rounded-full bg-paper/90 px-3 py-1 text-sm font-medium text-anthracite backdrop-blur">
+                  <span className="absolute bottom-4 left-4 rounded-lg bg-paper/90 px-3 py-1 text-sm font-medium text-anthracite backdrop-blur">
                     {it.tag}
                   </span>
                 ) : null}

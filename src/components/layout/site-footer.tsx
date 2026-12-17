@@ -50,7 +50,7 @@ export function SiteFooter() {
             <h2 className="eyebrow text-mist">Nous contacter</h2>
             <address className="mt-6 space-y-5 not-italic">
               <a href={company.phone.href} className="group flex items-center gap-4">
-                <span className="grid size-11 place-items-center rounded-full bg-stone/[0.07] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
+                <span className="grid size-11 place-items-center rounded-lg bg-stone/[0.07] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
                   <Phone className="size-4" aria-hidden="true" />
                 </span>
                 <span className="font-display text-4xl tabular-nums">
@@ -58,13 +58,13 @@ export function SiteFooter() {
                 </span>
               </a>
               <a href={`mailto:${company.email}`} className="group flex items-center gap-4">
-                <span className="grid size-11 place-items-center rounded-full bg-stone/[0.07] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
+                <span className="grid size-11 place-items-center rounded-lg bg-stone/[0.07] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
                   <Mail className="size-4" aria-hidden="true" />
                 </span>
                 <span className="break-all">{company.email}</span>
               </a>
               <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-stone/[0.07] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
+                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-stone/[0.07] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
                   <MapPin className="size-4" aria-hidden="true" />
                 </span>
                 <span>

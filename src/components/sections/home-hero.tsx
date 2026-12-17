@@ -3,13 +3,12 @@
 // jusqu'à remplir l'écran, le titre remonte et s'efface, puis le texte et les
 // boutons apparaissent sur la photo.
 // Fond clair : halos flous + « Background Paths » de Kokonut UI (21st.dev). Titre : « Aurora Text »
-// et badge « Animated Shiny Text » de Magic UI (21st.dev).
+// de Magic UI (21st.dev).
 // Différences avec l'original : la photo démarre sous le titre et ne le recouvre jamais
 // (hauteur mesurée, --t0), aucun blocage du défilement, pas de framer-motion
 // (variable CSS --p), version fixe complète si l'on réduit les animations.
-import { ArrowDown, Check } from "lucide-react";
+import { AppWindow, ArrowDown, Check, Home, Layers } from "lucide-react";
 import Image from "next/image";
-import { AnimatedShinyText } from "@/components/21st/animated-shiny-text";
 import { AuroraText } from "@/components/21st/aurora-text";
 import { CtaLink } from "@/components/ui/cta-link";
 import { SoftBackdrop } from "@/components/ui/soft-backdrop";
@@ -36,6 +35,14 @@ const keywords = [
   "Portes de garage",
 ];
 
+// Repères posés sur la photo du hero (en % de l'image) : on voit d'emblée
+// ce que traite CJP Isolation.
+const hotspots = [
+  { label: "Toiture et combles", x: "52%", y: "41%", mx: "52%", side: "right", icon: Home },
+  { label: "Murs isolés et enduit", x: "70%", y: "52%", mx: "63%", side: "left", icon: Layers },
+  { label: "Fenêtres et volets", x: "56%", y: "67%", mx: "56%", side: "right", icon: AppWindow },
+] as const;
+
 const reassurance = ["Devis gratuit et détaillé", "Un seul interlocuteur", `Basés à ${company.address.city}`];
 
 export function RoofGlyph({ className }: { className?: string }) {
@@ -50,6 +57,9 @@ export function HomeHero() {
   return (
     <>
       <ScrollProgress expandAt={0.8} aria-labelledby="hero-title" className="xh relative bg-paper text-anthracite">
+        {/* Points d'aimantation du défilement : début, puis photo entièrement déployée. */}
+        <span aria-hidden="true" className="snap-mark top-0" />
+        <span aria-hidden="true" className="snap-mark top-[160svh]" />
         <div className="xh-stage">
           {/* Fond clair : halos flous et rubans « Background Paths » (Kokonut UI, 21st.dev) */}
           <div aria-hidden="true" className="xh-bg absolute inset-0">
@@ -58,13 +68,7 @@ export function HomeHero() {
 
           {/* Titre */}
           <div data-measure className="xh-title container-site pt-32 text-center lg:pt-36">
-            <p className="eyebrow inline-flex items-center gap-2.5 rounded-full bg-white/60 px-3.5 py-2 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.15)] ring-1 ring-black/[0.06] backdrop-blur-xl">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
-              <AnimatedShinyText className="mx-0 max-w-none text-graphite/80 dark:text-graphite/80" shimmerWidth={140}>
-                Isolation &amp; menuiserie<span className="hidden sm:inline"> · {company.address.city}, Nord</span>
-              </AnimatedShinyText>
-            </p>
-            <h1 id="hero-title" className="xh-h1 mx-auto mt-6 max-w-[16ch] font-display sm:max-w-none">
+            <h1 id="hero-title" className="xh-h1 mx-auto max-w-[16ch] font-display sm:max-w-none">
               Une maison mieux isolée,{" "}
               <AuroraText colors={["#a1a1aa", "#e3a37c", "#a1a1aa", "#9fb6c9"]} speed={0.5}>
                 de la façade aux fenêtres.
@@ -74,21 +78,35 @@ export function HomeHero() {
 
           {/* Photo qui s'agrandit */}
           <figure className="xh-media overflow-hidden">
-            <Image
-              src={photos.maisonEclairee.src}
-              alt={photos.maisonEclairee.alt}
-              fill
-              preload
-              fetchPriority="high"
-              sizes="100vw"
-              className="xh-img object-cover"
-              style={{ objectPosition: photos.maisonEclairee.position }}
-            />
+            {/* Cadre au format exact de la photo, recadré « cover » en CSS : les
+                repères restent posés au bon endroit quel que soit l'écran. */}
+            <div className="xh-frame">
+              <Image
+                src={photos.maisonEnduit.src}
+                alt={photos.maisonEnduit.alt}
+                fill
+                preload
+                fetchPriority="high"
+                sizes="100vw"
+                className="xh-img object-cover"
+              />
+              <ul aria-hidden="true" className="xh-spots">
+                {hotspots.map((h) => (
+                  <li key={h.label} className="xh-spot" data-side={h.side} style={{ "--x": h.x, "--mx": h.mx, top: h.y } as React.CSSProperties}>
+                    <span className="xh-spot-dot" />
+                    <span className="xh-spot-label">
+                      <h.icon className="size-3.5 text-orange-deep" strokeWidth={2.2} />
+                      {h.label}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div aria-hidden="true" className="xh-shade absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/45 to-ink/10" />
-            <figcaption className="xh-cap absolute top-4 left-4 rounded-full bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md">
+            <figcaption className="xh-cap absolute top-4 left-4 rounded-lg bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md">
               Photo d&apos;illustration
             </figcaption>
-            <p aria-hidden="true" className="xh-hint absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-ink/55 px-4 py-2 text-sm text-stone/85 backdrop-blur-md">
+            <p aria-hidden="true" className="xh-hint absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-lg bg-ink/55 px-4 py-2 text-sm text-stone/85 backdrop-blur-md">
               <ArrowDown className="size-4 animate-bounce" />
               Faites défiler
             </p>

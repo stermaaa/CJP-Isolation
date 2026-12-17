@@ -21,7 +21,7 @@ export function IconBadge({
       aria-hidden="true"
       className={cn(
         "icon-badge relative inline-grid shrink-0 place-items-center",
-        size === "sm" ? "size-11 rounded-xl" : size === "lg" ? "size-16 rounded-[1.25rem]" : "size-14 rounded-2xl",
+        size === "sm" ? "size-11 rounded-xl" : size === "lg" ? "size-16 rounded-xl" : "size-14 rounded-2xl",
         className,
       )}
     >
