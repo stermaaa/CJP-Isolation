@@ -1,37 +1,69 @@
+// Boutons du site. Le style « avec pastille » s'inspire des boutons à icône
+// glissante de 21st.dev (catégorie Buttons) : une pastille ronde à droite dont
+// la flèche pivote au survol. Le bouton principal reprend le carré du logo :
+// fond orange, texte anthracite (contraste 5,6:1, conforme WCAG AA).
 import { cva, type VariantProps } from "class-variance-authority";
+import { ArrowUpRight } from "lucide-react";
 import { Slot } from "radix-ui";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/**
- * Bouton du site. `primary` reprend le carré orange du logo avec un texte
- * anthracite (contraste 5,6:1, conforme WCAG AA).
- */
 export const buttonVariants = cva(
-  "group/btn inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full font-medium whitespace-nowrap transition-[background-color,color,border-color,transform] duration-300 ease-out-expo active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-[1.1em] [&_svg]:shrink-0",
+  "group/btn inline-flex shrink-0 items-center justify-center gap-3 rounded-full font-semibold whitespace-nowrap transition-[background-color,color,border-color,box-shadow] duration-300 ease-out-expo active:translate-y-px [&_svg]:size-[1.05em] [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-orange text-anthracite hover:bg-[#f7934f]",
+        primary:
+          "bg-orange text-anthracite shadow-press hover:bg-orange-soft",
         dark: "bg-anthracite text-stone hover:bg-ink",
-        outline: "border border-anthracite/25 text-anthracite hover:border-anthracite hover:bg-anthracite hover:text-stone",
-        "outline-light": "border border-stone/30 text-stone hover:border-stone hover:bg-stone hover:text-anthracite",
+        outline: "border border-anthracite/20 text-anthracite hover:border-anthracite/60 hover:bg-anthracite/[0.04]",
+        "outline-light": "border border-stone/25 text-stone hover:border-stone/60 hover:bg-stone/[0.06]",
         ghost: "text-anthracite hover:bg-anthracite/5",
       },
       size: {
         sm: "h-10 px-4 text-sm",
-        md: "h-12 px-6 text-[0.95rem]",
+        md: "h-12 px-6 text-base",
         lg: "h-14 px-7 text-base",
       },
+      withArrow: { true: "", false: "" },
     },
-    defaultVariants: { variant: "primary", size: "md" },
+    compoundVariants: [
+      { withArrow: true, size: "sm", className: "pr-1 pl-4" },
+      { withArrow: true, size: "md", className: "pr-1.5 pl-6" },
+      { withArrow: true, size: "lg", className: "pr-2 pl-7" },
+    ],
+    defaultVariants: { variant: "primary", size: "md", withArrow: false },
   },
 );
+
+const arrowTone: Record<string, string> = {
+  primary: "bg-anthracite text-orange",
+  dark: "bg-orange text-anthracite",
+  outline: "bg-anthracite text-stone",
+  "outline-light": "bg-stone text-anthracite",
+  ghost: "bg-anthracite text-stone",
+};
+
+/** Pastille ronde avec flèche, placée en fin de bouton. */
+export function ButtonArrow({ variant = "primary", size = "md" }: { variant?: string | null; size?: string | null }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "grid place-items-center rounded-full transition-transform duration-300 ease-out-expo group-hover/btn:rotate-45",
+        size === "lg" ? "size-10" : size === "sm" ? "size-8" : "size-9",
+        arrowTone[variant ?? "primary"],
+      )}
+    >
+      <ArrowUpRight />
+    </span>
+  );
+}
 
 type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & { asChild?: boolean };
 
-export function Button({ className, variant, size, asChild = false, ...props }: ButtonProps) {
+export function Button({ className, variant, size, withArrow, asChild = false, ...props }: ButtonProps) {
   const Comp = asChild ? Slot.Root : "button";
-  return <Comp className={cn(buttonVariants({ variant, size }), className)} {...props} />;
+  return <Comp className={cn(buttonVariants({ variant, size, withArrow }), className)} {...props} />;
 }

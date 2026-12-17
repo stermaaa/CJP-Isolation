@@ -1,7 +1,7 @@
 "use client";
 
 // Base : shadcn/ui « Accordion » (MIT, Radix UI), référencé sur 21st.dev (@shadcn).
-// Restylé aux couleurs CJP : filets fins, icône « + » qui pivote.
+// Restylé aux couleurs CJP : cartes arrondies, pastille « + » qui pivote.
 import { Accordion as AccordionPrimitive } from "radix-ui";
 import * as React from "react";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,15 @@ export function Accordion(props: React.ComponentProps<typeof AccordionPrimitive.
 }
 
 export function AccordionItem({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
-  return <AccordionPrimitive.Item className={cn("border-b border-concrete", className)} {...props} />;
+  return (
+    <AccordionPrimitive.Item
+      className={cn(
+        "rounded-3xl bg-paper ring-1 ring-anthracite/[0.06] transition-colors duration-200 data-[state=open]:bg-white",
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 export function AccordionTrigger({
@@ -23,7 +31,7 @@ export function AccordionTrigger({
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "group flex flex-1 items-start justify-between gap-6 py-6 text-left font-display text-lg font-medium tracking-tight transition-colors hover:text-orange-deep md:text-xl",
+          "group flex flex-1 items-center justify-between gap-6 rounded-3xl px-6 py-5 text-left font-display text-title lg:px-8 lg:py-6",
           className,
         )}
         {...props}
@@ -31,10 +39,10 @@ export function AccordionTrigger({
         {children}
         <span
           aria-hidden="true"
-          className="relative mt-1.5 size-4 shrink-0 transition-transform duration-500 ease-out-expo group-data-[state=open]:rotate-45"
+          className="relative grid size-10 shrink-0 place-items-center rounded-full bg-sand transition-[transform,background-color] duration-300 ease-out-expo group-hover:bg-concrete group-data-[state=open]:rotate-45 group-data-[state=open]:bg-orange"
         >
-          <span className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-current" />
-          <span className="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 bg-current" />
+          <span className="absolute h-0.5 w-3.5 rounded-full bg-anthracite" />
+          <span className="absolute h-3.5 w-0.5 rounded-full bg-anthracite" />
         </span>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -48,10 +56,10 @@ export function AccordionContent({
 }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
     <AccordionPrimitive.Content
-      className="overflow-hidden data-[state=closed]:animate-[accordion-up_300ms_ease-out] data-[state=open]:animate-[accordion-down_400ms_cubic-bezier(0.16,1,0.3,1)]"
+      className="overflow-hidden data-[state=closed]:animate-[accordion-up_250ms_ease-out] data-[state=open]:animate-[accordion-down_300ms_cubic-bezier(0.16,1,0.3,1)]"
       {...props}
     >
-      <div className={cn("max-w-2xl pb-6 text-graphite leading-relaxed", className)}>{children}</div>
+      <div className={cn("max-w-2xl px-6 pb-6 leading-relaxed text-graphite lg:px-8 lg:pb-8", className)}>{children}</div>
     </AccordionPrimitive.Content>
   );
 }

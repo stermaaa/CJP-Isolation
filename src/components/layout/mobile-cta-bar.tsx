@@ -39,7 +39,7 @@ export function MobileCtaBar() {
         visible ? "translate-y-0" : "translate-y-[150%]",
       )}
     >
-      <div className="grid grid-cols-2 gap-1.5 rounded-full bg-ink/95 p-1.5 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.5)] backdrop-blur">
+      <div className="grid grid-cols-2 gap-1.5 rounded-full bg-ink/95 p-1.5 shadow-float backdrop-blur">
         <a
           href={company.phone.href}
           className="flex h-12 items-center justify-center gap-2 rounded-full text-sm font-semibold text-stone"

@@ -4,7 +4,7 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { Logo, LogoWordmark } from "@/components/brand/logo";
-import { buttonVariants } from "@/components/ui/button";
+import { CtaLink } from "@/components/ui/cta-link";
 import { company, googleMapsUrl } from "@/data/company";
 import { legalNav, mainNav, quoteHref } from "@/data/navigation";
 import { services } from "@/data/services";
@@ -12,7 +12,7 @@ import { services } from "@/data/services";
 export function SiteFooter() {
 
   return (
-    <footer className="relative overflow-hidden bg-ink pt-20 pb-28 text-stone sm:pb-10 lg:pt-28">
+    <footer className="relative overflow-hidden bg-ink pt-24 pb-28 text-stone sm:pb-10 lg:pt-28">
       <div className="container-site relative z-10">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
@@ -20,9 +20,9 @@ export function SiteFooter() {
             <p className="mt-8 max-w-xs text-mist leading-relaxed">
               Isolation intérieure, isolation extérieure et menuiserie à {company.address.city}, dans le Nord.
             </p>
-            <Link href={quoteHref} className={`${buttonVariants({ size: "md" })} mt-8`}>
+            <CtaLink href={quoteHref} className="mt-8">
               Demander un devis gratuit
-            </Link>
+            </CtaLink>
           </div>
 
           <nav aria-label="Plan du site" className="lg:col-span-3">
@@ -51,21 +51,21 @@ export function SiteFooter() {
             <h2 className="eyebrow text-mist">Nous contacter</h2>
             <address className="mt-6 space-y-5 not-italic">
               <a href={company.phone.href} className="group flex items-center gap-4">
-                <span className="grid size-11 place-items-center rounded-full border border-stone/15 transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
+                <span className="grid size-11 place-items-center rounded-full bg-stone/[0.07] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
                   <Phone className="size-4" aria-hidden="true" />
                 </span>
-                <span className="font-display text-2xl font-medium tracking-tight tabular-nums">
+                <span className="font-display text-4xl tabular-nums">
                   {company.phone.display}
                 </span>
               </a>
               <a href={`mailto:${company.email}`} className="group flex items-center gap-4">
-                <span className="grid size-11 place-items-center rounded-full border border-stone/15 transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
+                <span className="grid size-11 place-items-center rounded-full bg-stone/[0.07] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
                   <Mail className="size-4" aria-hidden="true" />
                 </span>
                 <span className="break-all">{company.email}</span>
               </a>
               <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-stone/15 transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-stone/[0.07] transition-colors group-hover:border-orange group-hover:bg-orange group-hover:text-anthracite">
                   <MapPin className="size-4" aria-hidden="true" />
                 </span>
                 <span>

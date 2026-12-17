@@ -89,3 +89,11 @@ Recommandation : un **article pédagogique** sourcé (France Rénov', service-pu
 | 🟠 | Compte **Vercel** relié au dépôt GitHub | À créer par vous |
 | 🟠 | Accès au **nom de domaine** cjpisolation.fr (chez Orange ?) pour le basculement DNS | À confirmer |
 | 🟢 | Google Search Console (propriété du domaine) | À créer au lancement |
+
+## Montée en gamme UI (branche ui-premium) — à faire valider
+
+- [ ] Textes des pages Isolation extérieure, Isolation intérieure, Menuiserie, Devis, Contact (aucun chiffre, aucune garantie : à relire).
+- [ ] FAQ par métier (`src/data/faq.ts`) : en particulier les réponses sur la déclaration préalable en mairie.
+- [ ] Schémas techniques (`src/components/diagrams/`) : schémas de principe, à confirmer avec les techniques réellement utilisées par CJP (isolants, fixations, finitions).
+- [ ] Photos du Nord et de chantiers : photos d'illustration créditées (`public/images/CREDITS-PHOTOS-NORD-CHANTIER.md`), à remplacer par de vraies photos de chantiers CJP dès que possible.
+- [ ] Page Devis : pas de formulaire tant qu'aucun service d'envoi n'est configuré (clé Resend à fournir) ; e-mail pré-rempli en attendant.
