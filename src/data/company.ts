@@ -25,6 +25,8 @@ export const company = {
     department: "Nord (59)",
     country: "FR",
   },
+  /** Position de l'adresse (Base Adresse Nationale), pour la carte. */
+  geo: { lat: 50.324181, lng: 3.381216 },
   /** Formulation volontairement large tant que la liste des communes n'est pas validée. */
   serviceArea: "Denain et le département du Nord (59)",
   legal: {
@@ -43,4 +45,8 @@ export const company = {
 
 export const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   `${company.name} ${company.address.street} ${company.address.postalCode} ${company.address.city}`,
+)}`;
+
+export const googleMapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+  `${company.address.street}, ${company.address.postalCode} ${company.address.city}`,
 )}`;

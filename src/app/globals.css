@@ -4,30 +4,39 @@
    Design system CJP Isolation
    - Couleurs dérivées du logo : anthracite (toit, socle, lettres) et
      orange (carré « cjp », mot « ISOLATION »).
-   - Une seule famille : Instrument Sans. Titres en largeur condensée
-     (écho aux lettres « cjp » du logo), texte courant en largeur normale.
+   - Geist pour le texte et les titres, Instrument Serif italique pour
+     les mots mis en valeur. Fonds blanc cassé et noir profond.
    - Règle : l'orange est réservé aux appels à l'action et aux repères.
 ------------------------------------------------------------------- */
 @theme {
+  --animate-shiny-text: shiny-text 8s infinite;
+  --animate-aurora: aurora 8s ease-in-out infinite alternate;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  --animate-shine: shine var(--duration) infinite linear;
   --shadow-float: 0 12px 40px -12px rgb(0 0 0 / 0.5);
   --shadow-header: 0 18px 50px -24px rgb(0 0 0 / 0.45);
   --shadow-hairline: 0 1px 0 rgb(0 0 0 / 0.04);
   --shadow-press: inset 0 -2px 0 rgb(0 0 0 / 0.12);
-  --color-ink: #1e1c1b;          /* fonds sombres */
-  --color-ink-soft: #292624;     /* cartes sur fond sombre */
-  --color-anthracite: #2b2929;   /* anthracite du logo, textes */
-  --color-stone: #f3f0ea;        /* fond principal, pierre claire */
-  --color-paper: #faf8f4;        /* cartes sur fond pierre */
-  --color-sand: #e8e2d8;         /* fonds secondaires */
-  --color-concrete: #d6cfc3;     /* filets, bordures */
-  --color-graphite: #5e5a55;     /* textes secondaires sur fond clair (AA) */
-  --color-mist: #bdb6ab;         /* textes secondaires sur fond sombre (AA) */
+  --color-ink: #0a0a0a;          /* fonds sombres */
+  --color-ink-soft: #161616;     /* cartes sur fond sombre */
+  --color-anthracite: #18181b;   /* anthracite du logo, textes */
+  --color-stone: #fafafa;        /* fond principal, pierre claire */
+  --color-paper: #ffffff;        /* cartes sur fond pierre */
+  --color-sand: #f4f4f5;         /* fonds secondaires */
+  --color-concrete: #e4e4e7;     /* filets, bordures */
+  --color-graphite: #52525b;     /* textes secondaires sur fond clair (AA) */
+  --color-mist: #a1a1aa;         /* textes secondaires sur fond sombre (AA) */
   --color-orange: #f58135;       /* orange du logo : boutons (texte anthracite) */
   --color-orange-soft: #f7934f;  /* survol des boutons orange */
   --color-orange-vif: #ff6600;   /* orange « ISOLATION » : logo uniquement */
   --color-orange-deep: #a9480c;  /* orange lisible sur fond clair (AA) */
+  --color-background: #ffffff;   /* utilisé par les composants Magic UI */
+  --color-border: #e4e4e7;
 
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   /* Échelle typographique (pas de tailles « au hasard ») */
   --text-eyebrow: 0.75rem;
@@ -88,12 +97,19 @@
   padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 
-/* Titres : Instrument Sans condensée, semi-grasse */
+/* Titres : Geist semi-grasse, interlettrage serré */
 @utility font-display {
   font-family: var(--font-sans);
-  font-stretch: 80%;
   font-weight: 600;
-  font-variation-settings: "wdth" 80;
+  letter-spacing: -0.04em;
+}
+
+/* Mot mis en valeur : Instrument Serif italique */
+@utility font-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 /* Libellé de section, façon cartouche de plan d'architecte */
@@ -142,13 +158,7 @@
 
 .xh-stage { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 100svh; }
 .xh-bg {
-  background-image:
-    radial-gradient(55% 45% at 50% 0%, rgb(245 129 53 / 0.16), transparent 70%),
-    linear-gradient(to right, rgb(244 241 236 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(244 241 236 / 0.035) 1px, transparent 1px);
-  background-size: auto, 72px 72px, 72px 72px;
-  background-position: center top;
-  mask-image: radial-gradient(ellipse 90% 75% at 50% 20%, #000 35%, transparent 85%);
+  background-image: radial-gradient(55% 45% at 50% 0%, rgb(245 129 53 / 0.16), transparent 70%);
 }
 .xh-title { position: relative; z-index: 1; }
 .xh-h1 {
@@ -388,24 +398,10 @@
 .bento-tile {
   position: relative;
   border-radius: 2rem;
-  background: var(--color-paper);
-  padding: 1.75rem;
-  box-shadow: inset 0 0 0 1px rgb(43 41 41 / 0.06);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -16px rgb(0 0 0 / 0.18);
   transition: translate 0.6s var(--ease-out-expo), box-shadow 0.6s var(--ease-out-expo);
 }
-.bento-tile:hover { translate: 0 -4px; box-shadow: inset 0 0 0 1px rgb(245 129 53 / 0.35), var(--shadow-header); }
-.spotlight { isolation: isolate; overflow: hidden; }
-.spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, -30%), rgb(245 129 53 / 0.14), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
-.spotlight:hover::before { opacity: 1; }
+.bento-tile:hover { translate: 0 -4px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 28px 50px -28px rgb(245 129 53 / 0.55); }
 
 /* Galerie : colonnes qui défilent à des vitesses différentes (PhotoGallery). */
 @media (prefers-reduced-motion: no-preference) {
@@ -466,6 +462,35 @@
   to { translate: 0 4%; }
 }
 
+/* ------------------------------------------------------------------
+   Animations des composants Magic UI (21st.dev), copiées de leurs registres.
+------------------------------------------------------------------- */
+@keyframes shiny-text {
+  0%, 90%, 100% { background-position: calc(-100% - var(--shiny-width)) 0; }
+  30%, 60% { background-position: calc(100% + var(--shiny-width)) 0; }
+}
+@keyframes aurora {
+  0% { background-position: 0% 50%; transform: rotate(-5deg) scale(0.9); }
+  25% { background-position: 50% 100%; transform: rotate(5deg) scale(1.1); }
+  50% { background-position: 100% 50%; transform: rotate(-3deg) scale(0.95); }
+  75% { background-position: 50% 0%; transform: rotate(3deg) scale(1.05); }
+  100% { background-position: 0% 50%; transform: rotate(-5deg) scale(0.9); }
+}
+@keyframes shimmer-slide {
+  to { transform: translate(calc(100cqw - 100%), 0); }
+}
+@keyframes spin-around {
+  0% { transform: translateZ(0) rotate(0); }
+  15%, 35% { transform: translateZ(0) rotate(90deg); }
+  65%, 85% { transform: translateZ(0) rotate(270deg); }
+  100% { transform: translateZ(0) rotate(360deg); }
+}
+@keyframes shine {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  to { background-position: 0% 0%; }
+}
+
 @keyframes accordion-down {
   from { height: 0; opacity: 0; }
   to { height: var(--radix-accordion-content-height); opacity: 1; }
@@ -486,3 +511,71 @@
 }
 
 
+
+/* Pictogrammes (IconBadge) : tuile orange vitrée, ombre colorée. */
+.icon-badge {
+  background:
+    radial-gradient(120% 90% at 30% 0%, rgb(255 255 255 / 0.55), transparent 55%),
+    linear-gradient(150deg, #ffb27a 0%, #f58135 48%, #d8621c 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    inset 0 -3px 8px rgb(120 40 0 / 0.25),
+    0 12px 28px -10px rgb(245 129 53 / 0.75);
+}
+
+/* ------------------------------------------------------------------
+   Carte (CompanyMap) : repère orange et commandes MapLibre assorties.
+------------------------------------------------------------------- */
+.cjp-pin { position: relative; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; }
+.cjp-pin-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  color: #18181b;
+  background: linear-gradient(150deg, #ffb27a, #f58135 50%, #d8621c);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 0 0 4px rgb(10 10 10 / 0.6), 0 10px 30px rgb(245 129 53 / 0.6);
+}
+.cjp-pin-dot svg { width: 1.25rem; height: 0.75rem; margin-top: -2px; }
+.cjp-pin-wave {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgb(245 129 53 / 0.7);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cjp-pin-wave { animation: pin-wave 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+  .cjp-pin-wave--late { animation-delay: 1.3s; }
+}
+@keyframes pin-wave {
+  from { transform: scale(0.7); opacity: 0.9; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+.map-shell .maplibregl-ctrl-group {
+  background: rgb(10 10 10 / 0.75);
+  border-radius: 1rem;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+}
+.map-shell .maplibregl-ctrl-group button + button { border-top-color: rgb(255 255 255 / 0.1); }
+.map-shell .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
+.map-shell .maplibregl-ctrl-bottom-right { margin: 0 0.75rem 0.75rem 0; }
+.map-shell .maplibregl-ctrl.maplibregl-ctrl-attrib,
+.map-shell .maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact-show {
+  background-color: rgb(10 10 10 / 0.75);
+  color: rgb(250 250 250 / 0.65);
+  font-size: 11px;
+}
+.map-shell .maplibregl-ctrl.maplibregl-ctrl-attrib a { color: rgb(250 250 250 / 0.8); }
+.map-shell .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent; }
+.map-shell .maplibregl-canvas { filter: brightness(1.25) contrast(1.05); }
+.map-shell .maplibregl-cooperative-gesture-screen { font-family: var(--font-sans); }
+
+/* Animations décoratives des composants 21st.dev coupées si l'on réduit les animations. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora, .animate-shiny-text, .animate-shine, .animate-shimmer-slide, .animate-spin-around { animation: none !important; }
+}

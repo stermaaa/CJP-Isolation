@@ -63,7 +63,7 @@ export default function ItePage() {
         eyebrow="Isolation thermique par l'extérieur"
         title={
           <>
-            Isoler la maison <span className="text-orange">par sa façade.</span>
+            Isoler la maison <Accent tone="dark">par sa façade.</Accent>
           </>
         }
         lead={`Un isolant posé sur les murs extérieurs, puis une finition neuve : la maison est enveloppée sans perdre un mètre carré à l'intérieur. Nous intervenons à ${company.address.city} et dans le Nord.`}

@@ -25,7 +25,7 @@ export default function EntreprisePage() {
         eyebrow="L'entreprise"
         title={
           <>
-            Une entreprise du Nord, <span className="text-orange">au service de votre confort.</span>
+            Une entreprise du Nord, <Accent tone="dark">au service de votre confort.</Accent>
           </>
         }
         lead={`${company.name} est une entreprise indépendante installée à ${company.address.city}. Nous isolons les maisons par l'intérieur et par l'extérieur, et nous remplaçons portes, fenêtres et volets, pour améliorer le confort et la performance énergétique des logements du Nord.`}

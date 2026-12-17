@@ -28,7 +28,7 @@ export function Section({
       aria-labelledby={id}
       className={cn(
         "py-24 lg:py-32",
-        tone === "stone" && "bg-sand/50",
+        tone === "stone" && "border-y border-border bg-paper",
         tone === "dark" && "bg-ink text-stone",
         className,
       )}

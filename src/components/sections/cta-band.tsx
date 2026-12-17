@@ -1,15 +1,20 @@
+import { FlickeringGrid } from "@/components/21st/flickering-grid";
 import { CtaLink } from "@/components/ui/cta-link";
+import { Accent } from "@/components/ui/section-heading";
+import { ShimmerCta } from "@/components/ui/shimmer-cta";
 import { company } from "@/data/company";
 import { quoteHref } from "@/data/navigation";
 
 /**
- * Appel à l'action final : un grand aplat orange qui reprend le carré du logo,
- * avec le texte anthracite des lettres « cjp » et le toit du logo en filigrane.
+ * Appel à l'action final : panneau noir profond, grille scintillante orange
+ * (« Flickering Grid », Magic UI sur 21st.dev), toit du logo en filigrane et
+ * bouton « Shimmer Button ».
  */
 export function CtaBand({
   title = (
     <>
-      Parlons de votre maison.<br />Le devis est gratuit.
+      Parlons de votre maison.<br />
+      <Accent tone="dark">Le devis est gratuit.</Accent>
     </>
   ),
   text = "Décrivez votre projet en quelques minutes : nous revenons vers vous pour en discuter et préparer un devis adapté.",
@@ -19,11 +24,21 @@ export function CtaBand({
 }) {
   return (
     <section aria-labelledby="cta-title" className="px-3 pb-3 sm:px-4 sm:pb-4">
-      <div className="relative overflow-hidden rounded-[2rem] bg-orange px-6 py-20 text-anthracite sm:px-12 lg:px-20 lg:py-32">
+      <div data-header-dark className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-20 text-stone ring-1 ring-white/10 sm:px-12 lg:px-20 lg:py-32">
+        <FlickeringGrid
+          aria-hidden="true"
+          className="absolute inset-0 [mask-image:radial-gradient(ellipse_70%_80%_at_85%_20%,#000_10%,transparent_75%)]"
+          squareSize={4}
+          gridGap={6}
+          color="#f58135"
+          maxOpacity={0.35}
+          flickerChance={0.12}
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-40 -right-20 size-[40rem] rounded-full bg-orange/20 blur-[120px]" />
         <svg
           aria-hidden="true"
           viewBox="0 0 1152 460"
-          className="pointer-events-none absolute -top-4 right-[-14%] w-[75%] max-w-[60rem] text-anthracite/[0.08] lg:right-[-4%]"
+          className="pointer-events-none absolute -top-4 right-[-14%] w-[75%] max-w-[60rem] text-stone/[0.05] lg:right-[-4%]"
         >
           <path fill="currentColor" d="M0 332L575 2L830 148L830 0L961 0L961 224L1152 333L1152 458L575 127L0 458Z" />
         </svg>
@@ -31,12 +46,10 @@ export function CtaBand({
           <h2 id="cta-title" className="reveal font-display text-h1">
             {title}
           </h2>
-          <p className="mt-8 max-w-xl text-lead">{text}</p>
+          <p className="mt-8 max-w-xl text-lead text-stone/70">{text}</p>
           <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-            <CtaLink href={quoteHref} variant="dark" size="lg">
-              Demander un devis gratuit
-            </CtaLink>
-            <CtaLink href={company.phone.href} variant="outline" size="lg">
+            <ShimmerCta href={quoteHref}>Demander un devis gratuit</ShimmerCta>
+            <CtaLink href={company.phone.href} variant="outline-light" size="lg">
               Appeler le {company.phone.display}
             </CtaLink>
           </div>

@@ -18,8 +18,15 @@ export default function CookiesPage() {
       <h2>Cookies déposés</h2>
       <p>
         Ce site ne dépose aucun cookie de mesure d&apos;audience, de publicité ou de réseau social. Il n&apos;intègre
-        ni carte Google Maps, ni vidéo tierce, ni captcha. C&apos;est pourquoi aucun bandeau de consentement ne
+        ni Google Maps, ni vidéo tierce, ni captcha. C&apos;est pourquoi aucun bandeau de consentement ne
         s&apos;affiche.
+      </p>
+
+      <h2>La carte</h2>
+      <p>
+        La carte qui situe notre atelier utilise la bibliothèque libre MapLibre et les fonds de carte OpenFreeMap
+        (données OpenStreetMap). Elle ne dépose pas de cookie ; pour afficher la carte, votre navigateur télécharge
+        des images depuis les serveurs d&apos;OpenFreeMap, qui reçoivent alors son adresse IP.
       </p>
 
       <h2>Si cela change</h2>

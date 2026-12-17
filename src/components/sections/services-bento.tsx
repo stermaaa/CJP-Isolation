@@ -6,7 +6,8 @@
 import { ArrowUpRight, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { CtaLink } from "@/components/ui/cta-link";
+import { WordRotate } from "@/components/21st/word-rotate";
+import { ShimmerCta } from "@/components/ui/shimmer-cta";
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { company } from "@/data/company";
 import { quoteHref } from "@/data/navigation";
@@ -87,12 +88,21 @@ export function ServicesBento() {
         </ul>
 
         {/* Bandeau d'action sous les métiers */}
-        <div className="reveal mt-4 flex flex-col gap-6 rounded-[2.25rem] bg-anthracite p-7 text-stone lg:flex-row lg:items-center lg:justify-between lg:p-10">
+        <div className="reveal mt-4 flex flex-col gap-6 rounded-[2.25rem] bg-ink p-7 text-stone lg:flex-row lg:items-center lg:justify-between lg:p-10">
           <p className="font-display text-3xl lg:text-4xl">
-            Un projet ? <span className="text-orange">Le devis est gratuit.</span>
+            <span className="sr-only">Un projet pour vos murs, vos combles, votre façade ou vos fenêtres ? Le devis est gratuit.</span>
+            <span aria-hidden="true">
+              Un projet pour{" "}
+              <WordRotate
+                words={["vos murs ?", "vos combles ?", "votre façade ?", "vos fenêtres ?"]}
+                duration={2400}
+                className="font-accent text-orange"
+              />
+              <span className="block text-stone/60">Le devis est gratuit.</span>
+            </span>
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <CtaLink href={quoteHref}>Demander un devis</CtaLink>
+            <ShimmerCta href={quoteHref}>Demander un devis</ShimmerCta>
             <a
               href={company.phone.href}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-stone/25 px-6 font-semibold tabular-nums transition-colors duration-200 hover:border-stone/60"

@@ -48,6 +48,7 @@ export function localBusinessJsonLd() {
       addressRegion: company.address.region,
       addressCountry: company.address.country,
     },
+    geo: { "@type": "GeoCoordinates", latitude: company.geo.lat, longitude: company.geo.lng },
     areaServed: { "@type": "AdministrativeArea", name: "Nord (59)" },
     makesOffer: services.map((s) => ({
       "@type": "Offer",

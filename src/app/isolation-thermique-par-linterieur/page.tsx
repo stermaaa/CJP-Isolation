@@ -69,7 +69,7 @@ export default function ItiPage() {
         eyebrow="Isolation thermique par l'intérieur"
         title={
           <>
-            Traiter chaque paroi, <span className="text-orange">du grenier à la cave.</span>
+            Traiter chaque paroi, <Accent tone="dark">du grenier à la cave.</Accent>
           </>
         }
         lead={`Murs, toiture, combles perdus ou planchers bas : nous repérons les points faibles de votre logement et proposons l'isolation adaptée à chacun, à ${company.address.city} et dans le Nord.`}

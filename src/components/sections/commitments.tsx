@@ -1,8 +1,10 @@
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { company } from "@/data/company";
 import { ClipboardList, FileText, MapPin, Palette, Scale, Users } from "lucide-react";
+import { DotPattern } from "@/components/21st/dot-pattern";
+import { MagicCard } from "@/components/21st/magic-card";
+import { IconBadge } from "@/components/ui/icon-badge";
 import { PhotoFrame } from "@/components/ui/photo-frame";
-import { Spotlight } from "@/components/ui/spotlight";
 import { photos } from "@/data/photos";
 
 /**
@@ -41,12 +43,20 @@ const points = [
 const icons = [Users, FileText, Scale, ClipboardList, Palette, MapPin];
 
 /**
- * Grille « bento » (inspirée des Bento Grid / Spotlight Card de 21st.dev) :
- * deux grandes photos et six engagements, avec un halo qui suit la souris.
+ * Grille « bento » : deux grandes photos et six engagements dans des
+ * « Magic Card » (Magic UI, 21st.dev) dont le contour s'illumine sous la
+ * souris, sur un fond « Dot Pattern ».
  */
 export function Commitments() {
   return (
-    <section aria-labelledby="why-title" className="bg-sand/70 py-24 lg:py-36">
+    <section aria-labelledby="why-title" className="relative isolate overflow-hidden bg-paper py-24 lg:py-36">
+      <DotPattern
+        aria-hidden="true"
+        width={22}
+        height={22}
+        cr={1.1}
+        className="-z-10 text-anthracite/[0.13] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,#000_20%,transparent_80%)]"
+      />
       <div className="container-site">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <SectionHeading
@@ -70,27 +80,34 @@ export function Commitments() {
             <PhotoFrame photo={photos.salonCheminee} sizes="(min-width: 1024px) 50vw, 100vw" className="h-full min-h-80 rounded-[2rem]">
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
               <p className="absolute inset-x-6 bottom-6 font-display text-3xl text-stone lg:inset-x-8 lg:bottom-8 lg:text-4xl">
-                Isoler, c&apos;est d&apos;abord <span className="text-orange">gagner en confort.</span>
+                Isoler, c&apos;est d&apos;abord <span className="font-accent text-orange">gagner en confort.</span>
               </p>
             </PhotoFrame>
           </li>
           {points.map((p, i) => {
             const Icon = icons[i];
             return (
-              <Spotlight key={p.title} className={`bento-tile reveal bento-${i + 1}`}>
-                <span className="grid size-12 place-items-center rounded-2xl bg-anthracite text-orange">
-                  <Icon aria-hidden="true" className="size-5" />
-                </span>
-                <h3 className="mt-8 font-display text-title">{p.title}</h3>
-                <p className="mt-3 leading-relaxed text-graphite">{p.text}</p>
-              </Spotlight>
+              <li key={p.title} className={`bento-tile reveal bento-${i + 1}`}>
+                <MagicCard
+                  className="h-full rounded-[2rem] p-7"
+                  gradientSize={260}
+                  gradientFrom="#f58135"
+                  gradientTo="#ffd2ad"
+                  gradientColor="#fff3ea"
+                  gradientOpacity={0.9}
+                >
+                  <IconBadge icon={Icon} />
+                  <h3 className="mt-8 font-display text-title">{p.title}</h3>
+                  <p className="mt-3 leading-relaxed text-graphite">{p.text}</p>
+                </MagicCard>
+              </li>
             );
           })}
           <li className="bento-photo-b">
             <PhotoFrame photo={photos.chantierPlans} sizes="(min-width: 1024px) 50vw, 100vw" className="h-full min-h-72 rounded-[2rem]" />
           </li>
           {company.certifications.map((c) => (
-            <li key={c.name} className="bento-tile reveal">
+            <li key={c.name} className="bento-tile reveal bg-paper p-7 ring-1 ring-border">
               <h3 className="font-display text-title">{c.name}</h3>
               <p className="mt-3 leading-relaxed text-graphite">{c.detail}</p>
             </li>

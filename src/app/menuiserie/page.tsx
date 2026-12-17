@@ -51,7 +51,7 @@ export default function MenuiseriePage() {
         eyebrow="Menuiserie"
         title={
           <>
-            Des ouvertures qui isolent <span className="text-orange">autant qu&apos;elles embellissent.</span>
+            Des ouvertures qui isolent <Accent tone="dark">autant qu&apos;elles embellissent.</Accent>
           </>
         }
         lead={`Fenêtres, portes, volets et portes de garage en PVC, bois ou aluminium, posés sur mesure à ${company.address.city} et dans le Nord.`}

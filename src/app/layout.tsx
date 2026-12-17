@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { MobileCtaBar } from "@/components/layout/mobile-cta-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -8,13 +8,16 @@ import { company } from "@/data/company";
 import { JsonLd, localBusinessJsonLd, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
-// Police auto-hébergée par Next.js (aucun appel à Google côté visiteur).
-// Variable en graisse et en largeur : titres condensés, texte courant normal.
-const instrumentSans = Instrument_Sans({
+// Polices auto-hébergées par Next.js (aucun appel à Google côté visiteur).
+// Geist pour le texte et les titres, Instrument Serif italique pour les mots mis en valeur.
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-instrument-sans",
+  variable: "--font-instrument-serif",
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
-  axes: ["wdth"],
 });
 
 export const metadata: Metadata = {
@@ -31,12 +34,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1e1c1b",
+  themeColor: "#0a0a0a",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={instrumentSans.variable} data-scroll-behavior="smooth">
+    <html lang="fr" className={`${geist.variable} ${geistMono.variable} ${serif.variable}`} data-scroll-behavior="smooth">
       <body>
         <a
           href="#contenu"

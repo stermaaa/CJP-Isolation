@@ -35,7 +35,9 @@ export function SectionHeading({ eyebrow, title, intro, id, tone = "light", alig
   );
 }
 
-/** Mot ou fin de titre mis en valeur (orange lisible selon le fond). */
+/** Mot ou fin de titre mis en valeur : serif italique, orange lisible selon le fond. */
 export function Accent({ children, tone = "light" }: { children: React.ReactNode; tone?: "light" | "dark" }) {
-  return <span className={tone === "dark" ? "text-orange" : "text-orange-deep"}>{children}</span>;
+  return (
+    <span className={cn("font-accent pr-[0.04em]", tone === "dark" ? "text-orange" : "text-orange-deep")}>{children}</span>
+  );
 }

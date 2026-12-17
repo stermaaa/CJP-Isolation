@@ -1,4 +1,6 @@
+import BackgroundPaths from "@/components/21st/background-paths";
 import { CtaLink } from "@/components/ui/cta-link";
+import { ShimmerCta } from "@/components/ui/shimmer-cta";
 import { PhotoFrame } from "@/components/ui/photo-frame";
 import { company } from "@/data/company";
 import { quoteHref } from "@/data/navigation";
@@ -26,7 +28,16 @@ export function PageHero({
 }) {
   return (
     <section aria-labelledby="page-title" data-header-dark className="relative overflow-hidden bg-ink pt-32 pb-16 text-stone lg:pt-40 lg:pb-24">
-      <div className="container-site grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
+      {/* Rubans animés « Background Paths » (Kokonut UI, 21st.dev) */}
+      <BackgroundPaths
+        className="absolute inset-0 min-h-0 bg-transparent text-orange/30 dark:bg-transparent dark:text-orange/30"
+        count={28}
+        angle={-8}
+        speed={0.5}
+      >
+        {null}
+      </BackgroundPaths>
+      <div className="relative container-site grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
         <div className={photo ? "lg:col-span-7" : "lg:col-span-10"}>
           <Breadcrumbs trail={trail} />
           <p className="eyebrow mt-10 inline-flex items-center gap-2.5 text-orange">
@@ -39,9 +50,7 @@ export function PageHero({
           <p className="mt-8 max-w-2xl text-lead text-stone/70">{lead}</p>
           {ctas ? (
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <CtaLink href={quoteHref} size="lg">
-                Demander un devis gratuit
-              </CtaLink>
+              <ShimmerCta href={quoteHref}>Demander un devis gratuit</ShimmerCta>
               <CtaLink href={company.phone.href} variant="outline-light" size="lg">
                 {company.phone.display}
               </CtaLink>

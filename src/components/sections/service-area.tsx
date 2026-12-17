@@ -1,10 +1,10 @@
 import { MapPin, Phone } from "lucide-react";
-import { CtaLink } from "@/components/ui/cta-link";
+import { ShimmerCta } from "@/components/ui/shimmer-cta";
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { company, googleMapsUrl } from "@/data/company";
 import { quoteHref } from "@/data/navigation";
-import { photos } from "@/data/photos";
-import { PhotoFrame } from "@/components/ui/photo-frame";
+import { IconBadge } from "@/components/ui/icon-badge";
+import { CompanyMap } from "./company-map";
 
 /**
  * Zone d'intervention. Volontairement sans liste de communes tant que
@@ -14,16 +14,7 @@ export function ServiceArea() {
   return (
     <section aria-labelledby="area-title" className="py-24 lg:py-36">
       <div className="container-site grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
-        <PhotoFrame
-          photo={photos.maisonAngle}
-          sizes="(min-width: 1024px) 40vw, 100vw"
-          className="reveal aspect-[4/5] lg:col-span-5"
-        >
-          <span className="absolute bottom-4 left-4 rounded-2xl bg-paper/90 px-4 py-3 backdrop-blur">
-            <span className="block font-display text-5xl leading-none">59</span>
-            <span className="text-sm text-graphite">Département du Nord</span>
-          </span>
-        </PhotoFrame>
+        <CompanyMap className="reveal aspect-[4/5] max-h-[80svh] w-full sm:aspect-[4/3] lg:col-span-5 lg:aspect-[4/5]" />
 
         <div className="lg:col-span-6 lg:col-start-7">
           <SectionHeading
@@ -38,11 +29,11 @@ export function ServiceArea() {
           />
 
           <dl className="mt-12 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-3xl bg-paper p-6 ring-1 ring-anthracite/[0.06]">
+            <div className="rounded-3xl bg-paper p-6 ring-1 ring-border">
               <dt className="eyebrow text-graphite">Adresse</dt>
               <dd className="mt-4">
-                <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex gap-2.5">
-                  <MapPin className="mt-1 size-4 shrink-0 text-orange-deep" aria-hidden="true" />
+                <a href={googleMapsUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-4">
+                  <IconBadge icon={MapPin} size="sm" />
                   <span className="group-hover:underline">
                     {company.address.street}
                     <br />
@@ -52,20 +43,20 @@ export function ServiceArea() {
                 </a>
               </dd>
             </div>
-            <div className="rounded-3xl bg-paper p-6 ring-1 ring-anthracite/[0.06]">
+            <div className="rounded-3xl bg-paper p-6 ring-1 ring-border">
               <dt className="eyebrow text-graphite">Téléphone</dt>
               <dd className="mt-4">
-                <a href={company.phone.href} className="inline-flex items-center gap-2.5 font-display text-3xl tabular-nums hover:text-orange-deep">
-                  <Phone className="size-5 text-orange-deep" aria-hidden="true" />
+                <a href={company.phone.href} className="inline-flex items-center gap-4 font-display text-3xl tabular-nums hover:text-orange-deep">
+                  <IconBadge icon={Phone} size="sm" />
                   {company.phone.display}
                 </a>
               </dd>
             </div>
           </dl>
 
-          <CtaLink href={quoteHref} variant="dark" size="lg" className="mt-10">
+          <ShimmerCta href={quoteHref} tone="dark" className="mt-10 w-fit">
             Demander un devis
-          </CtaLink>
+          </ShimmerCta>
         </div>
       </div>
     </section>

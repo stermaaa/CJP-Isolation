@@ -1,11 +1,11 @@
-import { PhotoFrame } from "@/components/ui/photo-frame";
+import { ContactForm } from "@/components/forms/contact-form";
+import { CompanyMap } from "@/components/sections/company-map";
 import { ContactCards } from "@/components/page/contact-cards";
 import { PageHero } from "@/components/page/page-hero";
 import { Section } from "@/components/page/prose-split";
 import { CtaBand } from "@/components/sections/cta-band";
-import { Accent } from "@/components/ui/section-heading";
+import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { company } from "@/data/company";
-import { photos } from "@/data/photos";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -22,14 +22,35 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Une question, un projet ? <span className="text-orange">Parlons-en.</span>
+            Une question, un projet ? <Accent tone="dark">Parlons-en.</Accent>
           </>
         }
-        lead={`CJP Isolation est installée à ${company.address.city}, dans le Nord. Appelez-nous, écrivez-nous ou passez nous voir.`}
+        lead={`CJP Isolation est installée à ${company.address.city}, dans le Nord. Appelez-nous ou écrivez-nous via le formulaire ci-dessous.`}
         ctas={false}
       />
+      <section aria-labelledby="ecrire" className="py-24 lg:py-32">
+        <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <SectionHeading
+              id="ecrire"
+              eyebrow="Écrivez-nous"
+              title={
+                <>
+                  Votre message, <Accent>en deux minutes.</Accent>
+                </>
+              }
+              intro="Décrivez votre projet ou posez votre question : CJP Isolation vous répond par téléphone ou par e-mail."
+            />
+            <CompanyMap className="reveal mt-12 hidden aspect-[4/5] w-full lg:block" />
+          </div>
+          <div className="lg:col-span-7">
+            <ContactForm />
+          </div>
+        </div>
+      </section>
       <Section
         id="coordonnees"
+        tone="stone"
         eyebrow="Nos coordonnées"
         title={
           <>
@@ -38,7 +59,7 @@ export default function ContactPage() {
         }
       >
         <ContactCards />
-        <PhotoFrame photo={photos.maisonNuit} sizes="100vw" className="reveal mt-4 aspect-[4/3] sm:aspect-[21/9]" />
+        <CompanyMap className="reveal mt-4 aspect-[4/5] w-full sm:aspect-[16/9] lg:hidden" />
       </Section>
       <CtaBand />
     </>

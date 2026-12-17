@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Politique de confidentialité",
-  description: "Comment CJP Isolation traite les informations que vous lui transmettez par téléphone ou par e-mail.",
+  description: "Comment CJP Isolation traite les informations que vous lui transmettez par le formulaire de contact, par téléphone ou par e-mail.",
   path: "/politique-de-confidentialite",
 });
 
@@ -25,10 +25,14 @@ export default function ConfidentialitePage() {
 
       <h2>Ce que le site collecte</h2>
       <p>
-        Ce site ne comporte pas de formulaire en ligne et ne crée pas de compte. Pour une demande de devis ou une
-        question, vous nous contactez par téléphone ou par e-mail : seules les informations que vous choisissez de
-        nous transmettre (nom, coordonnées, adresse du chantier, description du projet) sont alors reçues par{" "}
-        {company.name}.
+        Le site ne crée pas de compte. Lorsque vous utilisez le formulaire de contact, {company.name} reçoit les
+        informations que vous y saisissez : prénom, nom, adresse e-mail, et si vous les indiquez, téléphone, code
+        postal du chantier, type de projet et message. Les mêmes informations peuvent aussi nous parvenir si vous nous
+        contactez par téléphone ou par e-mail.
+      </p>
+      <p>
+        Le formulaire n&apos;est envoyé qu&apos;avec votre accord (case à cocher). Il n&apos;est pas enregistré sur le
+        site : il est transmis par e-mail à {company.name}.
       </p>
 
       <h2>Pourquoi</h2>
@@ -46,8 +50,21 @@ export default function ConfidentialitePage() {
 
       <h2>Destinataires</h2>
       <p>
-        Les informations sont réservées à {company.name}. L&apos;hébergeur du site (Vercel Inc., États-Unis) traite
-        uniquement les données techniques nécessaires à l&apos;affichage des pages.
+        Les informations sont réservées à {company.name}. Prestataires techniques :
+      </p>
+      <ul>
+        <li>Vercel Inc. (États-Unis), hébergeur du site : données techniques nécessaires à l&apos;affichage des pages.</li>
+        <li>
+          Resend (Plus Five Five, Inc., États-Unis) : acheminement par e-mail des messages du formulaire de contact.
+        </li>
+        <li>
+          OpenFreeMap : fourniture des fonds de carte (votre navigateur leur transmet son adresse IP pour charger la
+          carte).
+        </li>
+      </ul>
+      <p>
+        Les transferts vers les États-Unis reposent sur les garanties prévues par le RGPD (à confirmer par{" "}
+        {company.name} avec chaque prestataire).
       </p>
 
       <h2>Vos droits</h2>
