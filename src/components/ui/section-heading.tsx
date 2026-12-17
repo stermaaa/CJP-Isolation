@@ -17,10 +17,10 @@ export function SectionHeading({ eyebrow, title, intro, id, tone = "light", alig
       <p
         className={cn(
           "eyebrow inline-flex items-center gap-2.5",
-          tone === "dark" ? "text-orange" : "text-orange-deep",
+          tone === "dark" ? "text-stone/60" : "text-graphite",
         )}
       >
-        <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+        <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
         {eyebrow}
       </p>
       <h2 id={id} className="mt-6 font-display text-h2">
@@ -35,9 +35,7 @@ export function SectionHeading({ eyebrow, title, intro, id, tone = "light", alig
   );
 }
 
-/** Mot ou fin de titre mis en valeur : serif italique, orange lisible selon le fond. */
+/** Fin de titre mise en retrait : même police, gris doux (titre bicolore). */
 export function Accent({ children, tone = "light" }: { children: React.ReactNode; tone?: "light" | "dark" }) {
-  return (
-    <span className={cn("font-accent pr-[0.04em]", tone === "dark" ? "text-orange" : "text-orange-deep")}>{children}</span>
-  );
+  return <span className={tone === "dark" ? "text-stone/45" : "text-anthracite/40"}>{children}</span>;
 }

@@ -9,11 +9,11 @@ import { DotPattern } from "@/components/21st/dot-pattern";
 import { company, googleMapsDirectionsUrl } from "@/data/company";
 import { cn } from "@/lib/utils";
 
-/** Fond de carte sombre OpenFreeMap (OpenStreetMap), sans clé ni cookie. */
-const STYLE_URL = "https://tiles.openfreemap.org/styles/dark";
+/** Fond de carte clair OpenFreeMap « Positron » (OpenStreetMap), sans clé ni cookie. */
+const STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
 
 /**
- * Carte interactive de l'atelier (MapLibre GL + OpenFreeMap, style sombre).
+ * Carte interactive de l'atelier (MapLibre GL + OpenFreeMap, style clair).
  * Chargée seulement quand elle arrive à l'écran ; la molette ne zoome pas
  * (pas de défilement « capturé »). Si la carte ne peut pas s'afficher
  * (WebGL absent, réseau), un panneau d'adresse prend sa place.
@@ -71,14 +71,10 @@ export function CompanyMap({ className }: { className?: string }) {
 
         map.once("load", () => {
           if (cancelled || !map) return;
-          // Routes un peu plus lisibles et axes principaux teintés d'orange.
+          // Axes principaux teintés de pêche, aux couleurs du site.
           for (const layer of map.getStyle().layers) {
-            if (layer.type !== "line") continue;
-            const id = layer.id;
-            if (/motorway|trunk|primary/.test(id) && !/casing/.test(id)) {
-              map.setPaintProperty(id, "line-color", "#8a4a1f");
-            } else if (/secondary|tertiary|minor|street|road|highway/.test(id) && !/casing/.test(id)) {
-              map.setPaintProperty(id, "line-color", "#3b3b40");
+            if (layer.type === "line" && /motorway|trunk|primary/.test(layer.id) && !/casing/.test(layer.id)) {
+              map.setPaintProperty(layer.id, "line-color", "#f6c9a6");
             }
           }
           setState("ready");
@@ -116,9 +112,8 @@ export function CompanyMap({ className }: { className?: string }) {
   return (
     <div
       ref={boxRef}
-      data-header-dark
       className={cn(
-        "map-shell relative isolate overflow-hidden rounded-[2rem] bg-ink text-stone ring-1 ring-white/10",
+        "map-shell relative isolate overflow-hidden rounded-[2rem] bg-sand text-anthracite shadow-[0_30px_80px_-40px_rgb(0_0_0/0.35)] ring-1 ring-black/[0.06]",
         className,
       )}
     >
@@ -128,7 +123,7 @@ export function CompanyMap({ className }: { className?: string }) {
         width={18}
         height={18}
         cr={1}
-        className="-z-10 text-orange/25 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_10%,transparent_80%)]"
+        className="-z-10 text-anthracite/15 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_10%,transparent_80%)]"
       />
       {/* MapLibre impose position: relative à son conteneur : on l'enveloppe. */}
       <div
@@ -153,20 +148,20 @@ export function CompanyMap({ className }: { className?: string }) {
         </div>
       )}
       {/* Vignettage pour fondre la carte dans la page */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 shadow-[inset_0_0_80px_10px_rgb(10_10_10/0.7)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 shadow-[inset_0_0_60px_6px_rgb(255_255_255/0.6)]" />
 
       {/* Carte d'adresse flottante */}
       <div className="absolute inset-x-3 top-3 sm:inset-x-auto sm:top-5 sm:left-5 sm:max-w-sm">
-        <div className="relative overflow-hidden rounded-3xl bg-ink/75 p-4 ring-1 sm:p-5 ring-white/10 backdrop-blur-xl">
+        <div className="relative overflow-hidden rounded-3xl bg-white/75 p-4 shadow-[0_12px_40px_-16px_rgb(0_0_0/0.3)] ring-1 ring-black/[0.06] backdrop-blur-xl sm:p-5">
           <BorderBeam size={90} duration={7} colorFrom="#f58135" colorTo="#ffd2ad" borderWidth={1.5} />
-          <p className="eyebrow inline-flex items-center gap-2 text-orange">
+          <p className="eyebrow inline-flex items-center gap-2 text-graphite">
             <MapPin className="size-3.5" aria-hidden="true" />
             L&apos;atelier
           </p>
           <p className="mt-2 font-display text-xl leading-tight sm:mt-3 sm:text-2xl">
             {company.address.street}
             <br />
-            <span className="text-stone/70">
+            <span className="text-anthracite/45">
               {company.address.postalCode} {company.address.city}
             </span>
           </p>

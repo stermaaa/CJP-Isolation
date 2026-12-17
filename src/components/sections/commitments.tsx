@@ -49,7 +49,7 @@ const icons = [Users, FileText, Scale, ClipboardList, Palette, MapPin];
  */
 export function Commitments() {
   return (
-    <section aria-labelledby="why-title" className="relative isolate overflow-hidden bg-paper py-24 lg:py-36">
+    <section aria-labelledby="why-title" className="relative isolate overflow-hidden py-24 lg:py-36">
       <DotPattern
         aria-hidden="true"
         width={22}
@@ -80,7 +80,7 @@ export function Commitments() {
             <PhotoFrame photo={photos.salonCheminee} sizes="(min-width: 1024px) 50vw, 100vw" className="h-full min-h-80 rounded-[2rem]">
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
               <p className="absolute inset-x-6 bottom-6 font-display text-3xl text-stone lg:inset-x-8 lg:bottom-8 lg:text-4xl">
-                Isoler, c&apos;est d&apos;abord <span className="font-accent text-orange">gagner en confort.</span>
+                Isoler, c&apos;est d&apos;abord <span className="text-stone/60">gagner en confort.</span>
               </p>
             </PhotoFrame>
           </li>

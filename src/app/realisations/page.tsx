@@ -24,7 +24,7 @@ export default function RealisationsPage() {
         eyebrow="Réalisations"
         title={
           <>
-            De vrais chantiers, <Accent tone="dark">pas des images de catalogue.</Accent>
+            De vrais chantiers, <Accent>pas des images de catalogue.</Accent>
           </>
         }
         lead="Nous publierons ici les photos de nos chantiers, avant, pendant et après les travaux, avec l'accord des propriétaires. Les images que vous voyez ailleurs sur le site sont des photos d'illustration."

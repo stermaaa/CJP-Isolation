@@ -22,7 +22,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Une question, un projet ? <Accent tone="dark">Parlons-en.</Accent>
+            Une question, un projet ? <Accent>Parlons-en.</Accent>
           </>
         }
         lead={`CJP Isolation est installée à ${company.address.city}, dans le Nord. Appelez-nous ou écrivez-nous via le formulaire ci-dessous.`}

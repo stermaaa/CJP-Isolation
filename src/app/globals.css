@@ -4,8 +4,8 @@
    Design system CJP Isolation
    - Couleurs dérivées du logo : anthracite (toit, socle, lettres) et
      orange (carré « cjp », mot « ISOLATION »).
-   - Geist pour le texte et les titres, Instrument Serif italique pour
-     les mots mis en valeur. Fonds blanc cassé et noir profond.
+   - Geist pour tout le site ; titres bicolores (fin de titre en gris doux).
+     Fonds clairs et frais, halos flous, orange réservé aux actions.
    - Règle : l'orange est réservé aux appels à l'action et aux repères.
 ------------------------------------------------------------------- */
 @theme {
@@ -35,7 +35,6 @@
   --color-border: #e4e4e7;
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   /* Échelle typographique (pas de tailles « au hasard ») */
@@ -104,13 +103,6 @@
   letter-spacing: -0.04em;
 }
 
-/* Mot mis en valeur : Instrument Serif italique */
-@utility font-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
 
 /* Libellé de section, façon cartouche de plan d'architecte */
 @utility eyebrow {
@@ -157,9 +149,6 @@
 @media (min-width: 1024px) { .xh { --sx: 16vw; } }
 
 .xh-stage { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 100svh; }
-.xh-bg {
-  background-image: radial-gradient(55% 45% at 50% 0%, rgb(245 129 53 / 0.16), transparent 70%);
-}
 .xh-title { position: relative; z-index: 1; }
 .xh-h1 {
   font-size: clamp(2.9rem, min(8vw, 11svh), 8rem);
@@ -251,7 +240,8 @@
 ------------------------------------------------------------------- */
 .svc-row { display: grid; gap: 1rem; }
 .svc {
-  --svc-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --svc-ease: cubic-bezier(0.65, 0, 0.25, 1);
+  --svc-dur: 1.1s;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -275,7 +265,13 @@
     flex: 1 1 0;
     min-width: 0;
     min-height: 0;
-    transition: flex-grow 0.85s var(--svc-ease);
+    transition: flex-grow var(--svc-dur) var(--svc-ease);
+  }
+  /* Le dévoilement des photos ([data-unveil]) déclare sa propre transition,
+     plus spécifique : sans cette règle, elle remplaçait celle de flex-grow et
+     les panneaux changeaient de largeur d'un coup. */
+  .unveil-ready .svc[data-unveil] {
+    transition: flex-grow var(--svc-dur) var(--svc-ease), clip-path 1.3s var(--ease-out-expo);
   }
   .svc-photo { inset: 0 auto 0 50%; width: max(100%, 52rem); translate: -50% 0; }
   .svc-body {
@@ -310,7 +306,7 @@
   :is(.svc-row:not(:hover, :focus-within) .svc:first-child, .svc:hover, .svc:focus-within) .svc-body {
     opacity: 1;
     translate: 0 0;
-    transition: opacity 0.6s ease 0.4s, translate 0.8s var(--svc-ease) 0.4s;
+    transition: opacity 0.7s ease 0.55s, translate 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.55s;
   }
   :is(.svc-row:not(:hover, :focus-within) .svc:first-child, .svc:hover, .svc:focus-within) .svc-label {
     opacity: 0;
@@ -512,15 +508,15 @@
 
 
 
-/* Pictogrammes (IconBadge) : tuile orange vitrée, ombre colorée. */
+/* Pictogrammes (IconBadge) : tuile pêche vitrée, liseré et ombre douces. */
 .icon-badge {
   background:
-    radial-gradient(120% 90% at 30% 0%, rgb(255 255 255 / 0.55), transparent 55%),
-    linear-gradient(150deg, #ffb27a 0%, #f58135 48%, #d8621c 100%);
+    radial-gradient(120% 90% at 30% 0%, rgb(255 255 255 / 0.9), transparent 60%),
+    linear-gradient(150deg, #fff6ef 0%, #ffe3cf 100%);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.6),
-    inset 0 -3px 8px rgb(120 40 0 / 0.25),
-    0 12px 28px -10px rgb(245 129 53 / 0.75);
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 0 0 1px rgb(245 129 53 / 0.18),
+    0 10px 24px -12px rgb(245 129 53 / 0.55);
 }
 
 /* ------------------------------------------------------------------
@@ -536,7 +532,7 @@
   border-radius: 9999px;
   color: #18181b;
   background: linear-gradient(150deg, #ffb27a, #f58135 50%, #d8621c);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 0 0 4px rgb(10 10 10 / 0.6), 0 10px 30px rgb(245 129 53 / 0.6);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 0 0 4px rgb(255 255 255 / 0.9), 0 10px 30px rgb(245 129 53 / 0.55);
 }
 .cjp-pin-dot svg { width: 1.25rem; height: 0.75rem; margin-top: -2px; }
 .cjp-pin-wave {
@@ -555,24 +551,20 @@
   to { transform: scale(2.6); opacity: 0; }
 }
 .map-shell .maplibregl-ctrl-group {
-  background: rgb(10 10 10 / 0.75);
+  background: rgb(255 255 255 / 0.75);
   border-radius: 1rem;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.25), inset 0 0 0 1px rgb(0 0 0 / 0.06);
   backdrop-filter: blur(12px);
   overflow: hidden;
 }
-.map-shell .maplibregl-ctrl-group button + button { border-top-color: rgb(255 255 255 / 0.1); }
-.map-shell .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
 .map-shell .maplibregl-ctrl-bottom-right { margin: 0 0.75rem 0.75rem 0; }
 .map-shell .maplibregl-ctrl.maplibregl-ctrl-attrib,
 .map-shell .maplibregl-ctrl.maplibregl-ctrl-attrib.maplibregl-compact-show {
-  background-color: rgb(10 10 10 / 0.75);
-  color: rgb(250 250 250 / 0.65);
+  background-color: rgb(255 255 255 / 0.75);
+  color: rgb(24 24 27 / 0.6);
   font-size: 11px;
 }
-.map-shell .maplibregl-ctrl.maplibregl-ctrl-attrib a { color: rgb(250 250 250 / 0.8); }
-.map-shell .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent; }
-.map-shell .maplibregl-canvas { filter: brightness(1.25) contrast(1.05); }
+.map-shell .maplibregl-ctrl.maplibregl-ctrl-attrib a { color: rgb(24 24 27 / 0.75); }
 .map-shell .maplibregl-cooperative-gesture-screen { font-family: var(--font-sans); }
 
 /* Animations décoratives des composants 21st.dev coupées si l'on réduit les animations. */

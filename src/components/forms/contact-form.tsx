@@ -31,7 +31,7 @@ export function ContactForm({ defaultProject }: { defaultProject?: (typeof proje
         <BorderBeam size={120} duration={8} colorFrom="#f58135" colorTo="#ffd2ad" borderWidth={2} />
         <CheckCircle2 className="size-10 text-orange-deep" aria-hidden="true" />
         <h3 className="mt-6 font-display text-h2">
-          Message <span className="font-accent text-orange-deep">bien envoyé.</span>
+          Message <span className="text-anthracite/40">bien envoyé.</span>
         </h3>
         <p className="mt-4 max-w-xl text-lead text-graphite">
           Merci, votre demande a été transmise à CJP Isolation. Nous revenons vers vous rapidement. Pour une question

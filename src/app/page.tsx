@@ -32,7 +32,7 @@ export default function HomePage() {
             Du chantier au salon&nbsp;: <Accent>l&apos;univers de nos métiers.</Accent>
           </>
         }
-        images={[photos.couvreur, photos.salonCheminee, photos.maisonCrepuscule, photos.isolantProjete, photos.fenetreBanquette, photos.facadeEchafaudage, photos.maisonEclairee, photos.chambreCombles, photos.poseTuiles, photos.porteEntree, photos.enduitTruelle, photos.salonLumineux]}
+        images={[photos.couvreur, photos.salonCheminee, photos.maisonCrepuscule, photos.isolantProjete, photos.fenetreBanquette, photos.facadeEchafaudage, photos.maisonBardageNoir, photos.chambreCombles, photos.poseTuiles, photos.porteEntree, photos.enduitTruelle, photos.salonLumineux]}
       />
       <ServiceArea />
       <FaqSection items={homeFaq} />

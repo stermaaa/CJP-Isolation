@@ -14,7 +14,7 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          "bg-orange text-anthracite shadow-press hover:bg-orange-soft",
+          "bg-orange text-anthracite shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_10px_30px_-12px_rgb(245_129_53/0.8)] hover:bg-orange-soft",
         dark: "bg-anthracite text-stone hover:bg-ink",
         outline: "border border-anthracite/20 text-anthracite hover:border-anthracite/60 hover:bg-anthracite/[0.04]",
         "outline-light": "border border-stone/25 text-stone hover:border-stone/60 hover:bg-stone/[0.06]",
@@ -37,8 +37,8 @@ export const buttonVariants = cva(
 );
 
 const arrowTone: Record<string, string> = {
-  primary: "bg-anthracite text-orange",
-  dark: "bg-orange text-anthracite",
+  primary: "bg-white/40 text-anthracite",
+  dark: "bg-white/15 text-white",
   outline: "bg-anthracite text-stone",
   "outline-light": "bg-stone text-anthracite",
   ghost: "bg-anthracite text-stone",

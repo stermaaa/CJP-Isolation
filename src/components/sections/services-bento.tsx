@@ -88,24 +88,24 @@ export function ServicesBento() {
         </ul>
 
         {/* Bandeau d'action sous les métiers */}
-        <div className="reveal mt-4 flex flex-col gap-6 rounded-[2.25rem] bg-ink p-7 text-stone lg:flex-row lg:items-center lg:justify-between lg:p-10">
+        <div className="reveal mt-4 flex flex-col gap-6 rounded-[2.25rem] bg-white/70 p-7 text-anthracite shadow-[0_20px_60px_-30px_rgb(0_0_0/0.25)] ring-1 ring-black/[0.05] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between lg:p-10">
           <p className="font-display text-3xl lg:text-4xl">
-            <span className="sr-only">Un projet pour vos murs, vos combles, votre façade ou vos fenêtres ? Le devis est gratuit.</span>
-            <span aria-hidden="true">
-              Un projet pour{" "}
+            <span className="sr-only">Un projet pour vos murs, vos combles, votre façade ou vos fenêtres ?</span>
+            <span aria-hidden="true" className="block">
+              <span className="block">Un projet pour</span>
+              {/* Mot qui change sur sa propre ligne : rien ne bouge autour de lui. */}
               <WordRotate
                 words={["vos murs ?", "vos combles ?", "votre façade ?", "vos fenêtres ?"]}
-                duration={2400}
-                className="font-accent text-orange"
+                duration={2600}
+                className="text-anthracite/40"
               />
-              <span className="block text-stone/60">Le devis est gratuit.</span>
             </span>
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <ShimmerCta href={quoteHref}>Demander un devis</ShimmerCta>
             <a
               href={company.phone.href}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-stone/25 px-6 font-semibold tabular-nums transition-colors duration-200 hover:border-stone/60"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-anthracite/15 px-6 font-semibold tabular-nums transition-colors duration-200 hover:border-anthracite/50"
             >
               <Phone className="size-4" aria-hidden="true" />
               {company.phone.display}

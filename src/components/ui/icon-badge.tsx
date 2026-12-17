@@ -3,7 +3,7 @@ import { ShineBorder } from "@/components/21st/shine-border";
 import { cn } from "@/lib/utils";
 
 /**
- * Pictogramme aux couleurs de CJP Isolation : tuile orange en dégradé, reflet
+ * Pictogramme aux couleurs de CJP Isolation : tuile pêche en dégradé, reflet
  * vitré, petit toit du logo en coiffe, trait fin et liseré animé
  * (« Shine Border », Magic UI sur 21st.dev).
  */
@@ -25,11 +25,11 @@ export function IconBadge({
         className,
       )}
     >
-      <ShineBorder borderWidth={1.5} duration={10} shineColor={["#ffffff", "#ffd2ad"]} />
-      <svg viewBox="0 0 24 14" className="absolute top-1.5 left-1/2 h-1.5 w-3 -translate-x-1/2 text-white/70">
+      <ShineBorder borderWidth={1.5} duration={10} shineColor={["#f58135", "#ffd2ad"]} />
+      <svg viewBox="0 0 24 14" className="absolute top-1.5 left-1/2 h-1.5 w-3 -translate-x-1/2 text-orange/50">
         <path fill="currentColor" d="M0 9.3 12 0l12 9.3V14L12 4.7 0 14Z" />
       </svg>
-      <Icon className={cn("relative mt-1 text-anthracite", size === "sm" ? "size-5" : size === "lg" ? "size-7" : "size-6")} strokeWidth={1.6} />
+      <Icon className={cn("relative mt-1 text-orange-deep", size === "sm" ? "size-5" : size === "lg" ? "size-7" : "size-6")} strokeWidth={1.6} />
     </span>
   );
 }

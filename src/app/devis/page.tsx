@@ -28,7 +28,7 @@ export default function DevisPage() {
         eyebrow="Devis gratuit"
         title={
           <>
-            Votre devis, <Accent tone="dark">gratuit et sur mesure.</Accent>
+            Votre devis, <Accent>gratuit et sur mesure.</Accent>
           </>
         }
         lead="Remplissez le formulaire, appelez-nous ou envoyez-nous un e-mail : nous revenons vers vous pour parler de votre projet, puis nous préparons un devis détaillé, sans engagement."

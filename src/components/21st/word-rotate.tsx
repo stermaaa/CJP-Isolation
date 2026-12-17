@@ -40,14 +40,14 @@ export function WordRotate({
   }, [words, duration])
 
   return (
-    // Adaptation CJP : <span> au lieu de <div>/<h1> pour rester valide dans un
-    // paragraphe (et ne pas créer de titre H1 supplémentaire).
-    <span className="inline-block overflow-hidden py-2 align-bottom">
+    // Adaptation CJP : <span> (affiché en bloc) au lieu de <div>/<h1> pour rester
+    // valide dans un paragraphe (et ne pas créer de titre H1 supplémentaire).
+    <span className="block overflow-hidden py-1">
       <MotionConfig reducedMotion="user">
         <AnimatePresence mode="wait">
           <motion.span
             key={words[index]}
-            className={cn("inline-block", className)}
+            className={cn("block", className)}
             {...motionProps}
           >
             {words[index]}
