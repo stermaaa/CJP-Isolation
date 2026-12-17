@@ -136,10 +136,10 @@ export const photos = {
     alt: "Maison contemporaine éclairée au crépuscule",
     position: "50% 60%",
   },
-  maisonEnduit: {
-    src: "/images/photos/maison-enduit-blanc.jpg",
-    alt: "Maison à la façade blanche enduite, toit de tuiles orange et volets gris",
-    position: "55% 50%",
+  pavillon: {
+    src: "/images/photos/maison-recente.jpg",
+    alt: "Maison individuelle récente à étage, façade grise, soubassement en pierre et pelouse",
+    position: "50% 55%",
   },
   maisonEclairee: {
     src: "/images/photos/maison-eclairee-nuit.jpg",

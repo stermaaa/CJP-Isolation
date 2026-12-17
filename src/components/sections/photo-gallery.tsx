@@ -1,6 +1,5 @@
 // Galerie en colonnes décalées qui défilent à des vitesses différentes
-// (« Parallax Scroll »), avec l'effet « Focus Cards » d'Aceternity UI (21st.dev) :
-// au survol, les autres photos se floutent et la légende apparaît.
+// (« Parallax Scroll ») ; au survol, la légende de la photo apparaît.
 // Mouvement piloté par --p (ScrollProgress, range « view ») ; fixe si l'on
 // réduit les animations. Toutes les images sont des photos d'illustration.
 import Image from "next/image";

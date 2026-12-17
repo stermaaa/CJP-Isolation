@@ -9,13 +9,14 @@
    - Règle : l'orange est réservé aux appels à l'action et aux repères.
 ------------------------------------------------------------------- */
 @theme {
-  --animate-shiny-text: shiny-text 8s infinite;
+  --animate-ripple: ripple var(--duration,2s) ease calc(var(--i, 0)*.2s) infinite;
+  --animate-orbit: orbit calc(var(--duration)*1s) linear infinite;
   --animate-aurora: aurora 8s ease-in-out infinite alternate;
   --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
   --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
   --animate-shine: shine var(--duration) infinite linear;
   --shadow-float: 0 12px 40px -12px rgb(0 0 0 / 0.5);
-  --shadow-header: 0 18px 50px -24px rgb(0 0 0 / 0.45);
+  --shadow-header: 0 1px 2px rgb(0 0 0 / 0.04), 0 10px 30px -18px rgb(0 0 0 / 0.18);
   --shadow-hairline: 0 1px 0 rgb(0 0 0 / 0.04);
   --shadow-press: inset 0 -2px 0 rgb(0 0 0 / 0.12);
   --color-ink: #0a0a0a;          /* fonds sombres */
@@ -33,6 +34,7 @@
   --color-orange-deep: #a9480c;  /* orange lisible sur fond clair (AA) */
   --color-background: #ffffff;   /* utilisé par les composants Magic UI */
   --color-border: #e4e4e7;
+  --color-foreground: #f58135;  /* utilisé par Ripple (Magic UI) */
 
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
@@ -170,11 +172,11 @@
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  aspect-ratio: 2400 / 1590;
-  width: max(100cqw, calc(100cqh * 2400 / 1590));
+  aspect-ratio: 2400 / 1589;
+  width: max(100cqw, calc(100cqh * 2400 / 1589));
 }
 .xh-spots { position: absolute; inset: 0; }
-.xh-spot { position: absolute; left: var(--x); width: 0; height: 0; z-index: 2; }
+.xh-spot { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; z-index: 2; }
 .xh-spot-dot {
   position: absolute;
   left: -0.5rem;
@@ -214,8 +216,10 @@
 }
 .xh-spot[data-side="left"] .xh-spot-label { left: auto; right: 1.1rem; }
 @media (max-width: 639px) {
-  .xh-spot { left: var(--mx); }
-  .xh-spot-label { font-size: 0.75rem; padding: 0.35rem 0.55rem; left: auto; right: 1.1rem; }
+  .xh-spot { left: var(--mx); top: var(--my); }
+  .xh-spot-label { font-size: 0.75rem; padding: 0.35rem 0.55rem; }
+  .xh-spot[data-mside="right"] .xh-spot-label { left: 1.1rem; right: auto; }
+  .xh-spot[data-mside="left"] .xh-spot-label { left: auto; right: 1.1rem; }
 }
 .xh-content { position: relative; padding: 2.5rem 1.25rem 3rem; }
 @media (min-width: 640px) { .xh-content { padding-inline: calc(var(--hx) + 2.5rem); } }
@@ -515,13 +519,10 @@
   100% { scale: 1.08; translate: 0 6%; filter: none; }
 }
 
-/* Galerie « Focus Cards » (Aceternity UI, 21st.dev) : au survol d'une photo,
-   les autres se floutent et reculent, la photo survolée affiche sa légende. */
+/* Galerie : au survol, la légende de la photo apparaît (sans flouter les autres). */
 .focus-grid .focus-cap { opacity: 0; }
 @media (hover: hover) {
-  .focus-grid figure { transition: filter 0.3s ease-out, scale 0.3s ease-out; }
-  .focus-grid:has(figure:hover) figure:not(:hover) { filter: blur(4px); scale: 0.98; }
-  .focus-grid figure .focus-cap { opacity: 0; transition: opacity 0.3s ease-out; }
+  .focus-grid figure .focus-cap { transition: opacity 0.3s ease-out; }
   .focus-grid figure:hover .focus-cap { opacity: 1; }
 }
 
@@ -647,4 +648,60 @@
 @media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   html { scroll-snap-type: y proximity; scroll-padding-top: 0; }
   .snap-section, .snap-mark { scroll-snap-align: start; }
+}
+
+/* Bande floutée en haut de l'écran, sous l'en-tête : le contenu qui défile
+   s'y estompe au lieu de passer net derrière la barre (flou progressif). */
+.top-blur {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 6.5rem;
+  z-index: 40;
+  pointer-events: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: linear-gradient(to bottom, rgb(250 250 250 / 0.85), rgb(250 250 250 / 0));
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.top-blur[data-on] { opacity: 1; }
+
+/* ------------------------------------------------------------------
+   « Pourquoi CJP » (WhyBento) : scènes animées, en pause hors de l'écran.
+------------------------------------------------------------------- */
+@keyframes ripple {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(0.9); }
+}
+@keyframes orbit {
+  0% { transform: rotate(calc(var(--angle) * 1deg)) translateY(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg)); }
+  100% { transform: rotate(calc(var(--angle) * 1deg + 360deg)) translateY(calc(var(--radius) * 1px)) rotate(calc((var(--angle) * -1deg) - 360deg)); }
+}
+.why-bento:not([data-play]) * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: no-preference) {
+  /* --animate-orbit est résolu sur :root, où --duration n'existe pas : on le redéclare ici. */
+  .animate-orbit { animation: orbit calc(var(--duration) * 1s) linear infinite; }
+  .quote-line { transform-origin: left; animation: quote-line 6s var(--ease-out-expo) infinite backwards; }
+  .quote-stamp { animation: quote-stamp 6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite backwards; }
+  .swatch { animation: swatch 2.45s ease-in-out infinite; }
+  .why-card .lucide { transition: transform 0.5s var(--ease-out-expo); }
+  .why-card:hover .lucide { transform: scale(1.12) rotate(-4deg); }
+}
+.swatch { height: 2rem; }
+@keyframes quote-line {
+  0% { transform: scaleX(0); }
+  12%, 88% { transform: scaleX(1); }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+@keyframes quote-stamp {
+  0%, 28% { opacity: 0; transform: rotate(-8deg) scale(2.2); }
+  36%, 86% { opacity: 1; transform: rotate(-8deg) scale(1); }
+  100% { opacity: 0; transform: rotate(-8deg) scale(1); }
+}
+@keyframes swatch {
+  0%, 100% { height: 2rem; }
+  20% { height: 4rem; }
+  40% { height: 2rem; }
 }

@@ -38,9 +38,9 @@ const keywords = [
 // Repères posés sur la photo du hero (en % de l'image) : on voit d'emblée
 // ce que traite CJP Isolation.
 const hotspots = [
-  { label: "Toiture et combles", x: "52%", y: "41%", mx: "52%", side: "right", icon: Home },
-  { label: "Murs isolés et enduit", x: "70%", y: "52%", mx: "63%", side: "left", icon: Layers },
-  { label: "Fenêtres et volets", x: "56%", y: "67%", mx: "56%", side: "right", icon: AppWindow },
+  { label: "Toiture et combles", x: "42%", y: "42%", mx: "42%", my: "42%", side: "right", mside: "right", icon: Home },
+  { label: "Murs isolés", x: "35.5%", y: "73%", mx: "46%", my: "71%", side: "right", mside: "right", icon: Layers },
+  { label: "Fenêtres et portes", x: "56.5%", y: "55%", mx: "56.5%", my: "56%", side: "right", mside: "left", icon: AppWindow },
 ] as const;
 
 const reassurance = ["Devis gratuit et détaillé", "Un seul interlocuteur", `Basés à ${company.address.city}`];
@@ -82,8 +82,8 @@ export function HomeHero() {
                 repères restent posés au bon endroit quel que soit l'écran. */}
             <div className="xh-frame">
               <Image
-                src={photos.maisonEnduit.src}
-                alt={photos.maisonEnduit.alt}
+                src={photos.pavillon.src}
+                alt={photos.pavillon.alt}
                 fill
                 preload
                 fetchPriority="high"
@@ -92,7 +92,7 @@ export function HomeHero() {
               />
               <ul aria-hidden="true" className="xh-spots">
                 {hotspots.map((h) => (
-                  <li key={h.label} className="xh-spot" data-side={h.side} style={{ "--x": h.x, "--mx": h.mx, top: h.y } as React.CSSProperties}>
+                  <li key={h.label} className="xh-spot" data-side={h.side} data-mside={h.mside} style={{ "--x": h.x, "--mx": h.mx, "--y": h.y, "--my": h.my } as React.CSSProperties}>
                     <span className="xh-spot-dot" />
                     <span className="xh-spot-label">
                       <h.icon className="size-3.5 text-orange-deep" strokeWidth={2.2} />

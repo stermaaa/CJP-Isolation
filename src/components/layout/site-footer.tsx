@@ -11,7 +11,7 @@ import { services } from "@/data/services";
 export function SiteFooter() {
 
   return (
-    <footer className="relative overflow-hidden bg-ink pt-24 pb-28 text-stone sm:pb-10 lg:pt-28">
+    <footer id="site-footer" className="relative overflow-hidden bg-ink pt-24 pb-28 text-stone sm:pb-10 lg:pt-28">
       <div className="container-site relative z-10">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">

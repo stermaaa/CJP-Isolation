@@ -12,10 +12,12 @@ seules les couleurs et les textes sont adaptés à l'endroit où ils sont utilis
 | word-rotate.tsx | Word Rotate (balises `span` au lieu de `div`/`h1`) | Magic UI | https://21st.dev/@dillionverma/components/word-rotate |
 | border-beam.tsx | Border Beam | Magic UI | https://21st.dev/@dillionverma/components/border-beam |
 | shine-border.tsx | Shine Border | Magic UI | https://21st.dev/@dillionverma/components/shine-border |
-| feature-section-with-hover-effects.tsx | Features Section With Hover Effects | Aceternity UI | https://21st.dev/@manuarora700/components/feature-section-with-hover-effects |
+| animated-beam.tsx | Animated Beam | Magic UI | https://21st.dev/@dillionverma/components/animated-beam |
+| animated-list.tsx | Animated List | Magic UI | https://21st.dev/@dillionverma/components/animated-list |
+| orbiting-circles.tsx | Orbiting Circles | Magic UI | https://21st.dev/@dillionverma/components/orbiting-circles |
+| ripple.tsx | Ripple | Magic UI | https://21st.dev/@dillionverma/components/ripple |
 | aurora-text.tsx | Aurora Text | Magic UI | https://magicui.design/docs/components/aurora-text |
 
-Effet « Focus Cards » (Aceternity UI, https://21st.dev/@manuarora700/components/focus-cards) : reproduit en CSS dans `globals.css` (`.focus-grid`) sur la galerie photo.
 
 Sources brutes : `raw.githubusercontent.com/magicuidesign/magicui/main/apps/www/public/r/<nom>.json`
 et `raw.githubusercontent.com/kokonut-labs/kokonutui/main/public/r/background-paths.json`.

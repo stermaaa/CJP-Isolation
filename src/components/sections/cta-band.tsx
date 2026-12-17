@@ -23,7 +23,7 @@ export function CtaBand({
   text?: string;
 }) {
   return (
-    <section aria-labelledby="cta-title" className="snap-section px-3 pb-3 sm:px-4 sm:pb-4">
+    <section aria-labelledby="cta-title" className="px-3 pb-3 sm:px-4 sm:pb-4">
       <div className="relative isolate overflow-hidden rounded-2xl bg-gradient-to-br from-[#fff1e6] via-white to-[#eef4fa] px-6 py-20 text-anthracite ring-1 ring-black/[0.05] sm:px-12 lg:px-20 lg:py-32">
         <FlickeringGrid
           aria-hidden="true"

@@ -1,8 +1,7 @@
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { company } from "@/data/company";
-import { ClipboardList, FileText, MapPin, Palette, Scale, Users } from "lucide-react";
 import { DotPattern } from "@/components/21st/dot-pattern";
-import { FeaturesSectionWithHoverEffects } from "@/components/21st/feature-section-with-hover-effects";
+import { WhyBento } from "./why-bento";
 
 /**
  * « Pourquoi CJP » : uniquement des engagements déjà publiés sur l'ancien site
@@ -10,43 +9,14 @@ import { FeaturesSectionWithHoverEffects } from "@/components/21st/feature-secti
  * entreprise indépendante aux conseils impartiaux, finitions, Nord 59). Les qualifications (RGE, décennale…) s'ajouteront
  * automatiquement via `company.certifications` une fois les justificatifs reçus.
  */
-const points = [
-  {
-    title: "Un seul interlocuteur",
-    description: "Murs, toiture, façade et menuiseries : une même entreprise coordonne tout.",
-  },
-  {
-    title: "Un devis gratuit et forfaitaire",
-    description: "Un prix fixe et clair, établi selon votre maison, vos souhaits et votre budget.",
-  },
-  {
-    title: "Une entreprise indépendante",
-    description: "Aucune marque imposée : des conseils impartiaux, une solution choisie avec vous.",
-  },
-  {
-    title: "Un rapport détaillé des travaux",
-    description: "Vous savez précisément ce qui est prévu sur votre maison, en toute transparence.",
-  },
-  {
-    title: "Une finition à votre goût",
-    description: "Enduit avec nuancier, bardage bois, PVC ou fibrociment, brique ou plaquette.",
-  },
-  {
-    title: "Une entreprise du Nord",
-    description: `Installés à ${company.address.city}, nous intervenons dans tout le département du Nord (59).`,
-  },
-];
-
-const icons = [Users, FileText, Scale, ClipboardList, Palette, MapPin];
 
 /**
- * « Pourquoi CJP » : grille compacte « Features Section With Hover Effects »
- * (Aceternity UI, 21st.dev). Au survol : dégradé pêche, barre orange qui
- * s'allonge, titre qui glisse. Tient sur un écran 16/9.
+ * « Pourquoi CJP » : bento de six engagements, chacun avec une scène animée
+ * (composants Magic UI de 21st.dev, voir why-bento.tsx). Tient sur un écran 16/9.
  */
 export function Commitments() {
   return (
-    <section aria-labelledby="why-title" className="snap-section relative isolate flex min-h-svh flex-col justify-center overflow-hidden py-24">
+    <section aria-labelledby="why-title" className="snap-section relative isolate flex min-h-svh flex-col justify-center overflow-hidden py-20 lg:pt-24 lg:pb-10">
       <DotPattern
         aria-hidden="true"
         width={22}
@@ -72,13 +42,9 @@ export function Commitments() {
           </p>
         </div>
 
-        <FeaturesSectionWithHoverEffects
-          className="mt-12 lg:mt-16"
-          features={points.map((p, i) => {
-            const Icon = icons[i];
-            return { ...p, icon: <Icon className="size-6" strokeWidth={1.6} aria-hidden="true" /> };
-          })}
-        />
+        <div className="mt-8">
+          <WhyBento />
+        </div>
         {company.certifications.length > 0 && (
           <ul className="mt-10 flex flex-wrap gap-3">
             {company.certifications.map((c) => (
