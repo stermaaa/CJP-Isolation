@@ -6,6 +6,7 @@ export const mainNav: NavItem[] = [
   { label: "Isolation extérieure", href: "/isolation-thermique-par-lexterieur", description: "Façades, enduits, bardages" },
   { label: "Réalisations", href: "/realisations" },
   { label: "L'entreprise", href: "/entreprise" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 

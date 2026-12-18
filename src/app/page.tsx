@@ -3,7 +3,7 @@ import { Commitments } from "@/components/sections/commitments";
 import { FaqSection } from "@/components/sections/faq-section";
 import { HomeContact } from "@/components/sections/home-contact";
 import { HomeHero } from "@/components/sections/home-hero";
-import { PhotoGallery } from "@/components/sections/photo-gallery";
+import { PhotoCarousel } from "@/components/sections/photo-carousel";
 import { ProcessSteps } from "@/components/sections/process-steps";
 import { ServiceArea } from "@/components/sections/service-area";
 import { ServicesBento } from "@/components/sections/services-bento";
@@ -26,16 +26,15 @@ export default function HomePage() {
       <Commitments />
       <ServiceArea />
       <ProcessSteps />
-      <PhotoGallery
-        tone="light"
+      <PhotoCarousel
         title={
           <>
-            Du chantier au salon&nbsp;: <Accent>l&apos;univers de nos métiers.</Accent>
+            Chantiers et menuiseries&nbsp;: <Accent>la matière de nos métiers.</Accent>
           </>
         }
-        images={[photos.couvreur, photos.salonCheminee, photos.maisonCrepuscule, photos.isolantProjete, photos.fenetreBanquette, photos.facadeEchafaudage, photos.maisonBardageNoir, photos.chambreCombles, photos.poseTuiles, photos.porteEntree, photos.enduitTruelle, photos.salonLumineux]}
+        images={[photos.fenetresNoiresBrique, photos.pieceIsolantProjete, photos.maisonFenetresNoires, photos.poseLaine, photos.facadeEchafaudage, photos.facadeFenetresSombres, photos.isolantProjete, photos.porteEntree, photos.comblesIsolation]}
       />
-      <FaqSection items={homeFaq} />
+      <FaqSection items={homeFaq} reverse />
       <HomeContact />
     </>
   );

@@ -61,7 +61,7 @@ export function SiteHeader() {
           // Pilule de verre flottante dès le haut de page (inspirée de « Navbar 1 »,
           // HextaUI, sur 21st.dev), qui se resserre et s'opacifie au défilement.
           "rounded-2xl border py-2 pr-2 pl-5 backdrop-blur-xl lg:pl-6",
-          scrolled ? "max-w-[78rem] shadow-header" : "max-w-[86rem]",
+          scrolled ? "max-w-[82rem] shadow-header" : "max-w-[86rem]",
           overDark
             ? scrolled
               ? "border-stone/10 bg-ink/75"

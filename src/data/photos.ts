@@ -206,4 +206,24 @@ export const photos = {
     alt: "Fenêtre en bois avec banquette et plantes",
     position: "50% 50%",
   },
+  fenetresNoiresBrique: {
+    src: "/images/photos/fenetres-noires-brique.jpg",
+    alt: "Façade en brique ancienne rythmée de fenêtres aux cadres noirs",
+    position: "50% 50%",
+  },
+  maisonFenetresNoires: {
+    src: "/images/photos/maison-blanche-fenetres-noires.jpg",
+    alt: "Maison blanche aux menuiseries noires et porche à colonnes",
+    position: "50% 45%",
+  },
+  facadeFenetresSombres: {
+    src: "/images/photos/facade-blanche-fenetres-sombres.jpg",
+    alt: "Façade blanche à moulures avec fenêtres aux cadres sombres",
+    position: "50% 40%",
+  },
+  pieceIsolantProjete: {
+    src: "/images/photos/piece-isolant-projete.jpg",
+    alt: "Pièce en chantier, murs et plafond couverts d'isolant projeté autour des fenêtres",
+    position: "50% 55%",
+  },
 } satisfies Record<string, Photo>;

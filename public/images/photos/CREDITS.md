@@ -45,3 +45,7 @@ Photos issues d'[Unsplash](https://unsplash.com/license) : licence Unsplash, usa
 | maison-porte-bleue.jpg | 1759509326959-70e6e63a9dfd |
 | fenetre-banquette.jpg | 1772475385581-9bec234dc2ea |
 | maison-enduit-tuiles.jpg | 1777106322601-578dc9213ace (recadrée) |
+| fenetres-noires-brique.jpg | 1785952504349-2da618d9801e |
+| maison-blanche-fenetres-noires.jpg | 1786370642035-f0a3eaae7a17 |
+| facade-blanche-fenetres-sombres.jpg | 1782754568537-f627452e815e |
+| piece-isolant-projete.jpg | 1768321916128-c242ca443253 |

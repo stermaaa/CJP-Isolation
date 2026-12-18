@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { posts } from "@/data/blog";
 import { siteUrl } from "@/lib/seo";
 
 /**
@@ -14,6 +15,8 @@ const routes: { path: string; priority: number }[] = [
   { path: "/entreprise", priority: 0.7 },
   { path: "/realisations", priority: 0.6 },
   { path: "/contact", priority: 0.6 },
+  { path: "/blog", priority: 0.6 },
+  ...posts.map((p) => ({ path: `/blog/${p.slug}`, priority: 0.5 })),
   { path: "/mentions-legales", priority: 0.2 },
   { path: "/politique-de-confidentialite", priority: 0.2 },
   { path: "/cookies", priority: 0.2 },

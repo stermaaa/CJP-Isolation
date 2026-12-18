@@ -396,6 +396,7 @@
 .hs {
   --card: min(80vw, 30rem);
   --gap: 3rem;
+  --pos: 0;
   --pad: max(1.25rem, calc((100vw - 80rem) / 2 + 1.5rem));
 }
 .hs-stage { padding-block: 6rem; }
@@ -449,13 +450,13 @@
   .hs-stepper::after {
     background: var(--color-orange);
     transform-origin: left;
-    scale: calc(var(--step) / (var(--n) - 1)) 1;
-    transition: scale 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+    scale: var(--p, 0) 1;
   }
 }
 .hs-node {
-  --past: clamp(0, calc(var(--step) - var(--i)), 1);
-  --future: clamp(0, calc(var(--i) - var(--step)), 1);
+  /* 1 quand l'étape est passée de plus d'une demi-étape, 0 sinon (fondu court). */
+  --past: clamp(0, calc((var(--pos, 0) - var(--i) - 0.5) * 4), 1);
+  --future: clamp(0, calc((var(--i) - var(--pos, 0) - 0.5) * 4), 1);
   --now: calc(1 - var(--past) - var(--future));
   position: relative;
   z-index: 1;
@@ -476,18 +477,20 @@
   background: #fff;
   color: var(--color-graphite);
   box-shadow: 0 0 0 1px var(--color-concrete);
-  transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
 }
 .hs-tick { position: absolute; opacity: var(--past); }
 .hs-num { opacity: calc(1 - var(--past)); }
-.hs-node-label { font-size: 0.875rem; font-weight: 600; color: var(--color-mist); transition: color 0.4s ease; }
+.hs-node-label { font-size: 0.875rem; font-weight: 600; color: var(--color-mist); }
 /* Étape en cours : repère anthracite ; étapes passées : coche orange. */
 .hs-node .hs-dot { background: color-mix(in srgb, var(--color-anthracite) calc(var(--now) * 100%), #fff); color: color-mix(in srgb, #fff calc(var(--now) * 100%), var(--color-graphite)); }
 .hs-node .hs-tick { color: var(--color-orange-deep); }
 .hs-node .hs-node-label { color: color-mix(in srgb, var(--color-anthracite) calc((1 - var(--future)) * 100%), var(--color-mist)); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hs { height: calc(var(--n) * 70svh); }
+  /* Défilement continu : --pos va de 0 (étape 1) à n-1 (dernière étape) et
+     suit exactement la molette, sans transition ni à-coup. L'étape en cours
+     est toujours au centre ; les autres s'estompent avec la distance. */
+  .hs { height: calc(var(--n) * 85svh); --pos: calc(var(--p, 0) * (var(--n) - 1)); }
   .hs-stage {
     position: sticky;
     top: 0;
@@ -498,28 +501,20 @@
     justify-content: center;
     padding-block: 5.5rem 2rem;
   }
-  /* La piste avance d'une carte à chaque étape : l'étape en cours se place
-     en deuxième position, la précédente reste visible à gauche, estompée. */
   .hs-track {
     overflow: visible;
     width: max-content;
-    translate: calc(max(0, var(--step) - 1) * -1 * (var(--card) + var(--gap))) 0;
-    transition: translate 0.8s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  /* Petit écran : une carte à la fois, l'étape en cours toujours en premier. */
-  @media (max-width: 1023px) {
-    .hs { --gap: 2.25rem; }
-    .hs-track { translate: calc(var(--step) * -1 * (var(--card) + var(--gap))) 0; }
+    translate: calc(50vw - var(--pad) - var(--card) / 2 - var(--pos) * (var(--card) + var(--gap))) 0;
+    will-change: translate;
   }
   .hs-card {
-    --past: clamp(0, calc(var(--step) - var(--i)), 1);
-    --future: clamp(0, calc(var(--i) - var(--step)), 1);
-    opacity: calc(1 - var(--past) * 0.45 - var(--future) * 0.5);
-    filter: blur(calc(var(--past) * 2.5px)) grayscale(calc(var(--past) * 0.6));
-    scale: calc(1 - var(--past) * 0.04 - var(--future) * 0.04);
-    transition: opacity 0.6s ease, filter 0.6s ease, scale 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+    --past: clamp(0, calc(var(--pos) - var(--i)), 1);
+    --future: clamp(0, calc(var(--i) - var(--pos)), 1);
+    opacity: calc(1 - var(--past) * 0.45 - var(--future) * 0.45);
+    filter: blur(calc(var(--past) * 2px)) grayscale(calc(var(--past) * 0.6));
+    scale: calc(1 - var(--past) * 0.05 - var(--future) * 0.05);
   }
-  .hs-card .hs-done { opacity: var(--past); transition: opacity 0.5s ease; }
+  .hs-card .hs-done { opacity: clamp(0, calc((var(--pos) - var(--i) - 0.4) * 2), 1); }
 }
 
 /* ------------------------------------------------------------------
@@ -762,14 +757,14 @@
 .top-blur {
   position: fixed;
   inset: 0 0 auto;
-  height: 6.5rem;
+  height: 7.5rem;
   z-index: 40;
   pointer-events: none;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  background: linear-gradient(to bottom, rgb(250 250 250 / 0.85), rgb(250 250 250 / 0));
-  mask-image: linear-gradient(to bottom, #000 45%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  background: linear-gradient(to bottom, rgb(250 250 250 / 0.9), rgb(250 250 250 / 0.35) 60%, rgb(250 250 250 / 0));
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
@@ -813,49 +808,17 @@
   40% { height: 2rem; }
 }
 
-/* Cartes animées des métiers (ServiceScene) : même langage que le bento « Pourquoi CJP ». */
-.svc-scene { margin-bottom: 1.5rem; width: 17rem; border-radius: 0.875rem; padding: 0.875rem; background: #fff; box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.04); }
-.finish-cycle { background: #d9cbb5; }
-.win-frame { background: #f4f4f5; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); }
-.mat-pill { transform: translateX(0); }
-.zone-check { background: #fff3ea; color: var(--color-orange-deep); }
+/* Entrée en fondu des blocs de page (page contact…), décalée par --d. */
 @media (prefers-reduced-motion: no-preference) {
-  .bar-grow { transform-origin: left; animation: bar-grow 6s cubic-bezier(0.25, 1, 0.5, 1) infinite both; }
-  .finish-cycle { animation: bar-grow 6s cubic-bezier(0.25, 1, 0.5, 1) 0.9s infinite both, finish-cycle 18s steps(1) infinite; }
-  .zone-row { animation: zone-row 6s ease infinite both; }
-  .zone-check { animation: zone-check 6s ease infinite both; }
-  .mat-pill { animation: mat-pill 7.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
-  .win-frame { animation: win-frame 7.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+  .enter { animation: fade-up 0.9s var(--ease-out-expo) calc(var(--d, 0) * 1s) backwards; }
 }
-@keyframes bar-grow {
-  0%, 8% { transform: scaleX(0); opacity: 1; }
-  25%, 88% { transform: scaleX(1); opacity: 1; }
-  100% { transform: scaleX(1); opacity: 0; }
-}
-@keyframes finish-cycle {
-  0% { background: #d9cbb5; }
-  33% { background: #b98d63; }
-  66% { background: #8f8f94; }
-}
-@keyframes zone-row {
-  0%, 5% { opacity: 0.35; }
-  15%, 88% { opacity: 1; }
-  100% { opacity: 0.35; }
-}
-@keyframes zone-check {
-  0%, 8% { background: #fff; color: transparent; }
-  16%, 88% { background: #fff3ea; color: var(--color-orange-deep); }
-  100% { background: #fff; color: transparent; }
-}
-@keyframes mat-pill {
-  0%, 26% { transform: translateX(0); }
-  33%, 59% { transform: translateX(100%); }
-  66%, 92% { transform: translateX(200%); }
-  100% { transform: translateX(0); }
-}
-@keyframes win-frame {
-  0%, 26% { background: #f4f4f5; }
-  33%, 59% { background: #9a6a43; }
-  66%, 92% { background: #3f3f46; }
-  100% { background: #f4f4f5; }
-}
+
+/* Carrousel de photos (PhotoCarousel) */
+.car-track { scrollbar-width: none; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-img { transition: scale 0.8s var(--ease-out-expo); }
+.car-card:hover .car-img { scale: 1.04; }
+.car-dragging .car-img { scale: 0.97; }
+.car-dragging { scroll-behavior: auto; }
+.car-cursor { transition: scale 0.2s ease; }
+.car-cursor-down { scale: 0.88; }

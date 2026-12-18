@@ -40,9 +40,9 @@ export function CompanyMap({ className }: { className?: string }) {
           container: el,
           style: STYLE_URL,
           center: [lng, lat],
-          zoom: reduce ? 14.6 : 11,
-          pitch: reduce ? 40 : 0,
-          bearing: reduce ? -18 : 0,
+          zoom: reduce ? 11.2 : 8.6,
+          pitch: reduce ? 25 : 0,
+          bearing: 0,
           attributionControl: { compact: true },
           cooperativeGestures: true,
           scrollZoom: false,
@@ -79,7 +79,8 @@ export function CompanyMap({ className }: { className?: string }) {
           }
           setState("ready");
           if (!reduce) {
-            map.flyTo({ center: [lng, lat], zoom: 14.6, pitch: 50, bearing: -18, duration: 3200, essential: false, offset: [0, el.clientWidth < 640 ? 70 : 60] });
+            // Vue d'ensemble : Denain et les communes voisines, nord en haut.
+            map.flyTo({ center: [lng, lat], zoom: el.clientWidth < 640 ? 10.4 : 11.2, pitch: 25, bearing: 0, duration: 2800, essential: false, offset: [0, el.clientWidth < 640 ? 70 : 40] });
           }
         });
         map.on("error", (e) => {

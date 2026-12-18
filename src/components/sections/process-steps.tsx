@@ -61,15 +61,14 @@ export function ProcessSteps({
   return (
     <ScrollProgress
       aria-labelledby="process-title"
-      steps={n}
       className="snap-section hs bg-paper text-anthracite"
-      style={{ "--n": n, "--step": 0 } as React.CSSProperties}
+      style={{ "--n": n } as React.CSSProperties}
     >
       <div className="hs-stage">
         <div className="container-site flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading id="process-title" eyebrow={eyebrow} title={title} />
           <p aria-hidden="true" className="hs-count hidden text-sm text-graphite lg:block">
-            Faites défiler pour passer à l&apos;étape suivante
+            Faites défiler pour avancer d&apos;étape en étape
           </p>
         </div>
 

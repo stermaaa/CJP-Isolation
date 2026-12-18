@@ -8,7 +8,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { services } from "@/data/services";
-import { ServiceScene } from "./service-scene";
 
 export function ServicesBento() {
   return (
@@ -64,7 +63,6 @@ export function ServicesBento() {
 
               {/* Panneau ouvert : largeur fixe, il apparaît en fondu sans se recomposer */}
               <div className="svc-body">
-                <ServiceScene slug={s.slug} />
                 <span className="eyebrow text-stone/60 tabular-nums">{s.index}</span>
                 <h3 className="svc-in mt-3 font-display text-4xl text-stone xl:text-5xl" style={{ "--i": 0 } as React.CSSProperties}>
                   <Link href={s.href} className="after:absolute after:inset-0 focus-visible:outline-none">
