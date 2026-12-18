@@ -57,22 +57,18 @@ export function HomeHero() {
                 de la façade aux fenêtres.
               </AuroraText>
             </h1>
-          </div>
-
-          {/* Mobile : appel à l'action dès le premier écran, sans animation au défilement. */}
-          <div className="xh-mcta container-site relative z-[1] mt-6 md:hidden">
-            <p className="mx-auto max-w-[30ch] text-center text-graphite">
-              Isolation intérieure, extérieure et menuiseries, à {company.address.city} et dans tout le Nord.
-            </p>
-            <div className="mt-5 flex items-center justify-center gap-2.5">
-              <ShimmerCta href={quoteHref}>Devis gratuit</ShimmerCta>
-              <a
-                href={company.phone.href}
-                aria-label={`Appeler le ${company.phone.display}`}
-                className="grid size-[3.25rem] shrink-0 place-items-center rounded-xl bg-white text-anthracite ring-1 ring-border shadow-sm active:scale-95"
-              >
-                <Phone className="size-5" aria-hidden="true" />
-              </a>
+            {/* Mobile : appel à l'action dès le premier écran. */}
+            <div className="xh-mcta mt-6 md:hidden">
+              <div className="flex items-center justify-center gap-2.5">
+                <ShimmerCta href={quoteHref}>Devis gratuit</ShimmerCta>
+                <a
+                  href={company.phone.href}
+                  aria-label={`Appeler le ${company.phone.display}`}
+                  className="grid size-[3.25rem] shrink-0 place-items-center rounded-xl bg-white text-anthracite ring-1 ring-border shadow-sm active:scale-95"
+                >
+                  <Phone className="size-5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
 

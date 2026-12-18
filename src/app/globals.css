@@ -233,17 +233,67 @@
   .xh-shade { background: linear-gradient(to top, rgb(24 24 27 / 0.85), rgb(24 24 27 / 0.15) 40%, transparent 60%) !important; }
   .snap-mark { display: none; }
 }
+/* Mobile, avec animations : « visite guidée » de la maison au défilement.
+   1. la photo est une carte sous le titre, maison entière ;
+   2. elle s'ouvre en plein écran pendant que le titre s'efface ;
+   3. le geste de défilement fait glisser la caméra le long de la façade :
+      toiture et murs, puis fenêtres (repères posés sur la photo) ;
+   4. la photo s'assombrit et le slogan + les boutons montent. */
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .xh { height: 360svh; }
+  .xh-stage { position: sticky; top: 0; display: block; height: 100svh; min-height: 0; padding: 0; }
+  .xh-bg { opacity: calc(1 - var(--p) * 4); }
+  .xh-title { position: absolute; inset: 0 0 auto; translate: 0 calc(var(--p) * -40svh); opacity: calc(1 - var(--p) * 14); }
   .xh-title > *, .xh-mcta { animation: fade-up 1s var(--ease-out-expo) backwards; }
   .xh-title > h1 { animation-delay: 0.1s; }
   .xh-mcta { animation-delay: 0.25s; }
-  .xh-media { animation: fade-up 1.1s var(--ease-out-expo) 0.35s backwards; }
-  .xh-img { animation: kenburns 18s ease-in-out infinite alternate; }
+  .xh[data-expanded] .xh-title { visibility: hidden; }
+
+  .xh-media {
+    /* q : ouverture en plein écran ; f : position de la caméra le long de la façade. */
+    --q: clamp(0, calc((var(--p) - 0.04) / 0.2), 1);
+    --e: calc(1 - var(--q));
+    --top: calc(var(--e) * (var(--t0, 60svh) + 1.25rem));
+    --fh: calc(100svh - var(--top) - var(--e) * 0.75rem);
+    --fw: calc(var(--fh) * 2400 / 1300);
+    --f: calc(0.5 - 0.12 * clamp(0, calc((var(--p) - 0.24) / 0.1), 1) + 0.44 * clamp(0, calc((var(--p) - 0.4) / 0.32), 1));
+    position: absolute;
+    inset: var(--top) calc(var(--e) * 0.75rem) calc(var(--e) * 0.75rem);
+    margin: 0;
+    aspect-ratio: auto;
+    border-radius: calc(var(--e) * 1.25rem);
+    container-type: normal;
+    animation: fade-up 1.1s var(--ease-out-expo) 0.35s backwards;
+  }
+  .xh-frame {
+    left: 0;
+    top: 0;
+    height: var(--fh);
+    width: var(--fw);
+    translate: calc(-1 * var(--f) * (var(--fw) - 100vw + var(--e) * 1.5rem)) 0;
+    will-change: translate;
+  }
+  .xh-spot { left: var(--x); top: var(--y); }
+  .xh-spot[data-side="left"] .xh-spot-label { left: auto; right: 1.1rem; }
+  .xh-spot[data-side="right"] .xh-spot-label { left: 1.1rem; right: auto; }
+  .xh-spot { opacity: clamp(0, calc((0.8 - var(--p)) * 8), 1); }
   .xh-spot > * { animation: fade-up 0.9s var(--ease-out-expo) backwards; }
   .xh-spot:nth-child(1) > * { animation-delay: 1s; }
   .xh-spot:nth-child(2) > * { animation-delay: 1.25s; }
   .xh-spot:nth-child(3) > * { animation-delay: 1.5s; }
   .xh-spot-dot::after { animation: pin-wave 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) 2s infinite; }
+  .xh-shade { opacity: calc(0.25 + clamp(0, calc((var(--p) - 0.72) / 0.12), 1) * 0.75); background: linear-gradient(to top, rgb(24 24 27 / 0.95), rgb(24 24 27 / 0.55) 50%, rgb(24 24 27 / 0.2)) !important; }
+  .xh-mslogan { display: none; }
+  .xh-hint { display: flex; bottom: 1rem; opacity: calc(1 - var(--p) * 8); }
+  .xh-content {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    padding: 1.5rem 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+    opacity: calc((var(--p) - 0.8) * 6);
+    translate: 0 calc(clamp(0, calc(0.95 - var(--p)), 1) * 6rem);
+  }
+  .xh:not([data-expanded]) .xh-content { visibility: hidden; }
 }
 @keyframes kenburns { from { scale: 1; } to { scale: 1.08; } }
 
