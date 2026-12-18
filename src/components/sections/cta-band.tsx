@@ -1,14 +1,16 @@
 import { FlickeringGrid } from "@/components/21st/flickering-grid";
-import { CtaLink } from "@/components/ui/cta-link";
+import { Phone } from "lucide-react";
+import { QuoteStarter } from "@/components/funnel/quote-starter";
 import { Accent } from "@/components/ui/section-heading";
-import { ShimmerCta } from "@/components/ui/shimmer-cta";
 import { company } from "@/data/company";
-import { quoteHref } from "@/data/navigation";
+import type { ProjectType } from "@/lib/contact-schema";
 
 /**
  * Appel à l'action final : panneau clair en dégradé pêche / bleu ciel, grille scintillante orange légère
  * (« Flickering Grid », Magic UI sur 21st.dev), toit du logo en filigrane et
- * bouton « Shimmer Button ».
+ * départ de demande en un geste (QuoteStarter) : type de travaux pré-choisi
+ * selon la page, appel en option secondaire (structure du « Call to action »
+ * de tommyjepsen sur 21st.dev : principal = devis, secondaire = appel).
  */
 export function CtaBand({
   title = (
@@ -17,10 +19,12 @@ export function CtaBand({
       <Accent>Le devis est gratuit.</Accent>
     </>
   ),
-  text = "Décrivez votre projet en quelques minutes : nous revenons vers vous pour en discuter et préparer un devis adapté.",
+  text = "Choisissez votre type de travaux : le formulaire s'ouvre déjà rempli. Nous revenons vers vous pour en discuter, puis nous préparons un devis adapté.",
+  project,
 }: {
   title?: React.ReactNode;
   text?: string;
+  project?: ProjectType;
 }) {
   return (
     <section aria-labelledby="cta-title" className="px-3 pb-3 sm:px-4 sm:pb-4">
@@ -42,16 +46,22 @@ export function CtaBand({
         >
           <path fill="currentColor" d="M0 332L575 2L830 148L830 0L961 0L961 224L1152 333L1152 458L575 127L0 458Z" />
         </svg>
-        <div className="relative max-w-4xl">
-          <h2 id="cta-title" className="reveal font-display text-h1">
-            {title}
-          </h2>
-          <p className="mt-8 max-w-xl text-lead text-graphite">{text}</p>
-          <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-            <ShimmerCta href={quoteHref}>Demander un devis gratuit</ShimmerCta>
-            <CtaLink href={company.phone.href} variant="outline" size="lg">
-              Appeler le {company.phone.display}
-            </CtaLink>
+        <div className="relative grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-6">
+            <h2 id="cta-title" className="reveal font-display text-h1">
+              {title}
+            </h2>
+            <p className="mt-8 max-w-xl text-lead text-graphite">{text}</p>
+          </div>
+          <div className="lg:col-span-6">
+            <QuoteStarter project={project} id="cta-project" />
+            <p className="mt-5 flex flex-wrap items-center gap-x-2 px-3 text-graphite">
+              Vous préférez en parler ?
+              <a href={company.phone.href} className="inline-flex items-center gap-1.5 font-semibold text-anthracite underline decoration-orange/50 underline-offset-4 hover:decoration-orange">
+                <Phone aria-hidden="true" className="size-4 text-orange-deep" />
+                {company.phone.display}
+              </a>
+            </p>
           </div>
         </div>
       </div>

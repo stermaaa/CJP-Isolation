@@ -5,7 +5,10 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { company } from "@/data/company";
 import { photos } from "@/data/photos";
+import { Suspense } from "react";
+import { DevisForm } from "@/components/funnel/devis-form";
 import { pageMetadata } from "@/lib/seo";
+import { QuotePath } from "@/components/funnel/quote-path";
 
 export const metadata = pageMetadata({
   title: "Demande de devis gratuit",
@@ -37,10 +40,10 @@ export default function DevisPage() {
       />
       <section aria-labelledby="demande" className="py-24 lg:py-32">
         <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
           <SectionHeading
             id="demande"
             eyebrow="Faire la demande"
-            className="lg:col-span-5"
             title={
               <>
                 Décrivez votre projet, <Accent>on s&apos;occupe du reste.</Accent>
@@ -48,8 +51,12 @@ export default function DevisPage() {
             }
             intro="Quelques informations suffisent : nous revenons vers vous pour en parler, puis nous préparons un devis détaillé, sans engagement."
           />
+          <QuotePath className="mt-10 rounded-2xl bg-sand/70 p-5 sm:grid-cols-2" />
+          </div>
           <div className="lg:col-span-7">
-            <ContactForm />
+            <Suspense fallback={<ContactForm />}>
+              <DevisForm />
+            </Suspense>
           </div>
         </div>
       </section>

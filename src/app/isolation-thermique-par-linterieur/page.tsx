@@ -222,7 +222,7 @@ export default function ItiPage() {
         }
       />
       <RelatedServices current="isolation-interieure" />
-      <CtaBand />
+      <CtaBand project={"Isolation par l'intérieur"} />
     </>
   );
 }

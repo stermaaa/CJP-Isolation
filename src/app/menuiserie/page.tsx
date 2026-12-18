@@ -228,7 +228,7 @@ export default function MenuiseriePage() {
         }
       />
       <RelatedServices current="menuiserie" />
-      <CtaBand />
+      <CtaBand project="Fenêtres, portes ou volets" />
     </>
   );
 }

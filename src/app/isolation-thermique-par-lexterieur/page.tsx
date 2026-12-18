@@ -223,7 +223,7 @@ export default function ItePage() {
         }
       />
       <RelatedServices current="isolation-exterieure" />
-      <CtaBand />
+      <CtaBand project={"Isolation par l'extérieur"} />
     </>
   );
 }

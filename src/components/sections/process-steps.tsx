@@ -6,6 +6,7 @@ import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { PhoneCall } from "lucide-react";
 import { company } from "@/data/company";
 import { photos, type Photo } from "@/data/photos";
+import { ShimmerCta } from "@/components/ui/shimmer-cta";
 import { StepsTimeline } from "./steps-timeline";
 
 /**
@@ -104,6 +105,21 @@ export function ProcessSteps({
 
           <div className="lg:col-span-6 lg:col-start-7">
             <StepsTimeline steps={processSteps} className="-mx-3 mt-8 lg:mt-0" />
+          </div>
+        </div>
+        {/* Passerelle vers la demande : l'étape 1, c'est maintenant. */}
+        <div className="mt-10 flex flex-col gap-5 rounded-2xl bg-ink p-6 text-stone sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:mt-12">
+          <div>
+            <p className="font-display text-2xl leading-tight sm:text-3xl">
+              Prêt pour l&apos;étape 1&nbsp;? <span className="text-stone/50">On commence quand vous voulez.</span>
+            </p>
+            <p className="mt-2 text-sm text-stone/65">Devis gratuit et sans engagement.</p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
+            <a href={company.phone.href} className="hidden items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-semibold text-stone ring-1 ring-white/20 transition-colors hover:bg-white/10 md:inline-flex">
+              <PhoneCall aria-hidden="true" className="size-4 text-orange" /> {company.phone.display}
+            </a>
+            <ShimmerCta href="#demande" tone="orange">Faire ma demande</ShimmerCta>
           </div>
         </div>
       </div>

@@ -6,6 +6,7 @@
 // Animated List (rapport détaillé), Ripple (entreprise du Nord), Word Rotate
 // (finitions). Les animations ne démarrent qu'à l'arrivée à l'écran.
 import { AppWindow, BrickWall, Check, FileText, Home, User } from "lucide-react";
+import Image from "next/image";
 import { forwardRef, useEffect, useRef, useState } from "react";
 import { AnimatedBeam } from "@/components/21st/animated-beam";
 import { AnimatedList } from "@/components/21st/animated-list";
@@ -113,18 +114,36 @@ function BeamScene({ play }: { play: boolean }) {
 }
 
 /** Devis : les lignes s'écrivent, puis le tampon « Prix fixe » tombe. */
+// Tarifs volontairement fictifs, signalés comme tels sur le document.
+const quoteRows = [
+  { label: "Dépose de l'existant", price: "120 €" },
+  { label: "Fenêtre PVC 2 vantaux", price: "640 €" },
+  { label: "Pose et finitions", price: "240 €" },
+];
+
 function QuoteScene() {
   return (
-    <div className="grid h-full min-h-44 place-items-center p-4 lg:min-h-0">
-      <div className="quote-doc relative w-44 rounded-xl bg-white p-3.5 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.35)] ring-1 ring-border">
-        <div className="flex items-center gap-2 text-[11px] font-bold text-anthracite">
-          <FileText className="size-4 text-orange-deep" strokeWidth={2} /> Devis
+    <div className="grid h-full min-h-44 place-items-center p-4 lg:min-h-0 lg:p-2 lg:pt-3">
+      <div className="quote-doc relative w-56 rounded-xl bg-white px-3.5 pt-2.5 pb-2 lg:origin-center lg:scale-[0.92] shadow-[0_18px_40px_-18px_rgb(0_0_0/0.35)] ring-1 ring-border">
+        <div className="flex items-center justify-between gap-2">
+          <span className="flex items-center gap-1.5 text-[11px] font-bold text-anthracite">
+            <FileText className="size-3.5 text-orange-deep" strokeWidth={2} /> Devis
+          </span>
+          <span className="rounded bg-sand px-1.5 py-px text-[9px] font-semibold tracking-wide text-graphite uppercase">Tarifs fictifs</span>
         </div>
-        {[90, 70, 55].map((w, i) => (
-          <span key={i} className="quote-line mt-2 block h-1.5 rounded bg-sand" style={{ width: `${w}%`, animationDelay: `${0.2 + i * 0.25}s` }} />
-        ))}
-        <span className="quote-line mt-3 block h-2 w-1/2 rounded bg-anthracite/80" style={{ animationDelay: "1.3s" }} />
-        <span className="quote-stamp absolute -right-5 bottom-2 rotate-[-8deg] rounded-md border-2 border-orange-deep bg-white px-2 py-0.5 text-[11px] font-extrabold tracking-wide text-orange-deep uppercase">
+        <ul className="mt-1.5 space-y-0.5">
+          {quoteRows.map((r, i) => (
+            <li key={r.label} className="quote-row flex justify-between gap-2 text-[10.5px] text-graphite" style={{ animationDelay: `${0.15 + i * 0.3}s` }}>
+              <span className="truncate">{r.label}</span>
+              <span className="font-semibold text-anthracite tabular-nums">{r.price}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="quote-row mt-1.5 flex items-baseline justify-between border-t border-dashed border-border pt-1.5" style={{ animationDelay: "1.1s" }}>
+          <span className="text-[10.5px] font-semibold text-anthracite">Total TTC</span>
+          <span className="font-display text-base text-anthracite tabular-nums">1 000 €</span>
+        </div>
+        <span className="quote-stamp absolute -top-1.5 -left-6 rotate-[-8deg] rounded-md border-2 border-orange-deep bg-white px-2 py-0.5 text-[11px] font-extrabold tracking-wide text-orange-deep uppercase">
           Prix fixe
         </span>
       </div>
@@ -199,6 +218,15 @@ function SwatchScene() {
 function RippleScene() {
   return (
     <div className="relative h-full min-h-44 lg:min-h-0 [--foreground:#f58135]">
+      {/* Fond : carte du Nord centrée sur Denain (rendu statique OpenFreeMap, données OpenStreetMap). */}
+      <Image
+        src="/images/map/nord-denain.jpg"
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 50vw, 80vw"
+        className="object-cover opacity-80 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]"
+      />
+      <span className="absolute top-2 right-3 text-[9px] text-mist">© OpenStreetMap</span>
       <Ripple mainCircleSize={70} numCircles={6} mainCircleOpacity={0.28} className="[mask-image:radial-gradient(circle,#000_30%,transparent_75%)]" />
       <div className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5">
         <span className="size-4 rounded-full bg-orange shadow-[0_0_0_4px_#fff,0_6px_16px_rgb(245_129_53/0.6)]" />
@@ -253,7 +281,6 @@ export function WhyBento() {
         className="lg:col-span-2"
         title="Une entreprise du Nord"
         text={`Installés à ${company.address.city}, nous intervenons dans tout le département du Nord (59).`}
-        visualClassName="bg-[radial-gradient(circle,rgb(0_0_0/0.07)_1px,transparent_1px)] [background-size:16px_16px]"
       >
         <RippleScene />
       </Card>

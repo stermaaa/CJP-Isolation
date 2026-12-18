@@ -13,6 +13,7 @@ import { company } from "@/data/company";
 import { getPost, posts } from "@/data/blog";
 import { quoteHref } from "@/data/navigation";
 import { services } from "@/data/services";
+import type { ProjectType } from "@/lib/contact-schema";
 import { JsonLd, pageMetadata, siteUrl } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -34,6 +35,16 @@ const anchor = (s: string) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
+
+/** Type de travaux pré-choisi dans la demande de devis, selon la rubrique. */
+const projectFor = (category: string): ProjectType | undefined =>
+  category === "Menuiserie"
+    ? "Fenêtres, portes ou volets"
+    : category === "Isolation extérieure"
+      ? "Isolation par l'extérieur"
+      : category === "Isolation intérieure"
+        ? "Isolation par l'intérieur"
+        : undefined;
 
 /** Métier lié à la rubrique de l'article, pour l'encart de la colonne. */
 const serviceFor = (category: string) =>
@@ -220,7 +231,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         </section>
       ) : null}
-      <CtaBand />
+      <CtaBand project={projectFor(post.category)} />
     </>
   );
 }
