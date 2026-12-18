@@ -21,3 +21,18 @@ seules les couleurs et les textes sont adaptés à l'endroit où ils sont utilis
 
 Sources brutes : `raw.githubusercontent.com/magicuidesign/magicui/main/apps/www/public/r/<nom>.json`
 et `raw.githubusercontent.com/kokonut-labs/kokonutui/main/public/r/background-paths.json`.
+
+## Structures reprises (code réécrit pour le site)
+
+Le quota de code 21st.dev étant épuisé, ces composants ont été réécrits en
+reprenant la structure et le comportement des originaux, avec les couleurs,
+polices et tokens du site.
+
+| Fichier du site | Inspiré de | Page 21st.dev |
+|---|---|---|
+| metier/feature-showcase.tsx | Feature List Showcase | https://21st.dev/@felipemenezes098/components/feature-01 |
+| metier/blocks.tsx (`NumberedRows`) | Services List | https://21st.dev/@balick/components/services-01 |
+| metier/blocks.tsx (`AlternatingRows`) | AI Feature Showcase | https://21st.dev/@shadcnspace/components/feature-24 |
+| blog/blog-explorer.tsx (filtres, recherche, cartes) | Blog Listing Page | https://21st.dev/@clevision/components/shadcn-studio-blog-component-15 |
+| blog/blog-explorer.tsx (article vedette + liste) | Split Image Blog List | https://21st.dev/@ziegfiroyt/components/blog25 |
+| app/blog/[slug]/page.tsx (colonne latérale) | Article With Author Sidebar | https://21st.dev/@olewandowski1/components/article-5 |

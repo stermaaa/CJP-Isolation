@@ -226,4 +226,134 @@ export const photos = {
     alt: "Pièce en chantier, murs et plafond couverts d'isolant projeté autour des fenêtres",
     position: "50% 55%",
   },
+  panneauxIsolants: {
+    src: "/images/photos/panneaux-isolants-chantier.jpg",
+    alt: "Artisans manipulant des panneaux isolants rigides sur un chantier",
+    position: "50% 50%",
+  },
+  facadeFilets: {
+    src: "/images/photos/facade-echafaudage-filets.jpg",
+    alt: "Façade en rénovation derrière un échafaudage équipé de filets de protection",
+    position: "50% 45%",
+  },
+  enduitTexture: {
+    src: "/images/photos/enduit-facade-texture.jpg",
+    alt: "Gros plan d'un enduit de façade à finition grattée",
+    position: "50% 50%",
+  },
+  lissageMur: {
+    src: "/images/photos/lissage-mur-interieur.jpg",
+    alt: "Artisan lissant un mur intérieur fraîchement enduit",
+    position: "50% 35%",
+  },
+  platreNeuf: {
+    src: "/images/photos/enduit-platre-neuf.jpg",
+    alt: "Pièce en chantier aux murs fraîchement enduits, éclairée par un projecteur",
+    position: "50% 45%",
+  },
+  ossatureMetallique: {
+    src: "/images/photos/ossature-metallique-placo.jpg",
+    alt: "Ossature métallique montée dans une pièce, plaques de plâtre prêtes à poser",
+    position: "50% 50%",
+  },
+  railsDoublage: {
+    src: "/images/photos/rails-metalliques-doublage.jpg",
+    alt: "Rails et montants métalliques d'un doublage en cours de montage",
+    position: "50% 50%",
+  },
+  doublageFenetre: {
+    src: "/images/photos/doublage-isolant-fenetre.jpg",
+    alt: "Mur en cours de doublage autour d'une fenêtre, isolant posé en partie basse",
+    position: "50% 55%",
+  },
+  comblesPareVapeur: {
+    src: "/images/photos/combles-pare-vapeur.jpg",
+    alt: "Combles isolés sous les rampants, membrane pare-vapeur posée sur les chevrons",
+    position: "50% 45%",
+  },
+  comblesFenetreToit: {
+    src: "/images/photos/combles-fenetre-toit.jpg",
+    alt: "Combles isolés avec fenêtre de toit, membrane réfléchissante posée",
+    position: "50% 40%",
+  },
+  laineChevrons: {
+    src: "/images/photos/laine-entre-chevrons.jpg",
+    alt: "Laine de verre posée entre les chevrons d'une toiture",
+    position: "50% 50%",
+  },
+  comblesAmenages: {
+    src: "/images/photos/combles-amenages.jpg",
+    alt: "Combles aménagés terminés : rampants isolés, murs clairs et parquet",
+    position: "50% 55%",
+  },
+  fenetreEnPose: {
+    src: "/images/photos/fenetre-en-pose.jpg",
+    alt: "Fenêtre neuve en cours de pose, protections encore en place, échafaudage à l'extérieur",
+    position: "50% 50%",
+  },
+  fenetreDepose: {
+    src: "/images/photos/fenetre-depose.jpg",
+    alt: "Ancienne fenêtre en bois déposée lors d'un remplacement",
+    position: "50% 50%",
+  },
+  fenetreJoint: {
+    src: "/images/photos/fenetre-joint-mastic.jpg",
+    alt: "Artisan réalisant le joint d'étanchéité autour d'un cadre de fenêtre",
+    position: "50% 35%",
+  },
+  fenetreBrique: {
+    src: "/images/photos/fenetre-blanche-brique.jpg",
+    alt: "Fenêtre blanche à petits bois sur une façade en brique, intérieur éclairé",
+    position: "50% 50%",
+  },
+  fenetreOscillo: {
+    src: "/images/photos/fenetre-oscillo-battante.jpg",
+    alt: "Fenêtre à double vitrage ouverte en oscillo-battant, poignée dorée",
+    position: "50% 50%",
+  },
+  fenetreDoubleBattant: {
+    src: "/images/photos/fenetre-double-battant.jpg",
+    alt: "Fenêtre blanche à deux vantaux vue de l'intérieur, lumière d'automne",
+    position: "50% 50%",
+  },
+  voletsBattants: {
+    src: "/images/photos/volets-battants-bois.jpg",
+    alt: "Fenêtre encadrée de volets battants en bois peint",
+    position: "50% 45%",
+  },
+  voletsRoulants: {
+    src: "/images/photos/volets-roulants.jpg",
+    alt: "Trois volets roulants blancs fermés sur une façade",
+    position: "50% 50%",
+  },
+  porteGarage: {
+    src: "/images/photos/porte-garage-sectionnelle.jpg",
+    alt: "Porte de garage sectionnelle grise sur un mur en brique",
+    position: "50% 50%",
+  },
+  porteBois: {
+    src: "/images/photos/porte-entree-bois.jpg",
+    alt: "Porte d'entrée en bois massif à panneaux",
+    position: "50% 50%",
+  },
+  thermostat: {
+    src: "/images/photos/thermostat.jpg",
+    alt: "Main réglant un thermostat d'ambiance mural",
+    position: "50% 45%",
+  },
+  radiateurFenetre: {
+    src: "/images/photos/radiateur-fenetre.jpg",
+    alt: "Radiateur en fonte sous une fenêtre en bois ancienne",
+    position: "50% 50%",
+  },
+  mesureChantier: {
+    src: "/images/photos/mesure-chantier.jpg",
+    alt: "Artisan prenant une mesure au mètre ruban sur un panneau",
+    position: "50% 50%",
+  },
+  plansRenovation: {
+    src: "/images/photos/plans-renovation.jpg",
+    alt: "Plans de rénovation étalés sur une table",
+    position: "50% 50%",
+  },
 } satisfies Record<string, Photo>;
