@@ -1,13 +1,9 @@
-// « Votre projet, étape par étape » : section épinglée qui avance d'une étape
-// à chaque cran de défilement. Une frise numérotée en haut montre où l'on en
-// est ; l'étape en cours est nette et mise en avant, les autres sont voilées
-// (les passées portent une coche), avec un temps d'arrêt sur chaque étape.
-// Sans animation (réduction demandée) : simple rangée défilable au doigt.
-import { ArrowRight, Check } from "lucide-react";
+// « Votre projet, étape par étape » : frise verticale animée (StepsTimeline).
+// Sur grand écran, le titre et une photo restent épinglés à gauche ; la photo,
+// le compteur et la barre suivent l'étape en cours, en fondu.
 import Image from "next/image";
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { photos, type Photo } from "@/data/photos";
-import { ScrollProgress } from "./scroll-progress";
 import { StepsTimeline } from "./steps-timeline";
 
 /**
@@ -60,71 +56,42 @@ export function ProcessSteps({
 }) {
   const n = processSteps.length;
   return (
-    <ScrollProgress
-      aria-labelledby="process-title"
-      className="snap-section hs bg-paper text-anthracite"
-      steps={processSteps.length}
-      style={{ "--n": n } as React.CSSProperties}
-    >
-      <div className="hs-stage">
-        <div className="container-site flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading id="process-title" eyebrow={eyebrow} title={title} />
-          <p aria-hidden="true" className="hs-count hidden text-sm text-graphite lg:block">
-            Faites défiler pour avancer d&apos;étape en étape
-          </p>
+    <section aria-labelledby="process-title" data-steps-root data-active="0" className="snap-section bg-paper py-16 text-anthracite sm:py-20 lg:py-28">
+      <div className="container-site lg:grid lg:grid-cols-12 lg:gap-12">
+        {/* Grand écran : titre et photo épinglés à gauche, la photo suit l'étape en cours. */}
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-28">
+            <SectionHeading id="process-title" eyebrow={eyebrow} title={title} />
+            <div aria-hidden="true" className="st-media relative mt-10 hidden aspect-[16/11] overflow-hidden rounded-3xl bg-sand shadow-[0_40px_80px_-50px_rgb(0_0_0/0.45)] lg:block">
+              {processSteps.map((s) => (
+                <div key={s.title} className="st-photo absolute inset-0">
+                  <Image src={s.image.src} alt="" fill sizes="40vw" className="object-cover" style={{ objectPosition: s.image.position }} />
+                </div>
+              ))}
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
+              <span className="absolute top-4 left-4 rounded-lg bg-ink/55 px-3 py-1 text-xs text-stone/85">Photo d&apos;illustration</span>
+              <div className="absolute inset-x-6 bottom-5">
+                <div className="relative h-7">
+                  {processSteps.map((s, i) => (
+                    <p key={s.title} className="st-cap absolute inset-0 font-display text-xl text-white">
+                      <span className="text-orange tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="text-white/50"> / {String(n).padStart(2, "0")}</span>
+                      <span className="ml-3">{s.short}</span>
+                    </p>
+                  ))}
+                </div>
+                <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/20">
+                  <div className="st-bar h-full origin-left rounded-full bg-orange" />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Frise : un repère par étape, la ligne se remplit au fil des étapes. */}
-        <ol aria-hidden="true" className="hs-stepper container-site mt-8">
-          {processSteps.map((s, i) => (
-            <li key={s.title} className="hs-node" style={{ "--i": i } as React.CSSProperties}>
-              <span className="hs-dot">
-                <span className="hs-num">{i + 1}</span>
-                <Check className="hs-tick size-3.5" strokeWidth={3} />
-              </span>
-              <span className="hs-node-label">{s.short}</span>
-            </li>
-          ))}
-        </ol>
-
-        <StepsTimeline steps={processSteps} className="container-site mt-8 md:hidden" />
-
-        <ol className="hs-track mt-8">
-          {processSteps.map((s, i) => (
-            <li key={s.title} className="hs-card group" style={{ "--i": i } as React.CSSProperties}>
-              <figure data-unveil className="relative overflow-hidden rounded-2xl bg-sand">
-                <div className="hs-photo relative">
-                  <Image
-                    src={s.image.src}
-                    alt={s.image.alt}
-                    fill
-                    sizes="(min-width: 640px) 30rem, 80vw"
-                    className="object-cover"
-                    style={{ objectPosition: s.image.position }}
-                  />
-                </div>
-                <figcaption className="absolute top-4 left-4 rounded-lg bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md">
-                  Photo d&apos;illustration
-                </figcaption>
-                <span aria-hidden="true" className="hs-done absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-semibold text-anthracite shadow-sm">
-                  <Check className="size-3.5 text-orange-deep" strokeWidth={2.8} /> Fait
-                </span>
-              </figure>
-              <p className="mt-5 text-sm font-semibold text-orange-deep tabular-nums">
-                Étape {i + 1}
-                <span className="font-normal text-mist"> / {n}</span>
-              </p>
-              <h3 className="mt-1 font-display text-title">{s.title}</h3>
-              <p className="mt-2 max-w-sm leading-relaxed text-graphite">{s.text}</p>
-              {i > 0 ? (
-                <span aria-hidden="true" className="hs-arrow">
-                  <ArrowRight className="size-4" />
-                </span>
-              ) : null}
-            </li>
-          ))}
-        </ol>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <StepsTimeline steps={processSteps} className="-mx-3 mt-8 lg:mt-0" />
+        </div>
       </div>
-    </ScrollProgress>
+    </section>
   );
 }

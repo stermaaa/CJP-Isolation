@@ -558,10 +558,10 @@
 }
 
 /* StepsTimeline (mobile) */
-.tl { display: grid; gap: 0.875rem; padding-left: 0; overflow-x: clip; overflow-y: visible; }
+.tl { display: grid; gap: 0.875rem; padding-inline: 0.75rem; overflow-x: clip; overflow-y: visible; }
 .tl-track, .tl-fill {
   position: absolute;
-  left: calc(clamp(1.25rem, 4vw, 3.5rem) + 1.25rem - 1px);
+  left: calc(0.75rem + 1.25rem - 1px);
   top: 1.25rem;
   bottom: 1.25rem;
   width: 2px;
@@ -570,6 +570,24 @@
 }
 .tl-fill { background: linear-gradient(var(--color-orange), #f7a76a); transform-origin: top; scale: 1 var(--fill, 0); }
 .tl-item { list-style: none; }
+@media (min-width: 1024px) {
+  .tl { gap: 1.25rem; padding-block: 1rem; }
+  .tl-track, .tl-fill { left: calc(0.75rem + 1.5rem - 1px); }
+  .tl-dot { width: 3rem; height: 3rem; border-radius: 1rem; top: 1.25rem; }
+  /* Rythme : chaque étape occupe une bonne partie de l'écran pour que la photo ait le temps de changer. */
+  .tl-item { min-height: 30svh; }
+}
+/* Photo épinglée (grand écran) : fondu vers la photo de l'étape en cours. */
+.st-photo, .st-cap { opacity: 0; transition: opacity 0.7s ease, scale 1.2s var(--ease-out-expo), translate 0.6s var(--ease-out-expo); }
+.st-photo { scale: 1.06; }
+.st-cap { translate: 0 0.5rem; }
+.st-bar { scale: calc((var(--a, 0) + 1) / 5) 1; transition: scale 0.7s var(--ease-out-expo); }
+[data-steps-root][data-active="0"] { --a: 0; } [data-steps-root][data-active="1"] { --a: 1; } [data-steps-root][data-active="2"] { --a: 2; }
+[data-steps-root][data-active="3"] { --a: 3; } [data-steps-root][data-active="4"] { --a: 4; }
+[data-active="0"] .st-photo:nth-child(1), [data-active="1"] .st-photo:nth-child(2), [data-active="2"] .st-photo:nth-child(3),
+[data-active="3"] .st-photo:nth-child(4), [data-active="4"] .st-photo:nth-child(5),
+[data-active="0"] .st-cap:nth-child(1), [data-active="1"] .st-cap:nth-child(2), [data-active="2"] .st-cap:nth-child(3),
+[data-active="3"] .st-cap:nth-child(4), [data-active="4"] .st-cap:nth-child(5) { opacity: 1; scale: 1; translate: 0 0; }
 .tl-dot {
   position: absolute;
   left: 0;

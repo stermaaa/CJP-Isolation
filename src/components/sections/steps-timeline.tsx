@@ -19,6 +19,8 @@ export function StepsTimeline({ steps, className }: { steps: { title: string; te
     const list = ref.current;
     if (!list) return;
     const items = Array.from(list.querySelectorAll<HTMLElement>("[data-step]"));
+    // Section parente : reçoit l'index de l'étape en cours (photo, compteur…).
+    const root = list.closest<HTMLElement>("[data-steps-root]");
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -27,11 +29,14 @@ export function StepsTimeline({ steps, className }: { steps: { title: string; te
       // La ligne se remplit jusqu'au repère placé aux 60 % de l'écran.
       const fill = Math.min(1, Math.max(0, (vh * 0.6 - box.top) / box.height));
       list.style.setProperty("--fill", fill.toFixed(3));
-      for (const it of items) {
+      let current = 0;
+      items.forEach((it, i) => {
         const r = it.getBoundingClientRect();
         const state = r.top < vh * 0.4 ? "done" : r.top < vh * 0.82 ? "active" : "next";
         if (it.dataset.state !== state) it.dataset.state = state;
-      }
+        if (r.top < vh * 0.6) current = i;
+      });
+      if (root && root.dataset.active !== String(current)) root.dataset.active = String(current);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -53,20 +58,20 @@ export function StepsTimeline({ steps, className }: { steps: { title: string; te
       {steps.map((s, i) => {
         const Icon = icons[i % icons.length];
         return (
-          <li key={s.title} data-step data-state="next" className="tl-item relative pl-16">
+          <li key={s.title} data-step data-state="next" className="tl-item relative pl-16 lg:pl-20">
             <span aria-hidden="true" className="tl-dot">
               <Icon className="tl-icon size-[18px]" strokeWidth={2} />
               <Check className="tl-check size-[18px]" strokeWidth={2.6} />
             </span>
-            <div className="tl-card rounded-2xl bg-white p-4 ring-1 ring-border">
+            <div className="tl-card rounded-2xl bg-white p-4 ring-1 ring-border lg:p-6">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-xs font-semibold text-orange-deep tabular-nums">Étape {i + 1}</span>
                 <span className="tl-badge inline-flex items-center gap-1 rounded-md bg-[#fff1e6] px-2 py-0.5 text-[11px] font-semibold text-orange-deep">
                   <Check className="size-3" strokeWidth={3} aria-hidden="true" /> Terminé
                 </span>
               </div>
-              <h3 className="mt-1 font-display text-lg leading-tight text-anthracite">{s.title}</h3>
-              <p className="mt-1.5 text-sm leading-snug text-graphite">{s.text}</p>
+              <h3 className="mt-1 font-display text-lg leading-tight text-anthracite lg:text-2xl">{s.title}</h3>
+              <p className="mt-1.5 text-sm leading-snug text-graphite lg:mt-2 lg:text-base lg:leading-relaxed">{s.text}</p>
             </div>
           </li>
         );
