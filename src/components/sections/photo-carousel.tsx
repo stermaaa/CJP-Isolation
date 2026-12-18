@@ -2,7 +2,7 @@
 
 // Carrousel de photos à faire glisser : à la souris (cliquer-glisser, avec
 // élan), au doigt (défilement natif) ou avec les flèches et le clavier.
-// Une pastille « Glisser » suit la souris au survol. Aucune animation liée
+// Curseur « main » natif, discret. Aucune animation liée
 // au défilement de la page. Toutes les images sont des photos d'illustration.
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
@@ -25,7 +25,6 @@ export function PhotoCarousel({
   images: Photo[];
 }) {
   const track = useRef<HTMLUListElement>(null);
-  const cursor = useRef<HTMLSpanElement>(null);
   const drag = useRef({ down: false, x: 0, left: 0, moved: 0, v: 0, t: 0, raf: 0 });
   const [progress, setProgress] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -60,8 +59,6 @@ export function PhotoCarousel({
     setDragging(true);
   };
   const onPointerMove = (e: React.PointerEvent) => {
-    const c = cursor.current;
-    if (c) c.style.translate = `${e.clientX}px ${e.clientY}px`;
     const d = drag.current;
     const el = track.current;
     if (!d.down || !el) return;
@@ -106,6 +103,7 @@ export function PhotoCarousel({
           </p>
         </div>
         <div className="flex items-center gap-2">
+          <span aria-hidden="true" className="mr-2 hidden text-sm text-mist lg:inline">Faites glisser les photos</span>
           <button type="button" onClick={() => step(-1)} aria-label="Photos précédentes" className="grid size-11 place-items-center rounded-xl bg-white text-anthracite ring-1 ring-border transition hover:bg-anthracite hover:text-white disabled:opacity-40" disabled={progress <= 0.001}>
             <ArrowLeft className="size-4" aria-hidden="true" />
           </button>
@@ -115,7 +113,7 @@ export function PhotoCarousel({
         </div>
       </div>
 
-      <div className="group/car relative mt-10 lg:mt-12">
+      <div className="relative mt-10 lg:mt-12">
         <ul
           ref={track}
           tabIndex={0}
@@ -132,14 +130,14 @@ export function PhotoCarousel({
             if (e.key === "ArrowLeft") step(-1);
           }}
           className={cn(
-            "car-track flex snap-x snap-mandatory gap-4 overflow-x-auto px-[max(1.25rem,calc((100vw-90rem)/2+clamp(1.25rem,4vw,3.5rem)))] scroll-px-[max(1.25rem,calc((100vw-90rem)/2+clamp(1.25rem,4vw,3.5rem)))] pb-2 outline-none select-none lg:cursor-none",
-            dragging && "car-dragging",
+            "car-track flex snap-x snap-mandatory gap-4 overflow-x-auto px-[max(1.25rem,calc((100vw-90rem)/2+clamp(1.25rem,4vw,3.5rem)))] scroll-px-[max(1.25rem,calc((100vw-90rem)/2+clamp(1.25rem,4vw,3.5rem)))] pb-2 outline-none select-none lg:cursor-grab",
+            dragging && "car-dragging lg:cursor-grabbing",
           )}
         >
           {images.map((img, i) => (
             <li key={img.src} className={cn("car-card shrink-0 snap-start", i % 3 === 0 ? "w-[78vw] sm:w-[26rem]" : "w-[64vw] sm:w-[20rem]")}>
               <figure>
-                <div className="relative h-[min(26rem,46svh)] overflow-hidden rounded-2xl bg-concrete">
+                <div className="relative h-[min(24rem,40svh)] overflow-hidden rounded-2xl bg-concrete">
                   <Image
                     src={img.src}
                     alt={img.alt}
@@ -155,17 +153,6 @@ export function PhotoCarousel({
             </li>
           ))}
         </ul>
-        {/* Pastille qui suit la souris (décorative) */}
-        <span
-          ref={cursor}
-          aria-hidden="true"
-          className={cn(
-            "car-cursor pointer-events-none fixed top-0 left-0 z-50 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-xl bg-anthracite px-3.5 py-2 text-sm font-semibold text-white shadow-lg lg:group-hover/car:flex",
-            dragging && "car-cursor-down",
-          )}
-        >
-          <ArrowLeft className="size-3.5 text-orange" /> Glisser <ArrowRight className="size-3.5 text-orange" />
-        </span>
       </div>
 
       <div className="container-site mt-8">

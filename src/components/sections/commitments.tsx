@@ -16,7 +16,7 @@ import { WhyBento } from "./why-bento";
  */
 export function Commitments() {
   return (
-    <section aria-labelledby="why-title" className="snap-section relative isolate flex min-h-svh flex-col justify-center overflow-hidden py-20 lg:pt-24 lg:pb-10">
+    <section aria-labelledby="why-title" className="snap-section relative isolate flex min-h-svh flex-col justify-center overflow-hidden py-20 lg:pt-28 lg:pb-10">
       <DotPattern
         aria-hidden="true"
         width={22}
@@ -32,7 +32,7 @@ export function Commitments() {
             className="lg:col-span-7"
             title={
               <>
-                Pour un meilleur DPE, <Accent>une seule solution.</Accent>
+                Un chantier simple, <Accent>du devis à la finition.</Accent>
               </>
             }
           />

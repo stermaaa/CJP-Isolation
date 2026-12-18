@@ -1,7 +1,7 @@
 // « Votre projet, étape par étape » : section épinglée qui avance d'une étape
 // à chaque cran de défilement. Une frise numérotée en haut montre où l'on en
-// est ; l'étape en cours est nette, les étapes passées s'estompent (floutées,
-// cochées), la suivante attend à droite derrière une flèche.
+// est ; l'étape en cours est nette et mise en avant, les autres sont voilées
+// (les passées portent une coche), avec un temps d'arrêt sur chaque étape.
 // Sans animation (réduction demandée) : simple rangée défilable au doigt.
 import { ArrowRight, Check } from "lucide-react";
 import Image from "next/image";
@@ -62,6 +62,7 @@ export function ProcessSteps({
     <ScrollProgress
       aria-labelledby="process-title"
       className="snap-section hs bg-paper text-anthracite"
+      steps={processSteps.length}
       style={{ "--n": n } as React.CSSProperties}
     >
       <div className="hs-stage">
@@ -73,7 +74,7 @@ export function ProcessSteps({
         </div>
 
         {/* Frise : un repère par étape, la ligne se remplit au fil des étapes. */}
-        <ol aria-hidden="true" className="hs-stepper container-site mt-8 lg:mt-10">
+        <ol aria-hidden="true" className="hs-stepper container-site mt-8">
           {processSteps.map((s, i) => (
             <li key={s.title} className="hs-node" style={{ "--i": i } as React.CSSProperties}>
               <span className="hs-dot">
@@ -85,7 +86,7 @@ export function ProcessSteps({
           ))}
         </ol>
 
-        <ol className="hs-track mt-8 lg:mt-10">
+        <ol className="hs-track mt-8">
           {processSteps.map((s, i) => (
             <li key={s.title} className="hs-card group" style={{ "--i": i } as React.CSSProperties}>
               <figure data-unveil className="relative overflow-hidden rounded-2xl bg-sand">
@@ -102,10 +103,8 @@ export function ProcessSteps({
                 <figcaption className="absolute top-4 left-4 rounded-lg bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md">
                   Photo d&apos;illustration
                 </figcaption>
-                <span aria-hidden="true" className="hs-done absolute inset-0 grid place-items-center bg-white/35">
-                  <span className="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-anthracite shadow-sm ring-1 ring-black/[0.06]">
-                    <Check className="size-4 text-orange-deep" strokeWidth={2.6} /> Étape passée
-                  </span>
+                <span aria-hidden="true" className="hs-done absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-semibold text-anthracite shadow-sm">
+                  <Check className="size-3.5 text-orange-deep" strokeWidth={2.8} /> Fait
                 </span>
               </figure>
               <p className="mt-5 text-sm font-semibold text-orange-deep tabular-nums">

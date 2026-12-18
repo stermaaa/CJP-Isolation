@@ -85,7 +85,7 @@ export function HomeHero() {
                 ))}
               </ul>
             </div>
-            <div aria-hidden="true" className="xh-shade absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/45 to-ink/10" />
+            <div aria-hidden="true" className="xh-shade absolute inset-0 bg-[linear-gradient(to_top,rgb(24_24_27/0.92),rgb(24_24_27/0.4)_55%,rgb(24_24_27/0.1)),linear-gradient(to_right,rgb(24_24_27/0.55),transparent_65%)]" />
             <figcaption className="xh-cap absolute top-4 left-4 rounded-lg bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md">
               Photo d&apos;illustration
             </figcaption>
@@ -99,7 +99,7 @@ export function HomeHero() {
           <div className="xh-content">
             <div className="max-w-3xl">
               <p className="font-display text-title text-balance text-stone sm:text-h2">
-                Pour un meilleur DPE, <span className="text-stone/60">une seule solution&nbsp;: CJP Isolation.</span>
+                Pour un meilleur DPE, <span className="text-stone/75">une seule solution&nbsp;: CJP Isolation.</span>
               </p>
               <p className="mt-4 max-w-2xl text-stone/80 sm:text-lead">
                 Isolation par l&apos;intérieur, par l&apos;extérieur, fenêtres, portes et volets : des solutions sur

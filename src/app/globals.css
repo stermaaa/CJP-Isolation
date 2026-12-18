@@ -327,7 +327,7 @@
 .svc-body { padding: 1.75rem; }
 
 @media (min-width: 1024px) and (hover: hover) {
-  .svc-row { display: flex; height: min(36rem, calc(100svh - 21rem)); min-height: 24rem; gap: 0.75rem; }
+  .svc-row { display: flex; height: min(36rem, calc(100svh - 23.5rem)); min-height: 24rem; gap: 0.75rem; }
   .svc {
     flex: 1 1 0;
     min-width: 0;
@@ -409,13 +409,13 @@
   scrollbar-width: none;
 }
 .hs-card { position: relative; flex: 0 0 var(--card); scroll-snap-align: center; }
-.hs-photo { height: min(20rem, 32svh); }
+.hs-photo { height: min(19rem, 30svh); }
 .hs-done { opacity: 0; }
 
 /* Flèche entre deux étapes : portée par la carte suivante, dans l'intervalle à sa gauche. */
 .hs-arrow {
   position: absolute;
-  top: calc(min(20rem, 32svh) / 2 - 1.125rem);
+  top: calc(min(19rem, 30svh) / 2 - 1.125rem);
   left: calc(var(--gap) / -2 - 1.125rem);
   display: grid;
   place-items: center;
@@ -450,7 +450,7 @@
   .hs-stepper::after {
     background: var(--color-orange);
     transform-origin: left;
-    scale: var(--p, 0) 1;
+    scale: calc(var(--pos, 0) / (var(--n) - 1)) 1;
   }
 }
 .hs-node {
@@ -490,7 +490,7 @@
   /* Défilement continu : --pos va de 0 (étape 1) à n-1 (dernière étape) et
      suit exactement la molette, sans transition ni à-coup. L'étape en cours
      est toujours au centre ; les autres s'estompent avec la distance. */
-  .hs { height: calc(var(--n) * 85svh); --pos: calc(var(--p, 0) * (var(--n) - 1)); }
+  .hs { height: calc(var(--n) * 90svh); }
   .hs-stage {
     position: sticky;
     top: 0;
@@ -498,8 +498,8 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding-block: 5.5rem 2rem;
+    justify-content: safe center;
+    padding-block: 6.5rem 1.5rem;
   }
   .hs-track {
     overflow: visible;
@@ -510,11 +510,21 @@
   .hs-card {
     --past: clamp(0, calc(var(--pos) - var(--i)), 1);
     --future: clamp(0, calc(var(--i) - var(--pos)), 1);
-    opacity: calc(1 - var(--past) * 0.45 - var(--future) * 0.45);
-    filter: blur(calc(var(--past) * 2px)) grayscale(calc(var(--past) * 0.6));
-    scale: calc(1 - var(--past) * 0.05 - var(--future) * 0.05);
+    /* Étapes voisines : voile sombre sur la photo, texte estompé, sans flou. */
+    scale: calc(1 - var(--past) * 0.06 - var(--future) * 0.06);
   }
-  .hs-card .hs-done { opacity: clamp(0, calc((var(--pos) - var(--i) - 0.4) * 2), 1); }
+  .hs-card > :not(figure) { opacity: calc(1 - var(--past) * 0.6 - var(--future) * 0.6); }
+  .hs-card figure { box-shadow: 0 30px 60px -35px rgb(0 0 0 / calc(0.45 * (1 - var(--past) - var(--future)))); }
+  .hs-card figure::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgb(24 24 27 / calc((var(--past) + var(--future)) * 0.5));
+    backdrop-filter: grayscale(calc(var(--past) * 0.7));
+  }
+  .hs-card .hs-done { z-index: 1; opacity: clamp(0, calc((var(--pos) - var(--i) - 0.4) * 2), 1); }
+  .hs-arrow { z-index: 2; }
 }
 
 /* ------------------------------------------------------------------
@@ -820,5 +830,3 @@
 .car-card:hover .car-img { scale: 1.04; }
 .car-dragging .car-img { scale: 0.97; }
 .car-dragging { scroll-behavior: auto; }
-.car-cursor { transition: scale 0.2s ease; }
-.car-cursor-down { scale: 0.88; }

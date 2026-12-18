@@ -17,7 +17,11 @@ export function ScrollProgress({
   steps,
   ...rest
 }: React.ComponentProps<"section"> & {
-  /** Nombre d'étapes : publie aussi --step (0 à steps-1) et data-step. */
+  /**
+   * Nombre d'étapes : publie aussi --pos (0 à steps-1), qui marque un temps
+   * d'arrêt sur chaque étape puis glisse en douceur vers la suivante, avec
+   * une légère inertie pour lisser les crans de molette.
+   */
   steps?: number;
   /** Seuil à partir duquel l'attribut data-expanded est posé. */
   expandAt?: number;
@@ -34,6 +38,16 @@ export function ScrollProgress({
     const el = ref.current;
     if (!el) return;
     let frame = 0;
+    let glide = 0;
+    let pos = -1;
+    let target = 0;
+    const easeTo = () => {
+      glide = 0;
+      pos = pos < 0 ? target : pos + (target - pos) * 0.16;
+      if (Math.abs(target - pos) < 0.001) pos = target;
+      el.style.setProperty("--pos", pos.toFixed(4));
+      if (pos !== target) glide = requestAnimationFrame(easeTo);
+    };
     // Bas du bloc marqué data-measure (ex. le titre du hero), publié dans --t0
     // pour que la photo démarre juste en dessous, sans jamais le recouvrir.
     const measure = () => {
@@ -50,11 +64,12 @@ export function ScrollProgress({
       el.style.setProperty("--p", p.toFixed(4));
       el.toggleAttribute("data-expanded", p >= expandAt);
       if (steps) {
-        const step = String(Math.min(steps - 1, Math.floor(p * steps)));
-        if (el.dataset.step !== step) {
-          el.dataset.step = step;
-          el.style.setProperty("--step", step);
-        }
+        // Palier sur chaque étape (20 % du trajet de part et d'autre), transition douce entre deux.
+        const raw = p * (steps - 1);
+        const i = Math.min(steps - 2, Math.floor(raw));
+        const t = Math.min(1, Math.max(0, (raw - i - 0.2) / 0.6));
+        target = i + t * t * (3 - 2 * t);
+        if (!glide) glide = requestAnimationFrame(easeTo);
       }
     };
     const onScroll = () => {
@@ -74,6 +89,7 @@ export function ScrollProgress({
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       if (frame) cancelAnimationFrame(frame);
+      if (glide) cancelAnimationFrame(glide);
     };
   }, [expandAt, range, steps]);
 

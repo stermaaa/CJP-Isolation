@@ -11,7 +11,7 @@ import { services } from "@/data/services";
 
 export function ServicesBento() {
   return (
-    <section aria-labelledby="services-title" className="snap-section flex min-h-svh flex-col justify-center py-24 lg:pt-24 lg:pb-10">
+    <section aria-labelledby="services-title" className="snap-section flex min-h-svh flex-col justify-center py-24 lg:pt-28 lg:pb-10">
       <div className="container-site">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <SectionHeading
