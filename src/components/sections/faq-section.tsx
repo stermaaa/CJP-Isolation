@@ -7,7 +7,7 @@ import { JsonLd, faqJsonLd } from "@/lib/seo";
 
 export function FaqSection({ items, title, reverse = false }: { items: FaqItem[]; title?: React.ReactNode; reverse?: boolean }) {
   return (
-    <section aria-labelledby="faq-title" className="snap-section flex min-h-svh flex-col justify-center bg-sand/40 py-24 lg:pt-28 lg:pb-12">
+    <section aria-labelledby="faq-title" className="snap-section flex lg:min-h-svh flex-col justify-center bg-sand/40 py-16 sm:py-24 lg:pt-28 lg:pb-12">
       <JsonLd data={faqJsonLd(items)} />
       <div className="container-site grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className={reverse ? "lg:col-span-4 lg:col-start-9 lg:row-start-1" : "lg:col-span-4"}>

@@ -11,7 +11,7 @@ export function HomeContact() {
     <section
       id="demande"
       aria-labelledby="contact-title"
-      className="snap-section relative flex min-h-svh flex-col justify-center bg-gradient-to-b from-paper to-sand/60 py-24 lg:pt-24 lg:pb-12"
+      className="snap-section relative flex lg:min-h-svh flex-col justify-center bg-gradient-to-b from-paper to-sand/60 py-16 sm:py-24 lg:pt-24 lg:pb-12"
     >
       <div className="container-site grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
         <div className="lg:col-span-5">

@@ -31,7 +31,7 @@ export function AccordionTrigger({
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          "group flex flex-1 items-center justify-between gap-6 rounded-xl px-6 py-5 text-left font-display text-title lg:px-8 lg:py-6",
+          "group flex flex-1 items-center justify-between gap-4 rounded-xl px-5 py-4 text-left font-display text-lg leading-snug sm:gap-6 sm:px-6 sm:py-5 sm:text-title lg:px-8 lg:py-6",
           className,
         )}
         {...props}

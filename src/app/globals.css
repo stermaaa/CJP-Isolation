@@ -224,7 +224,30 @@
 .xh-content { position: relative; padding: 2.5rem 1.25rem 3rem; }
 @media (min-width: 640px) { .xh-content { padding-inline: calc(var(--hx) + 2.5rem); } }
 
-@media (prefers-reduced-motion: no-preference) {
+/* Mobile : hero posé, sans défilement épinglé. Photo verticale avec repères,
+   léger zoom lent, slogan sur la photo ; le texte final « bureau » est masqué. */
+@media (max-width: 767px) {
+  .xh-stage { min-height: 0; padding-bottom: 1rem; }
+  .xh-media { margin-top: 1.75rem; aspect-ratio: 4 / 5; }
+  .xh-content, .xh-hint { display: none; }
+  .xh-shade { background: linear-gradient(to top, rgb(24 24 27 / 0.85), rgb(24 24 27 / 0.15) 40%, transparent 60%) !important; }
+  .snap-mark { display: none; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .xh-title > *, .xh-mcta { animation: fade-up 1s var(--ease-out-expo) backwards; }
+  .xh-title > h1 { animation-delay: 0.1s; }
+  .xh-mcta { animation-delay: 0.25s; }
+  .xh-media { animation: fade-up 1.1s var(--ease-out-expo) 0.35s backwards; }
+  .xh-img { animation: kenburns 18s ease-in-out infinite alternate; }
+  .xh-spot > * { animation: fade-up 0.9s var(--ease-out-expo) backwards; }
+  .xh-spot:nth-child(1) > * { animation-delay: 1s; }
+  .xh-spot:nth-child(2) > * { animation-delay: 1.25s; }
+  .xh-spot:nth-child(3) > * { animation-delay: 1.5s; }
+  .xh-spot-dot::after { animation: pin-wave 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) 2s infinite; }
+}
+@keyframes kenburns { from { scale: 1; } to { scale: 1.08; } }
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
   .xh { height: 260svh; }
   .xh-stage { position: sticky; top: 0; display: block; height: 100svh; min-height: 0; }
   .xh-bg { opacity: calc(1 - var(--p) * 1.5); }
@@ -290,6 +313,7 @@
   .xh:not([data-expanded]) .xh-content { visibility: hidden; }
   .xh[data-expanded] .xh-title { visibility: hidden; }
 }
+@keyframes svc-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 @keyframes unveil-down {
   from { clip-path: inset(0 0 100% 0); }
   to { clip-path: inset(0 0 0 0); }
@@ -338,7 +362,7 @@
      plus spécifique : sans cette règle, elle remplaçait celle de flex-grow et
      les panneaux changeaient de largeur d'un coup. */
   .unveil-ready .svc[data-unveil] {
-    transition: flex-grow var(--svc-dur) var(--svc-ease), clip-path 1.3s var(--ease-out-expo);
+    transition: flex-grow var(--svc-dur) var(--svc-ease), clip-path 1.3s var(--ease-out-expo), box-shadow 0.6s ease;
   }
   .svc-photo { inset: 0 auto 0 50%; width: max(100%, 52rem); translate: -50% 0; }
   .svc-body {
@@ -360,8 +384,8 @@
     white-space: nowrap;
   }
 
-  /* Ouvert : le premier par défaut, sinon le panneau survolé ou ciblé. */
-  .svc-row:not(:hover, :focus-within) .svc:first-child,
+  /* Au repos : trois panneaux égaux, chacun avec son titre. Au survol, le
+     panneau visé s'élargit et dévoile le détail. */
   .svc:hover,
   .svc:focus-within { flex-grow: 2.4; }
 
@@ -370,19 +394,30 @@
   .svc-label { opacity: 1; transition: opacity 0.45s ease 0.35s; }
 
   /* Ouvert : le texte arrive quand le panneau a presque fini de s'élargir. */
-  :is(.svc-row:not(:hover, :focus-within) .svc:first-child, .svc:hover, .svc:focus-within) .svc-body {
+  :is(.svc-row:not(:hover, :focus-within) .svc, .svc:hover, .svc:focus-within) .svc-body {
     opacity: 1;
     translate: 0 0;
     transition: opacity 0.7s ease 0.55s, translate 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.55s;
   }
-  :is(.svc-row:not(:hover, :focus-within) .svc:first-child, .svc:hover, .svc:focus-within) .svc-label {
+  :is(.svc-row:not(:hover, :focus-within) .svc, .svc:hover, .svc:focus-within) .svc-label {
     opacity: 0;
     transition: opacity 0.2s ease;
+  }
+  .svc-row:not(:hover, :focus-within) .svc-body { width: 100%; }
+  .svc-row:not(:hover, :focus-within) .svc-body ul { opacity: 0; }
+  .svc { transition: flex-grow var(--svc-dur) var(--svc-ease), box-shadow 0.6s ease, translate 0.6s var(--ease-out-expo); }
+  .svc:hover { box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.55); }
+  /* Flottement léger au repos, décalé d'un panneau à l'autre : on comprend
+     qu'ils réagissent à la souris. S'arrête dès qu'on survole la rangée. */
+  @media (prefers-reduced-motion: no-preference) {
+    .svc-row:not(:hover, :focus-within) .svc { animation: svc-float 5s ease-in-out infinite; }
+    .svc-row .svc:nth-child(2) { animation-delay: -1.7s; }
+    .svc-row .svc:nth-child(3) { animation-delay: -3.4s; }
   }
   /* Titre, phrase et pastilles arrivent l'un après l'autre. */
   @media (prefers-reduced-motion: no-preference) {
     .svc-in { opacity: 0; translate: 0 0.75rem; transition: opacity 0.2s ease, translate 0.2s ease; }
-    :is(.svc-row:not(:hover, :focus-within) .svc:first-child, .svc:hover, .svc:focus-within) .svc-in {
+    :is(.svc-row:not(:hover, :focus-within) .svc, .svc:hover, .svc:focus-within) .svc-in {
       opacity: 1;
       translate: 0 0;
       transition: opacity 0.6s ease calc(0.6s + var(--i, 0) * 0.08s), translate 0.8s cubic-bezier(0.25, 1, 0.5, 1) calc(0.6s + var(--i, 0) * 0.08s);
@@ -486,7 +521,70 @@
 .hs-node .hs-tick { color: var(--color-orange-deep); }
 .hs-node .hs-node-label { color: color-mix(in srgb, var(--color-anthracite) calc((1 - var(--future)) * 100%), var(--color-mist)); }
 
-@media (prefers-reduced-motion: no-preference) {
+/* Mobile : frise verticale. Vignette à gauche, texte à droite, ligne qui se
+   remplit au fil de la lecture ; plus de défilement épinglé. */
+@media (max-width: 767px) {
+  .hs-stage { padding-block: 4rem 3rem; }
+  .hs-track {
+    position: relative;
+    flex-direction: column;
+    gap: 1.25rem;
+    overflow: visible;
+    padding-inline: 1.25rem;
+    padding-left: 3.25rem;
+    scroll-snap-type: none;
+  }
+  .hs-track::before, .hs-track::after {
+    content: "";
+    position: absolute;
+    left: 1.85rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--color-concrete);
+  }
+  .hs-track::after { background: var(--color-orange); transform-origin: top; scale: 1 clamp(0, calc(var(--p, 0) * 1.6 + 0.08), 1); }
+  .hs-card {
+    flex: none;
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    column-gap: 1rem;
+    align-items: start;
+    padding: 0.75rem;
+    border-radius: 1.25rem;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--color-border, #e4e4e7), 0 14px 30px -24px rgb(0 0 0 / 0.35);
+  }
+  .hs-card::before {
+    content: counter(hs);
+    counter-increment: hs;
+    position: absolute;
+    left: -2.25rem;
+    top: 1.1rem;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.5rem;
+    background: var(--color-anthracite);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    box-shadow: 0 0 0 4px var(--color-paper, #fafafa);
+  }
+  .hs-card > figure { grid-row: span 3; border-radius: 0.875rem; }
+  .hs-card > figure figcaption, .hs-done, .hs-arrow { display: none; }
+  .hs-photo { height: 5.5rem; }
+  .hs-card > p:first-of-type { margin-top: 0.1rem; font-size: 0.75rem; }
+  .hs-card > h3 { margin-top: 0.15rem; font-size: 1.05rem; line-height: 1.2; }
+  .hs-card > p:last-of-type { margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.45; }
+  .hs-count { display: none; }
+}
+.hs-track { counter-reset: hs; }
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
   /* Défilement continu : --pos va de 0 (étape 1) à n-1 (dernière étape) et
      suit exactement la molette, sans transition ni à-coup. L'étape en cours
      est toujours au centre ; les autres s'estompent avec la distance. */
@@ -674,7 +772,10 @@
   to { height: 0; opacity: 0; }
 }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes menu-in { from { opacity: 0; transform: translateY(-1rem); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mnav[data-state="open"] .mnav-item { animation: fade-up 0.6s var(--ease-out-expo) calc(0.08s + var(--d, 0) * 0.045s) backwards; }
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(-0.75rem) scale(0.98); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

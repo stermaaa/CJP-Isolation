@@ -91,7 +91,7 @@ export function PhotoCarousel({
   };
 
   return (
-    <section aria-labelledby={id} className="snap-section relative flex min-h-svh flex-col justify-center overflow-hidden bg-sand/50 py-24 lg:pt-28 lg:pb-14">
+    <section aria-labelledby={id} className="snap-section relative flex lg:min-h-svh flex-col justify-center overflow-hidden bg-sand/50 py-16 sm:py-24 lg:pt-28 lg:pb-14">
       <div className="container-site flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl">
           <Eyebrow>{eyebrow}</Eyebrow>

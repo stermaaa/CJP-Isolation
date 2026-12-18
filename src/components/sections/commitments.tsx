@@ -16,7 +16,7 @@ import { WhyBento } from "./why-bento";
  */
 export function Commitments() {
   return (
-    <section aria-labelledby="why-title" className="snap-section relative isolate flex min-h-svh flex-col justify-center overflow-hidden py-20 lg:pt-28 lg:pb-10">
+    <section aria-labelledby="why-title" className="snap-section relative isolate flex lg:min-h-svh flex-col justify-center overflow-hidden py-16 sm:py-20 lg:pt-28 lg:pb-10">
       <DotPattern
         aria-hidden="true"
         width={22}

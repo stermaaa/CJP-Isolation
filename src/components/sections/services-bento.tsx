@@ -11,7 +11,7 @@ import { services } from "@/data/services";
 
 export function ServicesBento() {
   return (
-    <section aria-labelledby="services-title" className="snap-section flex min-h-svh flex-col justify-center py-24 lg:pt-28 lg:pb-10">
+    <section aria-labelledby="services-title" className="snap-section flex lg:min-h-svh flex-col justify-center py-16 sm:py-24 lg:pt-28 lg:pb-10">
       <div className="container-site">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <SectionHeading
@@ -26,6 +26,7 @@ export function ServicesBento() {
           />
           <p className="text-lead text-graphite lg:col-span-4 lg:pb-3">
             Murs, toiture, façade, ouvertures : chaque point par où la chaleur s&apos;échappe.
+            <span className="mt-2 hidden text-sm text-mist lg:block">Survolez un métier pour en voir le détail.</span>
           </p>
         </div>
 

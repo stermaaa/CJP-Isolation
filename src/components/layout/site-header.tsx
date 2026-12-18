@@ -110,38 +110,67 @@ export function SiteHeader() {
               </span>
             </Dialog.Trigger>
             <Dialog.Portal>
-              <Dialog.Overlay className="fixed inset-0 z-[60] bg-ink/40 data-[state=open]:animate-[fade-in_200ms_ease-out]" />
+              <Dialog.Overlay className="fixed inset-0 z-[60] bg-ink/30 backdrop-blur-sm data-[state=open]:animate-[fade-in_200ms_ease-out]" />
               <Dialog.Content
-                className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-ink text-stone data-[state=open]:animate-[menu-in_350ms_cubic-bezier(0.16,1,0.3,1)]"
+                className="mnav fixed inset-x-2 top-2 bottom-2 z-[70] flex flex-col overflow-y-auto rounded-3xl bg-paper text-anthracite shadow-float ring-1 ring-black/5 data-[state=open]:animate-[menu-in_450ms_cubic-bezier(0.16,1,0.3,1)]"
                 aria-describedby={undefined}
               >
                 <Dialog.Title className="sr-only">Menu</Dialog.Title>
-                <div className="flex items-center justify-between px-6 py-5">
-                  <Logo variant="horizontal" tone="dark" className="w-[8.5rem]" />
-                  <Dialog.Close className="inline-flex size-11 items-center justify-center rounded-lg bg-stone/10 hover:bg-stone/15">
+                <div className="flex items-center justify-between px-5 pt-4 pb-2">
+                  <Logo variant="horizontal" tone="light" className="w-[7.5rem]" />
+                  <Dialog.Close className="inline-flex size-11 items-center justify-center rounded-xl bg-white ring-1 ring-border active:scale-95">
                     <X className="size-5" aria-hidden="true" />
                     <span className="sr-only">Fermer le menu</span>
                   </Dialog.Close>
                 </div>
-                <nav aria-label="Navigation mobile" className="flex-1 px-6 pt-6">
-                  <ul>
-                    {mainNav.map((item, i) => (
-                      <li key={item.href} className="border-b border-stone/10">
-                        <Link href={item.href} onClick={() => setOpen(false)} className="group flex items-baseline gap-4 py-4">
-                          <span className="text-sm text-mist tabular-nums">0{i + 1}</span>
-                          <span className="font-display text-4xl transition-colors duration-200 group-hover:text-graphite">
-                            {item.label}
+                <nav aria-label="Navigation mobile" className="min-w-0 flex-1 px-3 pt-4">
+                  <p className="px-2 text-xs font-semibold text-mist">Nos métiers</p>
+                  <ul className="mt-2 grid grid-cols-1 gap-2">
+                    {services.map((s, i) => (
+                      <li key={s.href} className="mnav-item min-w-0" style={{ "--d": i } as React.CSSProperties}>
+                        <Link
+                          href={s.href}
+                          onClick={() => setOpen(false)}
+                          className={cn(
+                            "flex w-full min-w-0 items-center gap-3 rounded-2xl bg-white p-2 pr-4 ring-1 ring-border transition active:scale-[0.98]",
+                            pathname === s.href && "ring-2 ring-anthracite",
+                          )}
+                        >
+                          <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-sand">
+                            <Image src={s.image.src} alt="" fill sizes="56px" className="object-cover" />
                           </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block font-display text-lg leading-tight">{s.shortTitle}</span>
+                            <span className="mt-0.5 block truncate text-sm text-graphite">{s.tagline}</span>
+                          </span>
+                          <ArrowUpRight className="size-4 shrink-0 text-orange" aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <ul className="mt-5 grid grid-cols-2 gap-2">
+                    {otherNav.map((item, i) => (
+                      <li key={item.href} className="mnav-item" style={{ "--d": i + 3 } as React.CSSProperties}>
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          aria-current={pathname === item.href ? "page" : undefined}
+                          className={cn(
+                            "flex h-12 items-center justify-between rounded-xl px-4 font-semibold transition active:scale-[0.97]",
+                            pathname === item.href ? "bg-anthracite text-white" : "bg-sand/80 text-anthracite",
+                          )}
+                        >
+                          {item.label}
                         </Link>
                       </li>
                     ))}
                   </ul>
                 </nav>
-                <div className="grid gap-3 px-6 pt-10 pb-[max(2rem,env(safe-area-inset-bottom))]">
+                <div className="mnav-item grid gap-2 px-3 pt-6 pb-[max(0.75rem,env(safe-area-inset-bottom))]" style={{ "--d": 8 } as React.CSSProperties}>
                   <CtaLink href={quoteHref} size="lg" className="justify-between">
                     Demander un devis gratuit
                   </CtaLink>
-                  <a href={company.phone.href} className={buttonVariants({ variant: "outline-light", size: "lg" })}>
+                  <a href={company.phone.href} className={buttonVariants({ variant: "outline", size: "lg" })}>
                     <Phone aria-hidden="true" />
                     Appeler le {company.phone.display}
                   </a>
