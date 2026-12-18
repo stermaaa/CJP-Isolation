@@ -25,7 +25,7 @@ export function HomeContact() {
           <p className="mt-6 hidden max-w-md text-lead text-graphite md:block">
             Quelques lignes suffisent : nous vous rappelons pour en discuter et préparer un devis adapté.
           </p>
-          <ContactChannels map={false} className="mt-8 hidden md:block" />
+          <ContactChannels className="mt-8 hidden md:block" />
         </div>
         <div className="lg:col-span-7">
           <ContactForm compact />

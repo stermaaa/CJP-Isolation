@@ -69,7 +69,7 @@ export default function DevisPage() {
           </>
         }
       >
-        <ContactChannels layout="grid" map={false} />
+        <ContactChannels layout="grid" />
       </Section>
       <Section
         id="preparer"

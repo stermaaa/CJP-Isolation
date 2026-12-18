@@ -1,14 +1,13 @@
 // Les trois moyens de contact au même niveau (téléphone, e-mail, adresse), en
-// lignes compactes, avec une mini-carte du Nord en dessous. Structure reprise de
-// « Contact with Globe » (scrollxui, 21st.dev) : canaux de poids égal, visuel
-// géographique dessous, formulaire à côté. Le globe devient la carte du Nord.
+// lignes compactes. Structure reprise de « Contact with Globe » (scrollxui,
+// 21st.dev) : canaux de poids égal, formulaire à côté. La carte interactive
+// de la page contact tient lieu de visuel géographique.
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
-import Image from "next/image";
 import { CopyEmail } from "@/components/contact/copy-email";
 import { company, googleMapsDirectionsUrl } from "@/data/company";
 import { cn } from "@/lib/utils";
 
-export function ContactChannels({ layout = "stack", map = true, className }: { layout?: "stack" | "grid"; map?: boolean; className?: string }) {
+export function ContactChannels({ layout = "stack", className }: { layout?: "stack" | "grid"; className?: string }) {
   const grid = layout === "grid";
   const row = cn(
     "group relative flex items-center gap-4 bg-white p-4 transition-colors hover:bg-sand/50 sm:p-5",
@@ -67,20 +66,6 @@ export function ContactChannels({ layout = "stack", map = true, className }: { l
         </li>
       </ul>
 
-      {map && (
-        <div aria-hidden="true" className="relative mt-4 hidden aspect-[16/7] lg:block overflow-hidden rounded-2xl bg-sand ring-1 ring-border">
-          <Image src="/images/map/nord-denain.jpg" alt="" fill sizes="(min-width: 1024px) 34vw, 92vw" className="scale-125 object-cover opacity-90" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_30%,rgb(250_250_250/0.85)_95%)]" />
-          <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-            <span className="absolute inset-0 animate-ping rounded-full bg-orange/40 [animation-duration:2.4s]" />
-            <span className="relative block size-3.5 rounded-full bg-orange shadow-[0_0_0_4px_#fff,0_6px_16px_rgb(245_129_53/0.6)]" />
-          </span>
-          <span className="absolute bottom-3 left-3 rounded-lg bg-white/90 px-2.5 py-1 text-xs font-semibold text-anthracite shadow-sm">
-            {company.address.city} · Nord (59)
-          </span>
-          <span className="absolute right-3 bottom-2 text-[9px] text-mist">© OpenStreetMap</span>
-        </div>
-      )}
     </div>
   );
 }
