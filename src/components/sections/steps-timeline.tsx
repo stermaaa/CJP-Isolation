@@ -21,22 +21,40 @@ export function StepsTimeline({ steps, className }: { steps: { title: string; te
     const items = Array.from(list.querySelectorAll<HTMLElement>("[data-step]"));
     // Section parente : reçoit l'index de l'étape en cours (photo, compteur…).
     const root = list.closest<HTMLElement>("[data-steps-root]");
+    // Grand écran : une seule étape « en cours », celle dont le centre est le plus
+    // proche du milieu de l'écran (aligné sur la photo épinglée à gauche).
+    const lg = window.matchMedia("(min-width: 1024px)");
     let frame = 0;
     const update = () => {
       frame = 0;
       const vh = window.innerHeight;
       const box = list.getBoundingClientRect();
-      // La ligne se remplit jusqu'au repère placé aux 60 % de l'écran.
+      const rects = items.map((it) => it.getBoundingClientRect());
+      if (lg.matches) {
+        const focus = vh * 0.52;
+        let current = 0;
+        let best = Infinity;
+        rects.forEach((r, i) => {
+          const d = Math.abs(r.top + r.height / 2 - focus);
+          if (d < best) { best = d; current = i; }
+        });
+        const track = list.querySelector(".tl-track")!.getBoundingClientRect();
+        const dot = rects[current].top + rects[current].height / 2 - track.top;
+        list.style.setProperty("--fill", Math.min(1, Math.max(0, dot / track.height)).toFixed(3));
+        items.forEach((it, i) => {
+          const state = i < current ? "done" : i === current ? "active" : "next";
+          if (it.dataset.state !== state) it.dataset.state = state;
+        });
+        if (root && root.dataset.active !== String(current)) root.dataset.active = String(current);
+        return;
+      }
+      // Téléphone : la ligne se remplit jusqu'au repère placé aux 60 % de l'écran.
       const fill = Math.min(1, Math.max(0, (vh * 0.6 - box.top) / box.height));
       list.style.setProperty("--fill", fill.toFixed(3));
-      let current = 0;
-      items.forEach((it, i) => {
-        const r = it.getBoundingClientRect();
+      rects.forEach((r, i) => {
         const state = r.top < vh * 0.4 ? "done" : r.top < vh * 0.82 ? "active" : "next";
-        if (it.dataset.state !== state) it.dataset.state = state;
-        if (r.top < vh * 0.6) current = i;
+        if (items[i].dataset.state !== state) items[i].dataset.state = state;
       });
-      if (root && root.dataset.active !== String(current)) root.dataset.active = String(current);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);

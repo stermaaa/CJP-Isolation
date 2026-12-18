@@ -3,6 +3,8 @@
 // le compteur et la barre suivent l'étape en cours, en fondu.
 import Image from "next/image";
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
+import { PhoneCall } from "lucide-react";
+import { company } from "@/data/company";
 import { photos, type Photo } from "@/data/photos";
 import { StepsTimeline } from "./steps-timeline";
 
@@ -10,24 +12,24 @@ import { StepsTimeline } from "./steps-timeline";
  * Déroulé d'un projet. Formulation générique à faire confirmer par l'entreprise
  * (voir CONTENT_CHECKLIST.md, « Déroulé d'un chantier type »).
  */
-export const processSteps: { title: string; short: string; text: string; image: Photo }[] = [
+export const processSteps: { title: string; short: string; text: string; image: Photo | null }[] = [
   {
     title: "Vous nous présentez votre projet",
     short: "Votre demande",
     text: "Par téléphone ou via la demande de devis en ligne : quelques informations suffisent pour commencer.",
-    image: photos.maisonPorteBleue,
+    image: null,
   },
   {
     title: "Nous étudions votre logement",
     short: "Étude du logement",
     text: "Nous faisons le point sur l'existant et vos attentes pour identifier la solution la plus pertinente.",
-    image: photos.chantierPlans,
+    image: photos.maisonPorteBleue,
   },
   {
     title: "Vous recevez un devis détaillé",
     short: "Devis détaillé",
     text: "Travaux, matériaux et finitions sont décrits clairement. Le devis est gratuit et sans engagement.",
-    image: photos.murOsb,
+    image: photos.chantierPlans,
   },
   {
     title: "Nous réalisons les travaux",
@@ -57,19 +59,32 @@ export function ProcessSteps({
   const n = processSteps.length;
   return (
     <section aria-labelledby="process-title" data-steps-root data-active="0" className="snap-section bg-paper py-16 text-anthracite sm:py-20 lg:py-28">
-      <div className="container-site lg:grid lg:grid-cols-12 lg:gap-12">
-        {/* Grand écran : titre et photo épinglés à gauche, la photo suit l'étape en cours. */}
-        <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-28">
-            <SectionHeading id="process-title" eyebrow={eyebrow} title={title} />
-            <div aria-hidden="true" className="st-media relative mt-10 hidden aspect-[16/11] overflow-hidden rounded-3xl bg-sand shadow-[0_40px_80px_-50px_rgb(0_0_0/0.45)] lg:block">
+      <div className="container-site">
+        <SectionHeading id="process-title" eyebrow={eyebrow} title={title} />
+        <div className="lg:mt-14 lg:grid lg:grid-cols-12 lg:gap-12">
+          {/* Grand écran : visuel épinglé au milieu de l'écran, il suit l'étape en cours. */}
+          <div className="hidden lg:col-span-5 lg:block">
+            <div aria-hidden="true" className="st-media sticky top-[23svh] h-[58svh] overflow-hidden rounded-3xl bg-ink shadow-[0_40px_80px_-50px_rgb(0_0_0/0.45)]">
               {processSteps.map((s) => (
                 <div key={s.title} className="st-photo absolute inset-0">
-                  <Image src={s.image.src} alt="" fill sizes="40vw" className="object-cover" style={{ objectPosition: s.image.position }} />
+                  {s.image ? (
+                    <>
+                      <Image src={s.image.src} alt="" fill sizes="40vw" className="object-cover" style={{ objectPosition: s.image.position }} />
+                      <span className="absolute top-4 left-4 z-10 rounded-lg bg-ink/55 px-3 py-1 text-xs text-stone/85">Photo d&apos;illustration</span>
+                    </>
+                  ) : (
+                    // Étape 1 : pas de photo, le visuel montre les deux façons de nous contacter.
+                    <div className="st-call absolute inset-0 flex flex-col items-center justify-center gap-5 pb-16 text-center">
+                      <span className="st-ring grid size-20 place-items-center rounded-3xl bg-orange text-white">
+                        <PhoneCall className="size-9" strokeWidth={1.8} />
+                      </span>
+                      <span className="font-display text-3xl text-white tabular-nums xl:text-4xl">{company.phone.display}</span>
+                      <span className="rounded-full bg-white/10 px-4 py-1.5 text-sm text-white/75 ring-1 ring-white/15">ou demande de devis en ligne</span>
+                    </div>
+                  )}
                 </div>
               ))}
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
-              <span className="absolute top-4 left-4 rounded-lg bg-ink/55 px-3 py-1 text-xs text-stone/85">Photo d&apos;illustration</span>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
               <div className="absolute inset-x-6 bottom-5">
                 <div className="relative h-7">
                   {processSteps.map((s, i) => (
@@ -86,10 +101,10 @@ export function ProcessSteps({
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="lg:col-span-6 lg:col-start-7">
-          <StepsTimeline steps={processSteps} className="-mx-3 mt-8 lg:mt-0" />
+          <div className="lg:col-span-6 lg:col-start-7">
+            <StepsTimeline steps={processSteps} className="-mx-3 mt-8 lg:mt-0" />
+          </div>
         </div>
       </div>
     </section>
