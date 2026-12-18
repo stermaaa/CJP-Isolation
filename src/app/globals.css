@@ -270,6 +270,8 @@
   }
   .xh .xh-cap { top: 0.75rem; left: 0.75rem; transform-origin: 0 0; scale: calc(1 / var(--sxv)) calc(1 / var(--syv)); }
   .xh .xh-hint { display: none; }
+  /* Le dock (toujours visible) porte le bouton de devis : le slogan reste au-dessus. */
+  .xh .xh-content { padding-bottom: 6rem; }
 }
 /* Dégradé du titre du hero : figé (son animation redessinait la page à chaque image). */
 .xh .animate-aurora { animation: none; }
@@ -556,7 +558,7 @@
 }
 
 /* StepsTimeline (mobile) */
-.tl { display: grid; gap: 0.875rem; padding-left: 0; }
+.tl { display: grid; gap: 0.875rem; padding-left: 0; overflow-x: clip; overflow-y: visible; }
 .tl-track, .tl-fill {
   position: absolute;
   left: calc(clamp(1.25rem, 4vw, 3.5rem) + 1.25rem - 1px);
@@ -895,6 +897,9 @@
   transition: opacity 0.4s ease;
 }
 .top-blur[data-on] { opacity: 1; }
+/* Garde-fou : aucun débordement horizontal (sur mobile, il fait dézoomer la page
+   et décale les éléments fixés en bas de l'écran). « clip » ne casse pas sticky. */
+html, body { overflow-x: clip; }
 /* Petit écran : dégradé simple, sans flou d'arrière-plan recalculé à chaque image. */
 @media (max-width: 767px) {
   .top-blur { height: 6rem; backdrop-filter: none; -webkit-backdrop-filter: none; background: linear-gradient(to bottom, rgb(250 250 250 / 0.97), rgb(250 250 250 / 0.7) 55%, rgb(250 250 250 / 0)); mask-image: none; -webkit-mask-image: none; }

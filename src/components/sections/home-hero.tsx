@@ -105,7 +105,7 @@ export function HomeHero() {
                 Isolation par l&apos;intérieur, par l&apos;extérieur, fenêtres, portes et volets : des solutions sur
                 mesure pour votre maison, à {company.address.city} et dans tout le Nord.
               </p>
-              <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
+              <div className="mt-6 hidden flex-col gap-3 sm:mt-8 sm:flex sm:flex-row sm:items-center">
                 <ShimmerCta href={quoteHref} tone="light">Demander un devis gratuit</ShimmerCta>
                 <CtaLink href={company.phone.href} variant="outline-light" size="lg" className="hidden sm:inline-flex">
                   {company.phone.display}
