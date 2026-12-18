@@ -44,4 +44,4 @@ Photos issues d'[Unsplash](https://unsplash.com/license) : licence Unsplash, usa
 | porte-entree-noire.jpg | 1787491581029-e712d8e8caa4 |
 | maison-porte-bleue.jpg | 1759509326959-70e6e63a9dfd |
 | fenetre-banquette.jpg | 1772475385581-9bec234dc2ea |
-| maison-recente.jpg | 1781797221329-c3d083ab6d99 |
+| maison-enduit-tuiles.jpg | 1777106322601-578dc9213ace (recadrée) |

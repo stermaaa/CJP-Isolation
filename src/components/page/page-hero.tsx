@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/ui/section-heading";
 import { CtaLink } from "@/components/ui/cta-link";
 import { ShimmerCta } from "@/components/ui/shimmer-cta";
 import { SoftBackdrop } from "@/components/ui/soft-backdrop";
@@ -32,10 +33,7 @@ export function PageHero({
       <div className="relative container-site grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-10">
         <div className={photo ? "lg:col-span-7" : "lg:col-span-10"}>
           <Breadcrumbs trail={trail} tone="light" />
-          <p className="eyebrow mt-10 inline-flex items-center gap-2.5 rounded-lg bg-white/60 px-3.5 py-2 text-graphite ring-1 ring-black/[0.06] backdrop-blur-xl">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-orange" />
-            {eyebrow}
-          </p>
+          <Eyebrow className="mt-10">{eyebrow}</Eyebrow>
           <h1 id="page-title" className="mt-6 font-display text-h1">
             {title}
           </h1>

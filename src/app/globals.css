@@ -172,8 +172,8 @@
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  aspect-ratio: 2400 / 1589;
-  width: max(100cqw, calc(100cqh * 2400 / 1589));
+  aspect-ratio: 2400 / 1300;
+  width: max(100cqw, calc(100cqh * 2400 / 1300));
 }
 .xh-spots { position: absolute; inset: 0; }
 .xh-spot { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; z-index: 2; }
@@ -255,7 +255,12 @@
       round calc(1rem - var(--q) * 0.25rem)
     );
   }
-  .xh-frame { scale: calc(1.15 - var(--q) * 0.15); }
+  /* Au départ, la photo est descendue dans la fenêtre visible sous le titre :
+     on voit la maison entière (toit compris), puis elle se recentre en s'agrandissant. */
+  .xh-frame {
+    scale: calc(1.06 - var(--q) * 0.06);
+    translate: -50% calc(-50% + var(--e) * 25svh);
+  }
   .xh-img { animation: unveil-down 1.6s var(--ease-out-expo) 0.2s backwards; }
   /* Repères : arrivent un par un, puis s'effacent quand le texte final apparaît. */
   .xh-spot { opacity: clamp(0, calc((0.8 - var(--p)) * 6), 1); }
@@ -717,18 +722,49 @@
   40% { height: 2rem; }
 }
 
-/* Scènes des métiers : couches de mur qui se posent, fenêtre qui s'ouvre. */
-.svc-scene { margin-bottom: 1.5rem; width: fit-content; border-radius: 0.875rem; padding: 0.875rem 1rem; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18); backdrop-filter: blur(12px); }
+/* Cartes animées des métiers (ServiceScene) : même langage que le bento « Pourquoi CJP ». */
+.svc-scene { margin-bottom: 1.5rem; width: 17rem; border-radius: 0.875rem; padding: 0.875rem; background: #fff; box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.04); }
+.finish-cycle { background: #d9cbb5; }
+.win-frame { background: #f4f4f5; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); }
+.mat-pill { transform: translateX(0); }
+.zone-check { background: #fff3ea; color: var(--color-orange-deep); }
 @media (prefers-reduced-motion: no-preference) {
-  .layer-grow { transform-origin: bottom; animation: layer-grow 4.5s cubic-bezier(0.25, 1, 0.5, 1) infinite both; }
-  .win-sash { animation: win-sash 4s ease-in-out infinite; }
+  .bar-grow { transform-origin: left; animation: bar-grow 6s cubic-bezier(0.25, 1, 0.5, 1) infinite both; }
+  .finish-cycle { animation: bar-grow 6s cubic-bezier(0.25, 1, 0.5, 1) 0.9s infinite both, finish-cycle 18s steps(1) infinite; }
+  .zone-row { animation: zone-row 6s ease infinite both; }
+  .zone-check { animation: zone-check 6s ease infinite both; }
+  .mat-pill { animation: mat-pill 7.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+  .win-frame { animation: win-frame 7.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
 }
-@keyframes layer-grow {
-  0% { transform: scaleY(0); opacity: 0; }
-  18%, 85% { transform: scaleY(1); opacity: 1; }
-  100% { transform: scaleY(1); opacity: 0; }
+@keyframes bar-grow {
+  0%, 8% { transform: scaleX(0); opacity: 1; }
+  25%, 88% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0; }
 }
-@keyframes win-sash {
-  0%, 20%, 100% { transform: rotateY(0deg); }
-  45%, 70% { transform: rotateY(-55deg); }
+@keyframes finish-cycle {
+  0% { background: #d9cbb5; }
+  33% { background: #b98d63; }
+  66% { background: #8f8f94; }
+}
+@keyframes zone-row {
+  0%, 5% { opacity: 0.35; }
+  15%, 88% { opacity: 1; }
+  100% { opacity: 0.35; }
+}
+@keyframes zone-check {
+  0%, 8% { background: #fff; color: transparent; }
+  16%, 88% { background: #fff3ea; color: var(--color-orange-deep); }
+  100% { background: #fff; color: transparent; }
+}
+@keyframes mat-pill {
+  0%, 26% { transform: translateX(0); }
+  33%, 59% { transform: translateX(100%); }
+  66%, 92% { transform: translateX(200%); }
+  100% { transform: translateX(0); }
+}
+@keyframes win-frame {
+  0%, 26% { background: #f4f4f5; }
+  33%, 59% { background: #9a6a43; }
+  66%, 92% { background: #3f3f46; }
+  100% { background: #f4f4f5; }
 }

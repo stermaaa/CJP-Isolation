@@ -137,9 +137,9 @@ export const photos = {
     position: "50% 60%",
   },
   pavillon: {
-    src: "/images/photos/maison-recente.jpg",
-    alt: "Maison individuelle récente à étage, façade grise, soubassement en pierre et pelouse",
-    position: "50% 55%",
+    src: "/images/photos/maison-enduit-tuiles.jpg",
+    alt: "Maison individuelle récente à étage, enduit blanc, toit de tuiles et menuiseries gris anthracite",
+    position: "50% 40%",
   },
   maisonEclairee: {
     src: "/images/photos/maison-eclairee-nuit.jpg",

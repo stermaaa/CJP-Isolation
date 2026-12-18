@@ -37,7 +37,7 @@ export const buttonVariants = cva(
 );
 
 const arrowTone: Record<string, string> = {
-  primary: "bg-white/12 text-white",
+  primary: "bg-orange text-white",
   dark: "bg-white/15 text-white",
   outline: "bg-anthracite text-stone",
   "outline-light": "bg-stone text-anthracite",

@@ -36,7 +36,7 @@ export function ShimmerCta({
         aria-hidden="true"
         className={cn(
           "relative z-10 grid size-10 place-items-center rounded-lg transition-transform duration-300 group-hover:translate-x-0.5",
-          orange ? "bg-white/40 text-anthracite" : tone === "light" ? "bg-anthracite text-white" : "bg-white/15 text-white",
+          orange ? "bg-white/40 text-anthracite" : "bg-orange text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3)]",
         )}
       >
         <ArrowRight className="size-4" />

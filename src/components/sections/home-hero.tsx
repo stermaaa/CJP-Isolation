@@ -38,9 +38,9 @@ const keywords = [
 // Repères posés sur la photo du hero (en % de l'image) : on voit d'emblée
 // ce que traite CJP Isolation.
 const hotspots = [
-  { label: "Toiture et combles", x: "40%", y: "47%", mx: "42%", my: "45%", side: "right", mside: "right", icon: Home },
-  { label: "Murs isolés", x: "35.5%", y: "73%", mx: "46%", my: "71%", side: "right", mside: "right", icon: Layers },
-  { label: "Fenêtres et portes", x: "56.5%", y: "55%", mx: "56.5%", my: "56%", side: "right", mside: "left", icon: AppWindow },
+  { label: "Toiture et combles", x: "41%", y: "26%", mx: "45%", my: "27%", side: "right", mside: "right", icon: Home },
+  { label: "Murs isolés", x: "39%", y: "54%", mx: "58%", my: "57%", side: "right", mside: "left", icon: Layers },
+  { label: "Fenêtres et portes", x: "75%", y: "48%", mx: "49%", my: "44%", side: "left", mside: "right", icon: AppWindow },
 ] as const;
 
 const reassurance = ["Devis gratuit et détaillé", "Un seul interlocuteur", `Basés à ${company.address.city}`];
