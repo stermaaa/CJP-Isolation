@@ -4,7 +4,6 @@ import { ArrowUpRight, MapPin, Navigation } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { BorderBeam } from "@/components/21st/border-beam";
 import { DotPattern } from "@/components/21st/dot-pattern";
 import { company, googleMapsDirectionsUrl } from "@/data/company";
 import { cn } from "@/lib/utils";
@@ -43,7 +42,7 @@ export function CompanyMap({ className }: { className?: string }) {
           zoom: reduce ? 11.2 : 8.6,
           pitch: reduce ? 25 : 0,
           bearing: 0,
-          attributionControl: { compact: true },
+          attributionControl: false,
           cooperativeGestures: true,
           scrollZoom: false,
           locale: {
@@ -55,7 +54,11 @@ export function CompanyMap({ className }: { className?: string }) {
             "NavigationControl.ResetBearing": "Réorienter vers le nord",
           },
         });
-        map.addControl(new maplibre.NavigationControl({ visualizePitch: true }), el.clientWidth < 640 ? "top-right" : "bottom-right");
+        // Petit écran : crédits en haut à gauche et zoom en haut à droite, la pastille
+        // d'adresse occupe le bas. Grand écran : tout en bas à droite.
+        const small = el.clientWidth < 640;
+        map.addControl(new maplibre.NavigationControl({ visualizePitch: true }), small ? "top-right" : "bottom-right");
+        map.addControl(new maplibre.AttributionControl({ compact: true }), small ? "top-left" : "bottom-right");
 
         // Repère : pastille orange au toit du logo, avec onde lumineuse.
         // Conteneur sans style : MapLibre le positionne lui-même (position absolue).
@@ -78,6 +81,8 @@ export function CompanyMap({ className }: { className?: string }) {
             }
           }
           setState("ready");
+          // Crédits repliés en pastille « i » (ils s'ouvrent au toucher).
+          el.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
           if (!reduce) {
             // Vue d'ensemble : Denain et les communes voisines, nord en haut.
             map.flyTo({ center: [lng, lat], zoom: el.clientWidth < 640 ? 10.4 : 11.2, pitch: 25, bearing: 0, duration: 2800, essential: false, offset: [0, el.clientWidth < 640 ? -30 : 40] });
@@ -154,7 +159,6 @@ export function CompanyMap({ className }: { className?: string }) {
       {/* Carte d'adresse flottante : compacte en bas sur mobile, détaillée en haut sur grand écran */}
       <div className="absolute inset-x-3 bottom-3 sm:inset-x-auto sm:top-5 sm:bottom-auto sm:left-5 sm:max-w-sm">
         <div className="relative flex items-center gap-3 overflow-hidden rounded-2xl bg-white/90 p-3 pl-4 shadow-[0_12px_40px_-16px_rgb(0_0_0/0.3)] ring-1 ring-black/[0.06] backdrop-blur-xl sm:block sm:rounded-xl sm:bg-white/75 sm:p-5">
-          <BorderBeam size={90} duration={7} colorFrom="#d4d4d8" colorTo="#f5c4a1" borderWidth={1.5} />
           <p className="eyebrow hidden items-center gap-2 text-graphite sm:inline-flex">
             <MapPin className="size-3.5" aria-hidden="true" />
             L&apos;atelier

@@ -29,18 +29,25 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
+    // Une seule lecture par image (requestAnimationFrame), jamais à chaque événement.
+    const dark = document.querySelector<HTMLElement>("[data-header-dark]");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       setScrolled(window.scrollY > 40);
       // Version claire du header tant qu'il survole une zone sombre marquée data-header-dark.
-      const dark = document.querySelector("[data-header-dark]");
       setOverDark(!!dark && dark.getBoundingClientRect().bottom > 60);
     };
-    onScroll();
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
     };
   }, [pathname]);
 
@@ -60,15 +67,15 @@ export function SiteHeader() {
           "pointer-events-auto mx-auto flex items-center gap-4 transition-[max-width,background-color,border-color,box-shadow,padding] duration-500 ease-out-expo",
           // Pilule de verre flottante dès le haut de page (inspirée de « Navbar 1 »,
           // HextaUI, sur 21st.dev), qui se resserre et s'opacifie au défilement.
-          "rounded-2xl border py-2 pr-2 pl-5 backdrop-blur-xl lg:pl-6",
+          "rounded-2xl border py-2 pr-2 pl-5 md:backdrop-blur-xl lg:pl-6",
           scrolled ? "max-w-[82rem] shadow-header" : "max-w-[86rem]",
           overDark
             ? scrolled
               ? "border-stone/10 bg-ink/75"
               : "border-stone/10 bg-ink/25"
             : scrolled
-              ? "border-anthracite/10 bg-paper/85"
-              : "border-anthracite/10 bg-paper/60",
+              ? "border-anthracite/10 bg-paper/95 md:bg-paper/85"
+              : "border-anthracite/10 bg-paper/90 md:bg-paper/60",
         )}
       >
         <Link href="/" aria-label="CJP Isolation, retour à l'accueil" className="shrink-0">

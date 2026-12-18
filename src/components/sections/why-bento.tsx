@@ -80,7 +80,7 @@ const Node = forwardRef<HTMLDivElement, { className?: string; children: React.Re
 );
 
 /** Un seul interlocuteur : trois métiers convergent vers CJP, puis vers vous. */
-function BeamScene() {
+function BeamScene({ play }: { play: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   const a = useRef<HTMLDivElement>(null);
   const b = useRef<HTMLDivElement>(null);
@@ -99,10 +99,15 @@ function BeamScene() {
         <Logo variant="mark" className="w-10" />
       </Node>
       <Node ref={you} label="Vous"><User className="size-5" strokeWidth={1.6} /></Node>
-      <AnimatedBeam {...beam} fromRef={a} toRef={hub} curvature={-40} duration={3.5} />
-      <AnimatedBeam {...beam} fromRef={b} toRef={hub} duration={3.5} delay={0.4} />
-      <AnimatedBeam {...beam} fromRef={c} toRef={hub} curvature={40} duration={3.5} delay={0.8} />
-      <AnimatedBeam {...beam} fromRef={hub} toRef={you} duration={3.5} delay={1.2} />
+      {/* Rayons animés seulement quand la carte est à l'écran (sinon la page se redessine en continu). */}
+      {play ? (
+        <>
+          <AnimatedBeam {...beam} fromRef={a} toRef={hub} curvature={-40} duration={3.5} />
+          <AnimatedBeam {...beam} fromRef={b} toRef={hub} duration={3.5} delay={0.4} />
+          <AnimatedBeam {...beam} fromRef={c} toRef={hub} curvature={40} duration={3.5} delay={0.8} />
+          <AnimatedBeam {...beam} fromRef={hub} toRef={you} duration={3.5} delay={1.2} />
+        </>
+      ) : null}
     </div>
   );
 }
@@ -230,7 +235,7 @@ export function WhyBento() {
         title="Un seul interlocuteur"
         text="Murs, toiture, façade et menuiseries : une même entreprise coordonne tout."
       >
-        <BeamScene />
+        <BeamScene play={inView} />
       </Card>
       <Card title="Un devis gratuit et forfaitaire" text="Un prix fixe et clair, établi selon votre maison et votre budget.">
         <QuoteScene />

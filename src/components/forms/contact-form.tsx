@@ -70,7 +70,6 @@ export function ContactForm({ defaultProject, compact = false }: { defaultProjec
       noValidate
       className={cn("relative overflow-hidden rounded-2xl bg-paper p-6 shadow-[0_30px_80px_-40px_rgb(0_0_0/0.25)] ring-1 ring-border", compact ? "sm:p-7" : "sm:p-10")}
     >
-      <BorderBeam size={140} duration={9} colorFrom="#d4d4d8" colorTo="#f5c4a1" borderWidth={1.5} />
 
       {state.status === "unavailable" && (
         <div role="alert" className="mb-8 flex gap-3 rounded-2xl bg-orange/10 p-5 text-anthracite ring-1 ring-orange/40">

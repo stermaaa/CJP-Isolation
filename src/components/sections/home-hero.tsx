@@ -60,7 +60,7 @@ export function HomeHero() {
           </div>
 
           {/* Photo qui s'agrandit */}
-          <figure className="xh-media overflow-hidden">
+          <figure data-flip className="xh-media overflow-hidden">
             {/* Cadre au format exact de la photo, recadré « cover » en CSS : les
                 repères restent posés au bon endroit quel que soit l'écran. */}
             <div className="xh-frame">

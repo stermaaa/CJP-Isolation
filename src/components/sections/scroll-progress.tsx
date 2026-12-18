@@ -53,6 +53,19 @@ export function ScrollProgress({
     const measure = () => {
       const m = el.querySelector<HTMLElement>("[data-measure]");
       if (m) el.style.setProperty("--t0", `${m.offsetTop + m.offsetHeight}px`);
+      // Bloc marqué data-flip (photo du hero sur mobile) : rapports d'échelle entre
+      // la carte de départ (sous le titre) et le plein cadre final. L'agrandissement
+      // se fait alors en pures transformations, sans redessiner la photo.
+      const f = el.querySelector<HTMLElement>("[data-flip]");
+      if (m && f && f.offsetWidth) {
+        const W = f.offsetWidth;
+        const H = f.offsetHeight;
+        const w = W - 2 * window.innerWidth * 0.04;
+        const h = Math.max(120, H - (m.offsetTop + m.offsetHeight + 24 - f.offsetTop));
+        el.style.setProperty("--kx", (w / W).toFixed(4));
+        el.style.setProperty("--ky", (h / H).toFixed(4));
+        el.style.setProperty("--dy", `${((H - h) / 2).toFixed(1)}px`);
+      }
     };
     const update = () => {
       frame = 0;
