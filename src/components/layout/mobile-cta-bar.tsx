@@ -23,7 +23,10 @@ export function MobileCtaBar() {
       const y = window.scrollY;
       const delta = y - last.current;
       if (Math.abs(delta) > 6) {
-        setVisible(y > window.innerHeight * 0.8 && delta < 40);
+        // Après le hero (qui a déjà son bouton de devis), sinon après le premier écran.
+        const hero = document.querySelector<HTMLElement>(".xh");
+        const start = hero ? hero.offsetTop + hero.offsetHeight - window.innerHeight * 0.4 : window.innerHeight * 0.8;
+        setVisible(y > start && delta < 40);
         last.current = y;
       }
     };

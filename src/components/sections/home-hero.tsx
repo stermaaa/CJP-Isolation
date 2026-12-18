@@ -7,7 +7,7 @@
 // Différences avec l'original : la photo démarre sous le titre et ne le recouvre jamais
 // (hauteur mesurée, --t0), aucun blocage du défilement, pas de framer-motion
 // (variable CSS --p), version fixe complète si l'on réduit les animations.
-import { AppWindow, ArrowDown, Check, Home, Layers, MapPin, Phone } from "lucide-react";
+import { AppWindow, ArrowDown, Check, Home, Layers, MapPin } from "lucide-react";
 import Image from "next/image";
 import { AuroraText } from "@/components/21st/aurora-text";
 import { CtaLink } from "@/components/ui/cta-link";
@@ -57,19 +57,6 @@ export function HomeHero() {
                 de la façade aux fenêtres.
               </AuroraText>
             </h1>
-            {/* Mobile : appel à l'action dès le premier écran. */}
-            <div className="xh-mcta mt-6 md:hidden">
-              <div className="flex items-center justify-center gap-2.5">
-                <ShimmerCta href={quoteHref}>Devis gratuit</ShimmerCta>
-                <a
-                  href={company.phone.href}
-                  aria-label={`Appeler le ${company.phone.display}`}
-                  className="grid size-[3.25rem] shrink-0 place-items-center rounded-xl bg-white text-anthracite ring-1 ring-border shadow-sm active:scale-95"
-                >
-                  <Phone className="size-5" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
           </div>
 
           {/* Photo qui s'agrandit */}
@@ -99,9 +86,6 @@ export function HomeHero() {
               </ul>
             </div>
             <div aria-hidden="true" className="xh-shade absolute inset-0 bg-[linear-gradient(to_top,rgb(24_24_27/0.92),rgb(24_24_27/0.4)_55%,rgb(24_24_27/0.1)),linear-gradient(to_right,rgb(24_24_27/0.55),transparent_65%)]" />
-            <p className="xh-mslogan absolute inset-x-5 bottom-5 font-display text-2xl leading-tight text-balance text-white md:hidden">
-              Pour un meilleur DPE, <span className="text-white/70">une seule solution&nbsp;: CJP Isolation.</span>
-            </p>
             <figcaption className="xh-cap absolute top-4 left-4 rounded-lg bg-ink/55 px-3 py-1 text-xs text-stone/85 backdrop-blur-md">
               Photo d&apos;illustration
             </figcaption>
@@ -117,13 +101,13 @@ export function HomeHero() {
               <p className="font-display text-title text-balance text-stone sm:text-h2">
                 Pour un meilleur DPE, <span className="text-stone/75">une seule solution&nbsp;: CJP Isolation.</span>
               </p>
-              <p className="mt-4 max-w-2xl text-stone/80 sm:text-lead">
+              <p className="mt-4 hidden max-w-2xl text-stone/80 sm:block sm:text-lead">
                 Isolation par l&apos;intérieur, par l&apos;extérieur, fenêtres, portes et volets : des solutions sur
                 mesure pour votre maison, à {company.address.city} et dans tout le Nord.
               </p>
               <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
                 <ShimmerCta href={quoteHref} tone="light">Demander un devis gratuit</ShimmerCta>
-                <CtaLink href={company.phone.href} variant="outline-light" size="lg">
+                <CtaLink href={company.phone.href} variant="outline-light" size="lg" className="hidden sm:inline-flex">
                   {company.phone.display}
                 </CtaLink>
               </div>

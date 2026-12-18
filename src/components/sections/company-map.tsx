@@ -55,7 +55,7 @@ export function CompanyMap({ className }: { className?: string }) {
             "NavigationControl.ResetBearing": "Réorienter vers le nord",
           },
         });
-        map.addControl(new maplibre.NavigationControl({ visualizePitch: true }), "bottom-right");
+        map.addControl(new maplibre.NavigationControl({ visualizePitch: true }), el.clientWidth < 640 ? "top-right" : "bottom-right");
 
         // Repère : pastille orange au toit du logo, avec onde lumineuse.
         // Conteneur sans style : MapLibre le positionne lui-même (position absolue).
@@ -80,7 +80,7 @@ export function CompanyMap({ className }: { className?: string }) {
           setState("ready");
           if (!reduce) {
             // Vue d'ensemble : Denain et les communes voisines, nord en haut.
-            map.flyTo({ center: [lng, lat], zoom: el.clientWidth < 640 ? 10.4 : 11.2, pitch: 25, bearing: 0, duration: 2800, essential: false, offset: [0, el.clientWidth < 640 ? 70 : 40] });
+            map.flyTo({ center: [lng, lat], zoom: el.clientWidth < 640 ? 10.4 : 11.2, pitch: 25, bearing: 0, duration: 2800, essential: false, offset: [0, el.clientWidth < 640 ? -30 : 40] });
           }
         });
         map.on("error", (e) => {
@@ -151,15 +151,15 @@ export function CompanyMap({ className }: { className?: string }) {
       {/* Vignettage pour fondre la carte dans la page */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 shadow-[inset_0_0_60px_6px_rgb(255_255_255/0.6)]" />
 
-      {/* Carte d'adresse flottante */}
-      <div className="absolute inset-x-3 top-3 sm:inset-x-auto sm:top-5 sm:left-5 sm:max-w-sm">
-        <div className="relative overflow-hidden rounded-xl bg-white/75 p-4 shadow-[0_12px_40px_-16px_rgb(0_0_0/0.3)] ring-1 ring-black/[0.06] backdrop-blur-xl sm:p-5">
+      {/* Carte d'adresse flottante : compacte en bas sur mobile, détaillée en haut sur grand écran */}
+      <div className="absolute inset-x-3 bottom-3 sm:inset-x-auto sm:top-5 sm:bottom-auto sm:left-5 sm:max-w-sm">
+        <div className="relative flex items-center gap-3 overflow-hidden rounded-2xl bg-white/90 p-3 pl-4 shadow-[0_12px_40px_-16px_rgb(0_0_0/0.3)] ring-1 ring-black/[0.06] backdrop-blur-xl sm:block sm:rounded-xl sm:bg-white/75 sm:p-5">
           <BorderBeam size={90} duration={7} colorFrom="#d4d4d8" colorTo="#f5c4a1" borderWidth={1.5} />
-          <p className="eyebrow inline-flex items-center gap-2 text-graphite">
+          <p className="eyebrow hidden items-center gap-2 text-graphite sm:inline-flex">
             <MapPin className="size-3.5" aria-hidden="true" />
             L&apos;atelier
           </p>
-          <p className="mt-2 font-display text-xl leading-tight sm:mt-3 sm:text-2xl">
+          <p className="min-w-0 flex-1 font-display text-base leading-tight sm:mt-3 sm:text-2xl">
             {company.address.street}
             <br />
             <span className="text-anthracite/45">
@@ -170,11 +170,11 @@ export function CompanyMap({ className }: { className?: string }) {
             href={googleMapsDirectionsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-3 inline-flex sm:mt-4 items-center gap-2 rounded-lg bg-anthracite px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#2a2a2e]"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-xl bg-anthracite px-3.5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2a2a2e] sm:mt-4 sm:rounded-lg sm:px-4 sm:py-2"
           >
             <Navigation className="size-4" aria-hidden="true" />
             Itinéraire
-            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            <ArrowUpRight className="hidden size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:block" aria-hidden="true" />
             <span className="sr-only"> (ouvre Google Maps dans un nouvel onglet)</span>
           </a>
         </div>

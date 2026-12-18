@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, Loader2, Mail, Phone, Send } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronDown, Loader2, Mail, Phone, Send } from "lucide-react";
 import Link from "next/link";
 import { useActionState, useId } from "react";
 import { BorderBeam } from "@/components/21st/border-beam";
@@ -111,27 +111,33 @@ export function ContactForm({ defaultProject, compact = false }: { defaultProjec
         </p>
       )}
 
-      <fieldset>
-        <legend className={label}>Votre projet</legend>
-        <div className={cn("flex flex-wrap gap-2", compact ? "mt-2" : "mt-3")}>
-          {projectTypes.map((p) => (
-            <label key={p} className="cursor-pointer">
-              <input
-                type="radio"
-                name="project"
-                value={p}
-                defaultChecked={(values.project || defaultProject) === p}
-                className="peer sr-only"
-                aria-describedby={errors.project ? id("project-err") : undefined}
-              />
-              <span className="inline-flex rounded-lg bg-sand/70 px-3.5 py-1.5 text-sm font-medium text-anthracite ring-1 ring-border transition-colors duration-200 peer-checked:bg-anthracite peer-checked:text-stone peer-checked:ring-anthracite peer-focus-visible:ring-2 peer-focus-visible:ring-anthracite/40 hover:bg-sand">
+      <div>
+        <label htmlFor={id("project")} className={label}>
+          Votre projet
+        </label>
+        <div className="relative">
+          <select
+            id={id("project")}
+            name="project"
+            required
+            defaultValue={values.project || defaultProject || ""}
+            aria-invalid={errors.project ? true : undefined}
+            aria-describedby={errors.project ? id("project-err") : undefined}
+            className={cn(input, "appearance-none pr-11 invalid:text-mist")}
+          >
+            <option value="" disabled>
+              Choisissez le type de travaux
+            </option>
+            {projectTypes.map((p) => (
+              <option key={p} value={p} className="text-anthracite">
                 {p}
-              </span>
-            </label>
-          ))}
+              </option>
+            ))}
+          </select>
+          <ChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 mt-[3px] size-4 -translate-y-1/2 text-graphite" />
         </div>
         {err("project")}
-      </fieldset>
+      </div>
 
       <div className={cn("grid", compact ? "mt-5 gap-x-4 gap-y-3 sm:grid-cols-12" : "mt-8 gap-5 sm:grid-cols-2")}>
         <div className={cn(compact && "sm:col-span-6")}>

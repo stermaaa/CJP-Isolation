@@ -8,6 +8,7 @@ import Image from "next/image";
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { photos, type Photo } from "@/data/photos";
 import { ScrollProgress } from "./scroll-progress";
+import { StepsTimeline } from "./steps-timeline";
 
 /**
  * Déroulé d'un projet. Formulation générique à faire confirmer par l'entreprise
@@ -85,6 +86,8 @@ export function ProcessSteps({
             </li>
           ))}
         </ol>
+
+        <StepsTimeline steps={processSteps} className="container-site mt-8 md:hidden" />
 
         <ol className="hs-track mt-8">
           {processSteps.map((s, i) => (

@@ -13,8 +13,8 @@ import { CompanyMap } from "./company-map";
 export function ServiceArea() {
   return (
     <section aria-labelledby="area-title" className="snap-section flex lg:min-h-svh flex-col justify-center py-16 sm:py-24 lg:pt-28 lg:pb-12">
-      <div className="container-site grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
-        <CompanyMap className="reveal order-2 aspect-[4/3] max-h-[60svh] lg:order-none w-full sm:aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:h-[min(42rem,calc(100svh-10rem))] lg:max-h-none" />
+      <div className="container-site grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <CompanyMap className="reveal order-2 aspect-[4/5] max-h-[62svh] lg:order-none w-full sm:aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:h-[min(42rem,calc(100svh-10rem))] lg:max-h-none" />
 
         <div className="lg:col-span-6 lg:col-start-7">
           <SectionHeading
@@ -61,10 +61,13 @@ export function ServiceArea() {
             </div>
           </dl>
 
-          <ShimmerCta href={quoteHref} tone="dark" className="mt-8 w-fit sm:mt-10">
+          <ShimmerCta href={quoteHref} tone="dark" className="mt-10 hidden w-fit sm:inline-flex">
             Demander un devis
           </ShimmerCta>
         </div>
+        <ShimmerCta href={quoteHref} tone="dark" className="order-3 -mt-4 w-full justify-center sm:hidden">
+          Demander un devis
+        </ShimmerCta>
       </div>
     </section>
   );

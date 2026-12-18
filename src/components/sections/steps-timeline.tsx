@@ -1,0 +1,76 @@
+"use client";
+
+// Étapes sur téléphone : frise verticale animée, inspirée de deux composants
+// 21st.dev, « Timeline » (karaui) et « Scroll animated timeline » (ibrandify) :
+// pastilles-icônes reliées par une ligne qui se dessine au défilement, contenu
+// qui glisse depuis le côté à son arrivée, badge « Terminé » sur les étapes
+// passées. Une seule écoute de défilement (requestAnimationFrame), animations
+// en transform/opacity uniquement.
+import { Check, ClipboardList, FileText, HardHat, Home, PhoneCall } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
+
+const icons = [PhoneCall, ClipboardList, FileText, HardHat, Home];
+
+export function StepsTimeline({ steps, className }: { steps: { title: string; text: string }[]; className?: string }) {
+  const ref = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const list = ref.current;
+    if (!list) return;
+    const items = Array.from(list.querySelectorAll<HTMLElement>("[data-step]"));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      const box = list.getBoundingClientRect();
+      // La ligne se remplit jusqu'au repère placé aux 60 % de l'écran.
+      const fill = Math.min(1, Math.max(0, (vh * 0.6 - box.top) / box.height));
+      list.style.setProperty("--fill", fill.toFixed(3));
+      for (const it of items) {
+        const r = it.getBoundingClientRect();
+        const state = r.top < vh * 0.4 ? "done" : r.top < vh * 0.82 ? "active" : "next";
+        if (it.dataset.state !== state) it.dataset.state = state;
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <ol ref={ref} className={cn("tl relative", className)}>
+      <span aria-hidden="true" className="tl-track" />
+      <span aria-hidden="true" className="tl-fill" />
+      {steps.map((s, i) => {
+        const Icon = icons[i % icons.length];
+        return (
+          <li key={s.title} data-step data-state="next" className="tl-item relative pl-16">
+            <span aria-hidden="true" className="tl-dot">
+              <Icon className="tl-icon size-[18px]" strokeWidth={2} />
+              <Check className="tl-check size-[18px]" strokeWidth={2.6} />
+            </span>
+            <div className="tl-card rounded-2xl bg-white p-4 ring-1 ring-border">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs font-semibold text-orange-deep tabular-nums">Étape {i + 1}</span>
+                <span className="tl-badge inline-flex items-center gap-1 rounded-md bg-[#fff1e6] px-2 py-0.5 text-[11px] font-semibold text-orange-deep">
+                  <Check className="size-3" strokeWidth={3} aria-hidden="true" /> Terminé
+                </span>
+              </div>
+              <h3 className="mt-1 font-display text-lg leading-tight text-anthracite">{s.title}</h3>
+              <p className="mt-1.5 text-sm leading-snug text-graphite">{s.text}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}

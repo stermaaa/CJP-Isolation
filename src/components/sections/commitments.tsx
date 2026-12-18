@@ -1,5 +1,3 @@
-import { ClipboardList, FileCheck, MapPin, Palette, Scale, UserRound } from "lucide-react";
-import { SwipeDeck } from "@/components/21st/swipe-deck";
 import { Accent, SectionHeading } from "@/components/ui/section-heading";
 import { company } from "@/data/company";
 import { DotPattern } from "@/components/21st/dot-pattern";
@@ -16,14 +14,6 @@ import { WhyBento } from "./why-bento";
  * « Pourquoi CJP » : bento de six engagements, chacun avec une scène animée
  * (composants Magic UI de 21st.dev, voir why-bento.tsx). Tient sur un écran 16/9.
  */
-const quick = [
-  { icon: UserRound, title: "Un seul interlocuteur", text: "Murs, toiture, façade et menuiseries : une même entreprise coordonne tout.", tone: "bg-white" },
-  { icon: FileCheck, title: "Un devis gratuit et forfaitaire", text: "Un prix fixe et clair, établi selon votre maison et votre budget.", tone: "bg-[#fff4ec]" },
-  { icon: Scale, title: "Une entreprise indépendante", text: "Aucune marque imposée : la solution est choisie avec vous.", tone: "bg-sand" },
-  { icon: ClipboardList, title: "Un rapport détaillé des travaux", text: "Vous savez précisément ce qui est prévu sur votre maison.", tone: "bg-white" },
-  { icon: Palette, title: "Une finition à votre goût", text: "Enduit, bardage, fibrociment, brique ou plaquette de parement.", tone: "bg-[#f3f4f6]" },
-  { icon: MapPin, title: "Une entreprise du Nord", text: "Installés à Denain, nous intervenons dans tout le département du Nord (59).", tone: "bg-[#fff4ec]" },
-];
 
 export function Commitments() {
   return (
@@ -53,28 +43,7 @@ export function Commitments() {
           </p>
         </div>
 
-        <div className="mt-10 md:hidden">
-          <SwipeDeck
-            label="Nos engagements"
-            cards={quick.map((q, i) => ({
-              key: q.title,
-              className: q.tone,
-              content: (
-                <>
-                  <div className="flex items-start justify-between">
-                    <span className="grid size-12 place-items-center rounded-2xl bg-white/90 text-orange-deep shadow-sm ring-1 ring-black/[0.05]">
-                      <q.icon className="size-6" aria-hidden="true" />
-                    </span>
-                    <span className="font-display text-5xl leading-none text-anthracite/10 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                  </div>
-                  <p className="mt-auto font-display text-[1.75rem] leading-[1.05] text-balance text-anthracite">{q.title}</p>
-                  <p className="mt-3 text-graphite">{q.text}</p>
-                </>
-              ),
-            }))}
-          />
-        </div>
-        <div className="mt-8 hidden md:block">
+        <div className="mt-8">
           <WhyBento />
         </div>
         {company.certifications.length > 0 && (

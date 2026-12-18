@@ -13,7 +13,7 @@ export function SoftBackdrop({ className, paths = true }: { className?: string; 
       <div className="absolute bottom-[-30%] left-[30%] size-[40vw] max-w-[40rem] rounded-full bg-[#f4f1ee]/60 blur-[120px]" />
       {paths ? (
         <BackgroundPaths
-          className="absolute inset-0 min-h-0 bg-transparent text-anthracite/[0.06] dark:bg-transparent dark:text-anthracite/[0.06]"
+          className="absolute inset-0 hidden min-h-0 md:block bg-transparent text-anthracite/[0.06] dark:bg-transparent dark:text-anthracite/[0.06]"
           count={30}
           angle={-10}
           speed={0.55}

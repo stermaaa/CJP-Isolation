@@ -45,7 +45,7 @@ function Card({
   return (
     <li
       className={cn(
-        "why-card group relative flex min-h-[17rem] w-[80vw] max-w-[22rem] shrink-0 snap-start md:w-auto md:max-w-none md:min-h-[15rem] lg:min-h-0 flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-border transition-[translate,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgb(245_129_53/0.45)]",
+        "why-card group relative flex min-h-[18rem] w-[78vw] max-w-[21rem] shrink-0 snap-center md:w-auto md:max-w-none md:min-h-[15rem] lg:min-h-0 flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-border transition-[translate,box-shadow] duration-500 ease-out-expo hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgb(245_129_53/0.45)]",
         className,
       )}
     >
@@ -205,8 +205,26 @@ function RippleScene() {
 
 export function WhyBento() {
   const [ref, inView] = useInView<HTMLUListElement>();
+  const [active, setActive] = useState(0);
+  // Mobile : carrousel, la carte la plus proche du centre est mise en avant.
+  const onScroll = (e: React.UIEvent<HTMLUListElement>) => {
+    const el = e.currentTarget;
+    const mid = el.scrollLeft + el.clientWidth / 2;
+    let best = 0;
+    let dist = Infinity;
+    Array.from(el.children).forEach((c, i) => {
+      const li = c as HTMLElement;
+      const d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid);
+      if (d < dist) {
+        dist = d;
+        best = i;
+      }
+    });
+    if (best !== active) setActive(best);
+  };
   return (
-    <ul ref={ref} data-play={inView ? "" : undefined} className="why-bento -mx-[clamp(1.25rem,4vw,3.5rem)] flex snap-x snap-mandatory scroll-px-[clamp(1.25rem,4vw,3.5rem)] gap-3 overflow-x-auto px-[clamp(1.25rem,4vw,3.5rem)] pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4">
+    <>
+    <ul ref={ref} onScroll={onScroll} data-i={active} data-play={inView ? "" : undefined} className="why-bento -mx-[clamp(1.25rem,4vw,3.5rem)] flex snap-x snap-mandatory gap-3 overflow-x-auto px-[11vw] py-3 md:py-0 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-4">
       <Card
         className="lg:col-span-2"
         title="Un seul interlocuteur"
@@ -235,5 +253,14 @@ export function WhyBento() {
         <RippleScene />
       </Card>
     </ul>
+    <div aria-hidden="true" className="mt-5 flex items-center justify-between md:hidden">
+      <div className="flex gap-1.5">
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <span key={i} className={cn("h-1.5 rounded-full transition-all duration-500 ease-out-expo", i === active ? "w-7 bg-orange" : "w-1.5 bg-concrete")} />
+        ))}
+      </div>
+      <span className="text-sm text-mist tabular-nums">{String(active + 1).padStart(2, "0")} / 06</span>
+    </div>
+    </>
   );
 }
