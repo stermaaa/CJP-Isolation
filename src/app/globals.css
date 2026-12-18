@@ -395,7 +395,7 @@
 ------------------------------------------------------------------- */
 .hs {
   --card: min(80vw, 30rem);
-  --gap: 1.25rem;
+  --gap: 3rem;
   --pad: max(1.25rem, calc((100vw - 80rem) / 2 + 1.5rem));
 }
 .hs-stage { padding-block: 6rem; }
@@ -407,8 +407,84 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
-.hs-card { flex: 0 0 var(--card); scroll-snap-align: center; }
-.hs-photo { height: min(22rem, 36svh); }
+.hs-card { position: relative; flex: 0 0 var(--card); scroll-snap-align: center; }
+.hs-photo { height: min(20rem, 32svh); }
+.hs-done { opacity: 0; }
+
+/* Flèche entre deux étapes : portée par la carte suivante, dans l'intervalle à sa gauche. */
+.hs-arrow {
+  position: absolute;
+  top: calc(min(20rem, 32svh) / 2 - 1.125rem);
+  left: calc(var(--gap) / -2 - 1.125rem);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  background: #fff;
+  color: var(--color-anthracite);
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.06);
+}
+
+/* Frise des étapes */
+.hs-stepper { display: none; }
+@media (min-width: 1024px) {
+  .hs-stepper {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--n), 1fr);
+  }
+  /* Ligne de fond + ligne de progression, d'un repère à l'autre. */
+  .hs-stepper::before,
+  .hs-stepper::after {
+    content: "";
+    position: absolute;
+    top: 0.875rem;
+    left: calc(clamp(1.25rem, 4vw, 3.5rem) + 0.875rem);
+    height: 2px;
+    border-radius: 2px;
+    width: calc((100% - 2 * clamp(1.25rem, 4vw, 3.5rem)) * (var(--n) - 1) / var(--n));
+    background: var(--color-concrete);
+  }
+  .hs-stepper::after {
+    background: var(--color-orange);
+    transform-origin: left;
+    scale: calc(var(--step) / (var(--n) - 1)) 1;
+    transition: scale 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+}
+.hs-node {
+  --past: clamp(0, calc(var(--step) - var(--i)), 1);
+  --future: clamp(0, calc(var(--i) - var(--step)), 1);
+  --now: calc(1 - var(--past) - var(--future));
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+.hs-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  background: #fff;
+  color: var(--color-graphite);
+  box-shadow: 0 0 0 1px var(--color-concrete);
+  transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+.hs-tick { position: absolute; opacity: var(--past); }
+.hs-num { opacity: calc(1 - var(--past)); }
+.hs-node-label { font-size: 0.875rem; font-weight: 600; color: var(--color-mist); transition: color 0.4s ease; }
+/* Étape en cours : repère anthracite ; étapes passées : coche orange. */
+.hs-node .hs-dot { background: color-mix(in srgb, var(--color-anthracite) calc(var(--now) * 100%), #fff); color: color-mix(in srgb, #fff calc(var(--now) * 100%), var(--color-graphite)); }
+.hs-node .hs-tick { color: var(--color-orange-deep); }
+.hs-node .hs-node-label { color: color-mix(in srgb, var(--color-anthracite) calc((1 - var(--future)) * 100%), var(--color-mist)); }
 
 @media (prefers-reduced-motion: no-preference) {
   .hs { height: calc(var(--n) * 70svh); }
@@ -422,13 +498,28 @@
     justify-content: center;
     padding-block: 5.5rem 2rem;
   }
+  /* La piste avance d'une carte à chaque étape : l'étape en cours se place
+     en deuxième position, la précédente reste visible à gauche, estompée. */
   .hs-track {
     overflow: visible;
     width: max-content;
-    translate: calc(var(--p) * -1 * (var(--n) * var(--card) + (var(--n) - 1) * var(--gap) + 2 * var(--pad) - 100vw)) 0;
-    will-change: translate;
+    translate: calc(max(0, var(--step) - 1) * -1 * (var(--card) + var(--gap))) 0;
+    transition: translate 0.8s cubic-bezier(0.65, 0, 0.35, 1);
   }
-  .hs-bar { scale: var(--p) 1; }
+  /* Petit écran : une carte à la fois, l'étape en cours toujours en premier. */
+  @media (max-width: 1023px) {
+    .hs { --gap: 2.25rem; }
+    .hs-track { translate: calc(var(--step) * -1 * (var(--card) + var(--gap))) 0; }
+  }
+  .hs-card {
+    --past: clamp(0, calc(var(--step) - var(--i)), 1);
+    --future: clamp(0, calc(var(--i) - var(--step)), 1);
+    opacity: calc(1 - var(--past) * 0.45 - var(--future) * 0.5);
+    filter: blur(calc(var(--past) * 2.5px)) grayscale(calc(var(--past) * 0.6));
+    scale: calc(1 - var(--past) * 0.04 - var(--future) * 0.04);
+    transition: opacity 0.6s ease, filter 0.6s ease, scale 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .hs-card .hs-done { opacity: var(--past); transition: opacity 0.5s ease; }
 }
 
 /* ------------------------------------------------------------------

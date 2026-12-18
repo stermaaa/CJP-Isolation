@@ -13,27 +13,11 @@ import { AuroraText } from "@/components/21st/aurora-text";
 import { CtaLink } from "@/components/ui/cta-link";
 import { SoftBackdrop } from "@/components/ui/soft-backdrop";
 import { ShimmerCta } from "@/components/ui/shimmer-cta";
-import { Marquee } from "@/components/ui/marquee";
 import { company } from "@/data/company";
 import { quoteHref } from "@/data/navigation";
 import { photos } from "@/data/photos";
-import { cn } from "@/lib/utils";
 import { ScrollProgress } from "./scroll-progress";
 
-const keywords = [
-  "Isolation des murs",
-  "Combles perdus",
-  "Toitures et rampants",
-  "Planchers bas",
-  "Isolation par l'extérieur",
-  "Enduit",
-  "Bardage",
-  "Plaquettes de parement",
-  "Fenêtres",
-  "Portes d'entrée",
-  "Volets",
-  "Portes de garage",
-];
 
 // Repères posés sur la photo du hero (en % de l'image) : on voit d'emblée
 // ce que traite CJP Isolation.
@@ -45,13 +29,6 @@ const hotspots = [
 
 const reassurance = ["Devis gratuit et détaillé", "Un seul interlocuteur", `Basés à ${company.address.city}`];
 
-export function RoofGlyph({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 14" className={cn("h-3 w-5 shrink-0 text-concrete", className)}>
-      <path fill="currentColor" d="M0 9.3 12 0l12 9.3V14L12 4.7 0 14Z" />
-    </svg>
-  );
-}
 
 export function HomeHero() {
   return (
@@ -149,18 +126,6 @@ export function HomeHero() {
         </div>
       </ScrollProgress>
 
-      {/* Bandeau des savoir-faire */}
-      <div className="border-y border-border bg-paper py-6 text-anthracite lg:py-8">
-        <p className="sr-only">Nos savoir-faire : {keywords.join(", ")}.</p>
-        <Marquee pauseOnHover aria-hidden="true" className="[--duration:55s] [--gap:2.5rem]">
-          {keywords.map((k) => (
-            <span key={k} className="flex items-center gap-10 font-display text-3xl whitespace-nowrap text-anthracite/80 lg:text-4xl">
-              {k}
-              <RoofGlyph />
-            </span>
-          ))}
-        </Marquee>
-      </div>
     </>
   );
 }

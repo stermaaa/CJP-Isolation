@@ -14,8 +14,11 @@ export function ScrollProgress({
   className,
   expandAt = 1,
   range = "sticky",
+  steps,
   ...rest
 }: React.ComponentProps<"section"> & {
+  /** Nombre d'étapes : publie aussi --step (0 à steps-1) et data-step. */
+  steps?: number;
   /** Seuil à partir duquel l'attribut data-expanded est posé. */
   expandAt?: number;
   /**
@@ -46,6 +49,13 @@ export function ScrollProgress({
       const p = travel > 0 ? Math.min(1, Math.max(0, start / travel)) : 1;
       el.style.setProperty("--p", p.toFixed(4));
       el.toggleAttribute("data-expanded", p >= expandAt);
+      if (steps) {
+        const step = String(Math.min(steps - 1, Math.floor(p * steps)));
+        if (el.dataset.step !== step) {
+          el.dataset.step = step;
+          el.style.setProperty("--step", step);
+        }
+      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -65,7 +75,7 @@ export function ScrollProgress({
       window.removeEventListener("resize", onResize);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [expandAt, range]);
+  }, [expandAt, range, steps]);
 
   return (
     <section ref={ref} className={className} {...rest}>
