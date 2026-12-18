@@ -14,7 +14,7 @@ export function ServiceArea() {
   return (
     <section aria-labelledby="area-title" className="snap-section flex lg:min-h-svh flex-col justify-center py-16 sm:py-24 lg:pt-28 lg:pb-12">
       <div className="container-site grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
-        <CompanyMap className="reveal order-2 aspect-square max-h-[70svh] lg:order-none w-full sm:aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:h-[min(42rem,calc(100svh-10rem))] lg:max-h-none" />
+        <CompanyMap className="reveal order-2 aspect-[4/3] max-h-[60svh] lg:order-none w-full sm:aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:h-[min(42rem,calc(100svh-10rem))] lg:max-h-none" />
 
         <div className="lg:col-span-6 lg:col-start-7">
           <SectionHeading
@@ -25,7 +25,14 @@ export function ServiceArea() {
                 Installés à {company.address.city}, <Accent>au service du Nord.</Accent>
               </>
             }
-            intro="Nous intervenons chez les particuliers du département du Nord. Indiquez votre code postal dans votre demande de devis, ou appelez-nous : nous vous répondons tout de suite si votre commune est couverte."
+            intro={
+              <>
+                <span className="md:hidden">Nous intervenons chez les particuliers de tout le Nord.</span>
+                <span className="hidden md:inline">
+                  Nous intervenons chez les particuliers du département du Nord. Indiquez votre code postal dans votre demande de devis, ou appelez-nous : nous vous répondons tout de suite si votre commune est couverte.
+                </span>
+              </>
+            }
           />
 
           <dl className="mt-12 hidden gap-4 sm:grid sm:grid-cols-2">

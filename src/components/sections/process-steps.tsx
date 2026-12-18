@@ -121,7 +121,6 @@ export function ProcessSteps({
             </li>
           ))}
         </ol>
-        <p className="container-site mt-5 text-xs text-mist md:hidden">Photos d&apos;illustration.</p>
       </div>
     </ScrollProgress>
   );

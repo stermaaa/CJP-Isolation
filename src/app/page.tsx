@@ -26,6 +26,8 @@ export default function HomePage() {
       <Commitments />
       <ServiceArea />
       <ProcessSteps />
+      {/* Sur mobile, la galerie ferait doublon avec les cartes métiers : réservée aux grands écrans. */}
+      <div className="hidden md:block">
       <PhotoCarousel
         title={
           <>
@@ -34,6 +36,7 @@ export default function HomePage() {
         }
         images={[photos.fenetresNoiresBrique, photos.pieceIsolantProjete, photos.maisonFenetresNoires, photos.poseLaine, photos.facadeEchafaudage, photos.facadeFenetresSombres, photos.isolantProjete, photos.porteEntree, photos.comblesIsolation]}
       />
+      </div>
       <FaqSection items={homeFaq} reverse />
       <HomeContact />
     </>

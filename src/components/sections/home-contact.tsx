@@ -24,10 +24,10 @@ export function HomeContact() {
               </>
             }
           />
-          <p className="mt-6 max-w-md text-lead text-graphite">
+          <p className="mt-6 hidden max-w-md text-lead text-graphite md:block">
             Quelques lignes suffisent : nous vous rappelons pour en discuter et préparer un devis adapté.
           </p>
-          <address className="mt-8 space-y-3 not-italic">
+          <address className="mt-8 hidden space-y-3 not-italic md:block">
             <a href={company.phone.href} className="flex items-center gap-3 font-display text-2xl text-anthracite tabular-nums">
               <Phone className="size-5 text-mist" aria-hidden="true" />
               {company.phone.display}

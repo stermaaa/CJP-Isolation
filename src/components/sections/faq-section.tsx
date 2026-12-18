@@ -22,7 +22,7 @@ export function FaqSection({ items, title, reverse = false }: { items: FaqItem[]
               )
             }
           />
-          <div className="mt-10 rounded-xl bg-sand/70 p-6 text-anthracite ring-1 ring-border">
+          <div className="mt-10 hidden rounded-xl bg-sand/70 p-6 md:block text-anthracite ring-1 ring-border">
             <p className="text-graphite">Une autre question sur votre projet ?</p>
             <a href={company.phone.href} className="mt-2 inline-flex items-center gap-2.5 font-display text-3xl tabular-nums hover:text-graphite">
               <Phone className="size-5 text-mist" aria-hidden="true" />
