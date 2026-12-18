@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Commitments } from "@/components/sections/commitments";
 import { FaqSection } from "@/components/sections/faq-section";
+import { HeroScrollStack } from "@/components/21st/hero-scroll-stack";
 import { HomeContact } from "@/components/sections/home-contact";
 import { HomeHero } from "@/components/sections/home-hero";
 import { PhotoCarousel } from "@/components/sections/photo-carousel";
@@ -21,8 +22,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <HomeHero />
-      <ServicesBento />
+      <HeroScrollStack hero={<HomeHero />} next={<ServicesBento />} />
       <Commitments />
       <ServiceArea />
       <ProcessSteps />
