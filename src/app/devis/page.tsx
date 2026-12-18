@@ -1,4 +1,4 @@
-import { ContactCards } from "@/components/page/contact-cards";
+import { ContactChannels } from "@/components/contact/contact-channels";
 import { PageHero } from "@/components/page/page-hero";
 import { Section } from "@/components/page/prose-split";
 import { ContactForm } from "@/components/forms/contact-form";
@@ -69,7 +69,7 @@ export default function DevisPage() {
           </>
         }
       >
-        <ContactCards />
+        <ContactChannels layout="grid" map={false} />
       </Section>
       <Section
         id="preparer"

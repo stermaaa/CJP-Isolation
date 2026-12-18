@@ -18,10 +18,10 @@ export function CopyEmail({ email }: { email: string }) {
           setCopied(false);
         }
       }}
-      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-sm font-medium text-anthracite ring-1 ring-border transition-colors hover:bg-sand"
+      className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white px-2.5 sm:px-3 text-sm font-medium text-anthracite ring-1 ring-border transition-colors hover:bg-sand"
     >
       {copied ? <Check className="size-4 text-orange-deep" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
-      <span aria-live="polite">{copied ? "Copiée" : "Copier"}</span>
+      <span aria-live="polite" className="max-sm:sr-only">{copied ? "Copiée" : "Copier"}</span>
     </button>
   );
 }

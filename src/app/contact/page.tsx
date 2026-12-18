@@ -1,12 +1,11 @@
-import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
-import { CopyEmail } from "@/components/contact/copy-email";
+import { Clock } from "lucide-react";
+import { ContactChannels } from "@/components/contact/contact-channels";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Breadcrumbs } from "@/components/page/breadcrumbs";
 import { CompanyMap } from "@/components/sections/company-map";
-import { ShineBorder } from "@/components/21st/shine-border";
 import { Accent, Eyebrow, SectionHeading } from "@/components/ui/section-heading";
 import { SoftBackdrop } from "@/components/ui/soft-backdrop";
-import { company, googleMapsDirectionsUrl } from "@/data/company";
+import { company } from "@/data/company";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -17,7 +16,7 @@ export const metadata = pageMetadata({
 
 /**
  * Page contact : le formulaire est visible dès l'arrivée, à côté des trois
- * moyens de contact (e-mail mis en avant, téléphone, adresse). La carte suit.
+ * trois moyens de contact, au même niveau (téléphone, e-mail, adresse). La carte suit.
  */
 export default function ContactPage() {
   return (
@@ -46,63 +45,8 @@ export default function ContactPage() {
             </div>
 
             <div className="lg:col-span-5 lg:row-start-2">
-              <ul className="space-y-3">
-                {/* E-mail, mis en avant */}
-                <li className="enter" style={{ "--d": 0.24 } as React.CSSProperties}>
-                  <div className="relative overflow-hidden rounded-2xl bg-white p-5 shadow-[0_20px_50px_-30px_rgb(0_0_0/0.3)] ring-1 ring-border">
-                    <ShineBorder borderWidth={1.5} duration={12} shineColor={["#f58135", "#ffd2ad"]} />
-                    <div className="flex items-center gap-3">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#fff3ea] text-orange-deep">
-                        <Mail className="size-5" aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-sm text-graphite">Par e-mail</p>
-                        <a href={`mailto:${company.email}`} className="block truncate font-display text-xl text-anthracite hover:underline sm:text-2xl">
-                          {company.email}
-                        </a>
-                      </div>
-                    </div>
-                    <div className="mt-4 flex flex-wrap items-center gap-2">
-                      <a
-                        href={`mailto:${company.email}?subject=${encodeURIComponent("Demande de devis")}`}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-anthracite px-3 text-sm font-medium text-white transition-colors hover:bg-[#2a2a2e]"
-                      >
-                        Écrire un e-mail <ArrowUpRight className="size-4 text-orange" aria-hidden="true" />
-                      </a>
-                      <CopyEmail email={company.email} />
-                      <span className="text-xs text-mist">Photos de votre maison bienvenues.</span>
-                    </div>
-                  </div>
-                </li>
-                <li className="enter" style={{ "--d": 0.32 } as React.CSSProperties}>
-                  <a href={company.phone.href} className="group flex items-center gap-3 rounded-2xl bg-white/80 p-5 ring-1 ring-border transition-shadow hover:shadow-[0_16px_40px_-28px_rgb(0_0_0/0.35)]">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sand text-anthracite">
-                      <Phone className="size-5" aria-hidden="true" />
-                    </span>
-                    <span>
-                      <span className="block text-sm text-graphite">Par téléphone</span>
-                      <span className="block font-display text-2xl tabular-nums text-anthracite">{company.phone.display}</span>
-                    </span>
-                    <ArrowUpRight className="ml-auto size-4 text-mist transition-transform group-hover:rotate-45" aria-hidden="true" />
-                  </a>
-                </li>
-                <li className="enter" style={{ "--d": 0.4 } as React.CSSProperties}>
-                  <a href={googleMapsDirectionsUrl} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3 rounded-2xl bg-white/80 p-5 ring-1 ring-border transition-shadow hover:shadow-[0_16px_40px_-28px_rgb(0_0_0/0.35)]">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sand text-anthracite">
-                      <MapPin className="size-5" aria-hidden="true" />
-                    </span>
-                    <span>
-                      <span className="block text-sm text-graphite">Notre adresse</span>
-                      <span className="block font-semibold text-anthracite">
-                        {company.address.street}, {company.address.postalCode} {company.address.city}
-                      </span>
-                    </span>
-                    <ArrowUpRight className="ml-auto size-4 text-mist transition-transform group-hover:rotate-45" aria-hidden="true" />
-                    <span className="sr-only"> (itinéraire dans Google Maps, nouvel onglet)</span>
-                  </a>
-                </li>
-              </ul>
-              <p className="enter mt-5 flex items-center gap-2 text-sm text-graphite" style={{ "--d": 0.48 } as React.CSSProperties}>
+              <ContactChannels className="enter" />
+              <p className="enter mt-5 flex items-center gap-2 text-sm text-graphite" >
                 <Clock className="size-4 text-mist" aria-hidden="true" />
                 Devis gratuit et sans engagement, dans tout le Nord (59).
               </p>
